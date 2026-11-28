@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { langs, languages, localizePath, t } from '../i18n/config';
+
+const d = t('zh');
+---
+
+<BaseLayout lang="zh" title={`404 | ${d.meta.siteName}`} description={d.notFound.text} noindex>
+  <section class="section">
+    <div class="container nf">
+      <p class="nf-code">404</p>
+      <ul class="nf-list">
+        {
+          langs.map((l) => (
+            <li lang={languages[l].htmlLang}>
+              <h1>{t(l).notFound.title}</h1>
+              <p>{t(l).notFound.text}</p>
+              <a class="btn btn--navy" href={localizePath(l)}>{t(l).notFound.back}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    text-align: center;
+  }
+  .nf-code {
+    font-size: clamp(4rem, 12vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--gold-500);
+  }
+  .nf-list {
+    display: grid;
+    gap: 2rem;
+    max-width: 960px;
+    margin: 2.5rem auto 0;
+  }
+  .nf-list h1 {
+    font-size: 1.3rem;
+  }
+  .nf-list p {
+    margin: 0.5rem 0 1.25rem;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .nf-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

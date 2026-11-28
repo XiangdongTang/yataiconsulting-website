@@ -1,0 +1,98 @@
+---
+import { t, type Lang } from '../../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).scope;
+---
+
+<section class="section section--surface" aria-labelledby="scope-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">{d.kicker}</p>
+      <h2 id="scope-title" class="section-title">{d.title}</h2>
+    </div>
+
+    <div class="scope-grid">
+      {
+        d.groups.map((group, i) => (
+          <article class="scope-col">
+            <header>
+              <span class="scope-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{group.title}</h3>
+            </header>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="m5 12 4.5 4.5L19 7" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .scope-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .scope-col {
+    padding: 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .scope-col header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .scope-index {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--navy-900);
+    color: var(--gold-400);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .scope-col h3 {
+    font-size: 1.12rem;
+  }
+  .scope-col ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .scope-col li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .scope-col li svg {
+    flex-shrink: 0;
+    margin-top: 0.28em;
+    color: var(--gold-600);
+  }
+
+  @media (min-width: 900px) {
+    .scope-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

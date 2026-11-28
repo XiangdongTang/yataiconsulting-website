@@ -1,0 +1,86 @@
+---
+import { t, type Lang } from '../../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).advantages;
+
+const iconPaths = [
+  'M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.5 5 7M11 5c-.8 3.6-3.4 6.6-7 8M13 21l4-10 4 10M14.5 17.5h5', // languages
+  'M12 3v4M12 17v4M3 12h4M17 12h4M12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0', // one-stop hub
+  'M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9', // actionable
+  'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4', // compliance
+];
+---
+
+<section class="section" aria-labelledby="advantages-title">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="kicker">{d.kicker}</p>
+      <h2 id="advantages-title" class="section-title">{d.title}</h2>
+    </div>
+
+    <ul class="adv-grid">
+      {
+        d.items.map((item, i) => (
+          <li class="adv">
+            <span class="adv-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d={iconPaths[i]} />
+              </svg>
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .adv-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .adv {
+    padding: 2rem 1.6rem;
+    text-align: center;
+    border-radius: var(--radius);
+    background: var(--surface-warm);
+    border: 1px solid #efe6d2;
+  }
+  .adv-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--gold-500);
+    color: var(--navy-900);
+    box-shadow: 0 6px 16px rgb(212 165 60 / 0.18);
+  }
+  .adv h3 {
+    font-size: 1.1rem;
+  }
+  .adv p {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .adv-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .adv-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

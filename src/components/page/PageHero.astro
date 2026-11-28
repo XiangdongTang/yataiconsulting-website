@@ -1,0 +1,181 @@
+---
+import { localizePath, parentOf, t, type Lang, type PageSlug } from '../../i18n/config';
+import { getPage, type PageContent } from '../../i18n/pages';
+
+interface Props {
+  lang: Lang;
+  slug: PageSlug;
+  page: PageContent;
+}
+
+const { lang, slug, page } = Astro.props;
+const d = t(lang);
+const parent = parentOf[slug];
+const parentPage = parent ? getPage(lang, parent) : undefined;
+---
+
+<section class="page-hero" aria-labelledby="page-title">
+  <svg class="page-hero__arc" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 290 Q 600 140 1220 250" fill="none" stroke="#e2bd67" stroke-opacity=".35" stroke-width="1.5" />
+  </svg>
+  <div class="container page-hero__inner">
+    <nav class="crumbs" aria-label={d.page.breadcrumb}>
+      <ol>
+        <li><a href={localizePath(lang)}>{d.nav.home}</a></li>
+        {parent && parentPage && <li><a href={localizePath(lang, parent)}>{parentPage.title}</a></li>}
+        <li><span aria-current="page">{page.title}</span></li>
+      </ol>
+    </nav>
+
+    <div class="page-hero__grid">
+      <div>
+        <p class="page-hero__kicker">{page.hero.kicker}</p>
+        <h1 id="page-title">{page.hero.title}</h1>
+        <p class="page-hero__lead">{page.hero.lead}</p>
+        {
+          slug !== 'contact' && (
+            <div class="page-hero__actions">
+              <a class="btn btn--gold" href={localizePath(lang, 'contact')}>{d.page.consult}</a>
+              <a class="btn btn--outline-light" href="#content">{d.page.explore}</a>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        page.hero.points && (
+          <ul class="page-hero__points">
+            {page.hero.points.map((p) => (
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="m5 12 4.5 4.5L19 7" />
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem);
+    background:
+      radial-gradient(900px 420px at 90% 0%, rgb(27 66 119 / 0.75), transparent 60%),
+      linear-gradient(160deg, var(--navy-900), var(--navy-950));
+    color: rgb(255 255 255 / 0.8);
+    border-bottom: 3px solid var(--gold-500);
+  }
+  .page-hero__arc {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 60%;
+    pointer-events: none;
+  }
+  .page-hero__inner {
+    position: relative;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .crumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.4rem;
+    opacity: 0.5;
+  }
+  .crumbs a:hover {
+    color: var(--gold-400);
+  }
+  .crumbs [aria-current] {
+    color: var(--gold-400);
+  }
+
+  .page-hero__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .page-hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+  .page-hero__kicker::before {
+    content: '';
+    width: 30px;
+    height: 2px;
+    background: var(--gold-500);
+  }
+  .page-hero h1 {
+    max-width: 22em;
+    font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.8rem);
+    line-height: 1.25;
+    color: var(--white);
+  }
+  .page-hero__lead {
+    max-width: 44em;
+    margin-top: 1.1rem;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+    line-height: 1.8;
+  }
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.9rem;
+  }
+
+  .page-hero__points {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.5rem 1.6rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.05);
+    backdrop-filter: blur(4px);
+  }
+  .page-hero__points li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    color: rgb(255 255 255 / 0.88);
+    font-size: 0.97rem;
+  }
+  .page-hero__points svg {
+    flex-shrink: 0;
+    margin-top: 0.25em;
+    color: var(--gold-400);
+  }
+
+  @media (max-width: 639px) {
+    .page-hero__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-hero__grid {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 3.5rem;
+    }
+  }
+</style>

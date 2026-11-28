@@ -1,0 +1,211 @@
+---
+import Logo from './Logo.astro';
+import { localizePath, navItems, t, type Lang, type PageSlug } from '../i18n/config';
+import { getPage } from '../i18n/pages';
+import { hasContactDetails, site, type ContactKey } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = t(lang);
+
+const serviceSlugs: PageSlug[] = [
+  'consulting',
+  'cross-border',
+  'china-to-vietnam',
+  'vietnam-to-china',
+  'trade-supply-chain',
+  'market-expansion',
+  'operations-consulting',
+];
+const serviceLinks = serviceSlugs.map((slug) => ({ label: getPage(lang, slug).title, slug }));
+const companyLinks = navItems
+  .filter((i) => ['home', 'about', 'resources', 'news', 'contact'].includes(i.key))
+  .map((i) => ({ label: dict.nav[i.key], slug: i.slug }));
+
+const contactRows = (Object.keys(site.contact) as ContactKey[])
+  .filter((key) => site.contact[key].trim() !== '')
+  .map((key) => ({ key, label: dict.footer[key], value: site.contact[key] }));
+
+const year = new Date().getFullYear();
+const startYear = site.foundedYearForCopyright;
+const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${year}`;
+---
+
+<footer class="site-footer">
+  <div class="footer-accent" aria-hidden="true"></div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href={localizePath(lang)} class="footer-logo" aria-label={dict.brand.homeLinkLabel}>
+        <Logo variant="full" alt={dict.brand.logoAlt} />
+      </a>
+      <p class="footer-intro">{dict.footer.intro}</p>
+    </div>
+
+    <nav class="footer-col" aria-labelledby="footer-services">
+      <h2 id="footer-services" class="footer-title">{dict.footer.servicesTitle}</h2>
+      <ul>
+        {serviceLinks.map((l) => <li><a href={localizePath(lang, l.slug)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="footer-company">
+      <h2 id="footer-company" class="footer-title">{dict.footer.companyTitle}</h2>
+      <ul>
+        {companyLinks.map((l) => <li><a href={localizePath(lang, l.slug)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2 class="footer-title">{dict.footer.contactTitle}</h2>
+      <dl class="contact-list">
+        <div>
+          <dt>{dict.footer.website}</dt>
+          <dd><a href={site.url}>{site.domain}</a></dd>
+        </div>
+        {
+          contactRows.map((row) => (
+            <div>
+              <dt>{row.label}</dt>
+              <dd>
+                {row.key === 'email' ? (
+                  <a href={`mailto:${row.value}`}>{row.value}</a>
+                ) : row.key === 'phone' ? (
+                  <a href={`tel:${row.value.replace(/[^+\d]/g, '')}`}>{row.value}</a>
+                ) : (
+                  row.value
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      {!hasContactDetails && <p class="contact-pending">{dict.footer.contactPending}</p>}
+      <a href={localizePath(lang, 'contact')} class="btn btn--gold footer-cta">{dict.nav.contact}</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom__inner">
+      <p>© {yearText} {site.nameEn} · {site.nameZh} · {dict.footer.rights}</p>
+      <p class="footer-domain">{site.domain}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--navy-950);
+    color: rgb(255 255 255 / 0.72);
+    font-size: 0.95rem;
+  }
+  .footer-accent {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-600), var(--gold-400) 50%, var(--gold-600));
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  /* White plate keeps the official navy/gold logo legible on the dark footer */
+  .footer-logo {
+    display: block;
+    width: min(260px, 100%);
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  }
+  .footer-intro {
+    max-width: 34ch;
+    margin-top: 1.25rem;
+    line-height: 1.75;
+  }
+
+  .footer-title {
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+  .footer-col ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .footer-col a {
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover,
+  .contact-list a:hover {
+    color: var(--gold-400);
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .contact-list dt {
+    font-size: 0.8rem;
+    color: rgb(255 255 255 / 0.5);
+  }
+  .contact-list dd {
+    margin: 0;
+    color: var(--white);
+    overflow-wrap: anywhere;
+  }
+  .contact-pending {
+    margin-top: 0.9rem;
+    font-size: 0.88rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+  .footer-cta {
+    margin-top: 1.25rem;
+    min-height: 42px;
+    padding: 0.55rem 1.3rem;
+    font-size: 0.92rem;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .footer-bottom__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.25rem;
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.5);
+  }
+  .footer-domain {
+    letter-spacing: 0.06em;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+    }
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+</style>

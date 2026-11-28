@@ -1,0 +1,175 @@
+---
+import { t, type Lang } from '../../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).chinaVietnam;
+---
+
+<section class="section section--navy cnvn" id="china-vietnam" aria-labelledby="cnvn-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">{d.kicker}</p>
+      <h2 id="cnvn-title" class="section-title">{d.title}</h2>
+      <p class="section-intro">{d.intro}</p>
+    </div>
+
+    <div class="directions">
+      {
+        d.directions.map((dir) => (
+          <article class="direction">
+            <p class="route" aria-hidden="true">
+              <span>{dir.from}</span>
+              <svg width="56" height="14" viewBox="0 0 56 14" fill="none">
+                <path d="M0 7h52M46 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+              <span>{dir.to}</span>
+            </p>
+            <h3>{dir.title}</h3>
+            <ul>
+              {dir.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="process">
+      <h3 class="process-title">{d.processTitle}</h3>
+      <ol class="steps">
+        {
+          d.process.map((step, i) => (
+            <li class="step">
+              <span class="step-num">{i + 1}</span>
+              <h4>{step.title}</h4>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cnvn {
+    position: relative;
+    background:
+      radial-gradient(900px 400px at 0% 0%, rgb(27 66 119 / 0.6), transparent 60%),
+      var(--navy-900);
+  }
+
+  .directions {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .direction {
+    padding: 2rem 1.75rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .route {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+  .direction h3 {
+    font-size: 1.3rem;
+  }
+  .direction ul {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+  .direction li {
+    position: relative;
+    padding-left: 1.3rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .direction li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-500);
+  }
+
+  .process {
+    margin-top: clamp(2.75rem, 5vw, 4rem);
+    padding-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .process-title {
+    margin-bottom: 1.75rem;
+    font-size: 1.2rem;
+  }
+  .steps {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  .step {
+    position: relative;
+  }
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    background: var(--gold-500);
+    color: var(--navy-950);
+    font-weight: 800;
+  }
+  .step h4 {
+    font-size: 1.05rem;
+    color: var(--white);
+  }
+  .step p {
+    margin-top: 0.35rem;
+    font-size: 0.94rem;
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  @media (min-width: 768px) {
+    .directions {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 56px;
+      right: -0.75rem;
+      height: 1px;
+      background: linear-gradient(90deg, rgb(226 189 103 / 0.7), rgb(226 189 103 / 0.1));
+    }
+  }
+  @media (min-width: 480px) and (max-width: 767px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

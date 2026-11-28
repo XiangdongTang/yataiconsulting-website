@@ -1,0 +1,89 @@
+---
+import { localizePath, t, type Lang } from '../../i18n/config';
+
+interface Props {
+  lang: Lang;
+  /** Optional overrides so inner pages can reuse this block with page-specific wording. */
+  title?: string;
+  text?: string;
+  /** Hide the "contact" button (e.g. on the contact page itself). */
+  hidePrimary?: boolean;
+}
+const { lang, title, text, hidePrimary = false } = Astro.props;
+const d = t(lang).cta;
+---
+
+<section class="section cta-section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-copy">
+        <h2 id="cta-title">{title ?? d.title}</h2>
+        <p>{text ?? d.text}</p>
+      </div>
+      <div class="cta-actions">
+        {!hidePrimary && <a class="btn btn--navy" href={localizePath(lang, 'contact')}>{d.primary}</a>}
+        <a class="btn btn--outline" href={localizePath(lang, 'consulting')}>{d.secondary}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-box {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: 20px;
+    background: linear-gradient(120deg, #f9f1df 0%, #f4e3bb 55%, #e9cf8f 100%);
+    border: 1px solid #ead7a8;
+  }
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 40px solid rgb(255 255 255 / 0.25);
+    pointer-events: none;
+  }
+  .cta-copy {
+    position: relative;
+  }
+  .cta-copy h2 {
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem);
+  }
+  .cta-copy p {
+    max-width: 46em;
+    margin-top: 0.85rem;
+    color: #4a4a3f;
+    font-size: 1.02rem;
+  }
+  .cta-actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 639px) {
+    .cta-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .cta-box {
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+    }
+    .cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 220px;
+    }
+  }
+</style>

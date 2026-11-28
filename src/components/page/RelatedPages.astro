@@ -1,0 +1,99 @@
+---
+import { localizePath, t, type Lang, type PageSlug } from '../../i18n/config';
+import { getPage } from '../../i18n/pages';
+
+interface Props {
+  lang: Lang;
+  slugs: PageSlug[];
+}
+
+const { lang, slugs } = Astro.props;
+const d = t(lang);
+const items = slugs.map((slug) => ({ slug, page: getPage(lang, slug) }));
+---
+
+{
+  items.length > 0 && (
+    <section class="section related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{d.page.related}</p>
+          <h2 id="related-title" class="section-title">{d.page.relatedIntro}</h2>
+        </div>
+        <ul class="related-grid">
+          {items.map(({ slug, page }) => (
+            <li>
+              <a class="related-card" href={localizePath(lang, slug)}>
+                <h3>{page.title}</h3>
+                <p>{page.summary}</p>
+                <span class="related-more">
+                  {d.page.learnMore}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .related {
+    border-top: 1px solid var(--line);
+  }
+  .related .section-title {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+  }
+  .related-grid {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s var(--ease);
+  }
+  .related-card:hover {
+    border-color: var(--gold-500);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .related-card h3 {
+    font-size: 1.08rem;
+  }
+  .related-card p {
+    flex: 1;
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+  .related-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--navy-800);
+  }
+  .related-more svg {
+    color: var(--gold-600);
+  }
+  @media (min-width: 768px) {
+    .related-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

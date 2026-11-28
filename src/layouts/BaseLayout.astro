@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { defaultLang, languages, langs, localizePath, t, type Lang } from '../i18n/config';
+import { site } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  /** Page slug ('' for the language home page). Used for nav state, hreflang and canonical. */
+  slug?: string;
+  title: string;
+  description: string;
+  /** Set for pages that should not be indexed (e.g. 404). */
+  noindex?: boolean;
+  /** Breadcrumb trail (name + path) for BreadcrumbList structured data. */
+  breadcrumbs?: { name: string; path: string }[];
+}
+
+const { lang, slug = '', title, description, noindex = false, breadcrumbs = [] } = Astro.props;
+const dict = t(lang);
+const base = Astro.site ?? new URL(site.url);
+
+const canonical = new URL(localizePath(lang, slug), base).href;
+const alternates = langs.map((code) => ({
+  hreflang: languages[code].htmlLang,
+  href: new URL(localizePath(code, slug), base).href,
+}));
+const xDefault = new URL(localizePath(defaultLang, slug), base).href;
+const ogImage = new URL('/images/brand/og-image.jpg', base).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.nameEn,
+  alternateName: site.nameZh,
+  url: site.url,
+  logo: new URL('/images/brand/yatai-logo-full.png', base).href,
+};
+const breadcrumbLd =
+  breadcrumbs.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: b.name,
+          item: new URL(b.path, base).href,
+        })),
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+
+    <meta name="theme-color" content="#0b1f3a" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={dict.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
+    {
+      langs
+        .filter((c) => c !== lang)
+        .map((c) => <meta property="og:locale:alternate" content={languages[c].ogLocale} />)
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{dict.ui.skipToContent}</a>
+    <Header lang={lang} slug={slug} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

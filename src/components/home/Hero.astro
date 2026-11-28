@@ -1,0 +1,174 @@
+---
+import Logo from '../Logo.astro';
+import { localizePath, t, type Lang } from '../../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="hero-arcs" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="arcGold" x1="0" x2="1">
+        <stop offset="0" stop-color="#d4a53c" stop-opacity="0" />
+        <stop offset=".5" stop-color="#e2bd67" stop-opacity=".55" />
+        <stop offset="1" stop-color="#d4a53c" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path d="M-50 610 Q 600 380 1250 560" fill="none" stroke="url(#arcGold)" stroke-width="2" />
+    <path d="M-50 660 Q 650 450 1250 640" fill="none" stroke="url(#arcGold)" stroke-width="1" opacity=".6" />
+    <circle cx="980" cy="250" r="300" fill="none" stroke="#ffffff" stroke-opacity=".05" />
+    <circle cx="980" cy="250" r="220" fill="none" stroke="#ffffff" stroke-opacity=".05" />
+    <ellipse cx="980" cy="250" rx="300" ry="110" fill="none" stroke="#ffffff" stroke-opacity=".05" />
+    <ellipse cx="980" cy="250" rx="110" ry="300" fill="none" stroke="#ffffff" stroke-opacity=".05" />
+  </svg>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">{d.hero.eyebrow}</p>
+      <h1 id="hero-title" class:list={['hero-title', `hero-title--${lang}`]}>{d.hero.title}</h1>
+      <p class="hero-lead">{d.hero.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn--gold" href={localizePath(lang, 'contact')}>{d.hero.primary}</a>
+        <a class="btn btn--outline-light" href="#services">{d.hero.secondary}</a>
+      </div>
+      <p class="hero-langs">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+        </svg>
+        {d.hero.languagesNote}
+      </p>
+    </div>
+
+    <div class="hero-brand">
+      <div class="brand-card">
+        <Logo variant="full" alt={d.brand.logoAlt} loading="eager" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 600px at 85% 10%, rgb(27 66 119 / 0.75), transparent 60%),
+      linear-gradient(160deg, var(--navy-900) 0%, var(--navy-950) 100%);
+    color: rgb(255 255 255 / 0.82);
+  }
+  .hero-arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px;
+    height: 2px;
+    background: var(--gold-500);
+  }
+
+  .hero-title {
+    max-width: 18em;
+    font-size: clamp(1.95rem, 1.2rem + 3vw, 3.35rem);
+    line-height: 1.22;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .hero-title--en,
+  .hero-title--vi {
+    max-width: 22em;
+    font-size: clamp(1.8rem, 1.15rem + 2.5vw, 3rem);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-lead {
+    max-width: 40em;
+    margin-top: 1.4rem;
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+    line-height: 1.8;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.2rem;
+  }
+
+  .hero-langs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    font-size: 0.88rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  /* Brand visual: official logo presented on a white card */
+  .hero-brand {
+    display: flex;
+    justify-content: center;
+  }
+  .brand-card {
+    position: relative;
+    width: min(100%, 440px);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow:
+      0 30px 60px rgb(0 0 0 / 0.35),
+      0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .brand-card::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    z-index: -1;
+    border: 1px solid rgb(226 189 103 / 0.45);
+    border-radius: 26px;
+  }
+
+  @media (max-width: 767px) {
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+    .brand-card {
+      width: min(100%, 340px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      min-height: min(78vh, 720px);
+    }
+  }
+</style>
