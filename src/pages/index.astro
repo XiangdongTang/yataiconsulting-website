@@ -1,4 +1,4 @@
----
+--
 /**
  * Root URL ( / ): sends visitors to their language version.
  * Vietnamese browsers → /vi/, Chinese → /zh/, everything else → /en/.
@@ -30,7 +30,7 @@ const fallback = localizePath(defaultLang);
           if (list[i].indexOf('zh') === 0) { target = '/zh/'; break; }
           if (list[i].indexOf('en') === 0) { target = '/en/'; break; }
         }
-        location.replace(target);
+        location.replace('/yataiconsulting-website' + target);
       })();
     </script>
     <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
