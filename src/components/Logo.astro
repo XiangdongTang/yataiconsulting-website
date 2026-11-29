@@ -16,9 +16,21 @@ interface Props {
 
 const { variant = 'mark', alt, class: className, loading = 'lazy' } = Astro.props;
 
+const base = import.meta.env.BASE_URL;
+
 const sources = {
-  mark: { webp: '/images/brand/yatai-mark.webp', png: '/images/brand/yatai-mark.png', width: 350, height: 240 },
-  full: { webp: '/images/brand/yatai-logo-full.webp', png: '/images/brand/yatai-logo-full.png', width: 1200, height: 926 },
+  mark: {
+    webp: `${base}images/brand/yatai-mark.webp`,
+    png: `${base}images/brand/yatai-mark.png`,
+    width: 350,
+    height: 240
+  },
+  full: {
+    webp: `${base}images/brand/yatai-logo-full.webp`,
+    png: `${base}images/brand/yatai-logo-full.png`,
+    width: 1200,
+    height: 900
+  }
 }[variant];
 ---
 
