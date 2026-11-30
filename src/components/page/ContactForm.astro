@@ -15,7 +15,9 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const f = d.form;
-const endpoint = site.formEndpoint.trim();
+const accessKey = site.formAccessKey.trim();
+const endpoint = site.formEndpoint.trim() || (accessKey ? 'https://api.web3forms.com/submit' : '');
+const mailSubject = `[${site.domain}] ${f.title} (${lang.toUpperCase()})`;
 
 const contactRows = (Object.keys(site.contact) as ContactKey[])
   .filter((key) => site.contact[key].trim() !== '')
@@ -86,6 +88,9 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
         <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <input type="hidden" name="language" value={lang} />
+      {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+      {accessKey && <input type="hidden" name="subject" value={mailSubject} />}
+      {accessKey && <input type="hidden" name="from_name" value={site.nameEn} />}
 
       <div class="field field--full field--check">
         <input id="f-consent" name="consent" type="checkbox" required value="yes" />
@@ -165,7 +170,7 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
     const summary = () => {
       const lines: string[] = [];
       form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
-        if (!el.name || ['website', 'language', 'consent'].includes(el.name) || !el.value) return;
+        if (!el.name || ['website', 'language', 'consent', 'access_key', 'subject', 'from_name'].includes(el.name) || !el.value) return;
         const label = form.querySelector(`label[for="${el.id}"]`)?.childNodes[0]?.textContent?.trim() ?? el.name;
         lines.push(`${label}: ${el.value}`);
       });

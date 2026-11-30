@@ -3,9 +3,9 @@ import type { Dictionary } from './zh';
 export const en: Dictionary = {
   meta: {
     siteName: 'YATAI International Business Consulting',
-    homeTitle: 'YATAI International Business Consulting | International Business Advisory & Cross-border Enterprise Services',
+    homeTitle: 'YATAI International Business Consulting | China, Vietnam & Global',
     homeDescription:
-      'YATAI International Business Consulting serves companies across China, Vietnam and global markets with international trade consulting, China–Vietnam business services, company setup assistance, supply chain consulting and market entry consulting.',
+      'YATAI International Business Consulting helps companies in China, Vietnam and global markets with trade consulting, company setup, supply chain and market entry.',
   },
   brand: {
     name: 'YATAI International Business Consulting',

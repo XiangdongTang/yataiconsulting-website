@@ -18,7 +18,8 @@ const fallback = localizePath(defaultLang);
     <title>{site.nameZh} | YATAI International Business Consulting</title>
     <meta name="robots" content="noindex, follow" />
     {langs.map((l) => <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(localizePath(l), site.url).href} />)}
-    <link rel="icon" type="image/png" href="/images/brand/favicon-64.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png" />
     <script is:inline>
       (function () {
         var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (l) {
@@ -30,7 +31,7 @@ const fallback = localizePath(defaultLang);
           if (list[i].indexOf('zh') === 0) { target = '/zh/'; break; }
           if (list[i].indexOf('en') === 0) { target = '/en/'; break; }
         }
-        location.replace('/yataiconsulting-website' + target);
+        location.replace(target);
       })();
     </script>
     <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>

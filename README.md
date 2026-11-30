@@ -48,3 +48,21 @@ src/
 - **填写联系方式**：编辑 `src/config/site.ts` 中的 `contact`（只填写真实信息）。
 - **开通表单在线提交**：在 `src/config/site.ts` 的 `formEndpoint` 填入表单接收地址（如 Formspree 等服务或自有接口）。留空时表单会如实提示“尚未开通”，不会发送任何信息。
 - **新增内页**：在 `src/i18n/config.ts` 的 `pageSlugs` 中加入网址名称，再在三个 `pages/*.ts` 中分别补充内容（TypeScript 会提示缺少的语言）。
+
+## 上线（当前：GitHub Pages + Cloudflare DNS）
+
+- 网站由仓库中的 `.github/workflows/main.yml` 自动发布到 GitHub Pages：每次推送到 `master` 分支即自动构建并上线。
+- 域名 `yataiconsulting.com` 的 DNS 在 Cloudflare，A 记录指向 GitHub Pages（185.199.108–111.153），`www` 为 CNAME → `xiangdongtang.github.io`。
+- 自定义域名在 GitHub 仓库 Settings → Pages 中设置；请勾选 **Enforce HTTPS**。
+- `astro.config.mjs` 中 `site` 必须是 `https://yataiconsulting.com`，且**不能**设置 `base`（网站位于域名根目录）。
+- `public/_headers` 仅在 Cloudflare Pages 上生效，GitHub Pages 会忽略它（保留无害，便于将来迁移）。
+
+## 开通咨询表单（Web3Forms）
+
+1. 打开 https://web3forms.com ，输入接收留言的邮箱，获取 Access Key（发到该邮箱）。
+2. 填入 `src/config/site.ts` 的 `formAccessKey`，提交并推送即可，客户留言会直接发到该邮箱。
+
+## 上线后
+
+- Google Search Console 与 Bing Webmaster Tools 中添加网站并提交 `https://yataiconsulting.com/sitemap.xml`
+- Cloudflare 后台可开启免费的 Web Analytics（无 Cookie，不需要隐私弹窗）

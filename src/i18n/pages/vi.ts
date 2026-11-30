@@ -10,7 +10,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   about: {
     title: 'Giới thiệu',
-    metaTitle: 'Giới thiệu YATAI | Nền tảng tư vấn kinh doanh quốc tế và dịch vụ xuyên biên giới',
+    metaTitle: 'Giới thiệu YATAI | Tư vấn kinh doanh quốc tế & xuyên biên giới',
     description:
       'YATAI International Business Consulting là nền tảng tư vấn kinh doanh quốc tế và dịch vụ doanh nghiệp xuyên biên giới, lấy Trung Quốc và Việt Nam làm trọng tâm, phục vụ doanh nghiệp toàn cầu bằng ba ngôn ngữ.',
     summary: 'Định vị, triết lý dịch vụ và cách chúng tôi làm việc.',
@@ -99,7 +99,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   consulting: {
     title: 'Tư vấn kinh doanh',
-    metaTitle: 'Tư vấn kinh doanh quốc tế | Gia nhập thị trường, thương mại và kế hoạch kinh doanh — YATAI',
+    metaTitle: 'Tư vấn kinh doanh quốc tế | Gia nhập thị trường — YATAI',
     description:
       'YATAI cung cấp dịch vụ tư vấn kinh doanh quốc tế: chiến lược xuyên biên giới, đánh giá gia nhập thị trường, tư vấn thương mại quốc tế, kế hoạch kinh doanh và hỗ trợ đàm phán cho thị trường Trung Quốc, Việt Nam và toàn cầu.',
     summary: 'Tư vấn chiến lược, gia nhập thị trường và thương mại quốc tế.',
@@ -177,7 +177,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'operations-consulting': {
     title: 'Tư vấn quản trị vận hành',
-    metaTitle: 'Tư vấn quản trị vận hành doanh nghiệp | Quản lý công ty con và bản địa hóa — YATAI',
+    metaTitle: 'Tư vấn quản trị vận hành doanh nghiệp — YATAI',
     description:
       'YATAI tư vấn quản trị vận hành cho doanh nghiệp kinh doanh xuyên biên giới: quản lý công ty con ở nước ngoài, thiết kế tổ chức và quy trình, vận hành bản địa hóa và hợp tác đa văn hóa.',
     summary: 'Quản lý công ty con, quy trình và vận hành bản địa hóa.',
@@ -243,7 +243,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'cross-border': {
     title: 'Dịch vụ xuyên biên giới',
-    metaTitle: 'Dịch vụ doanh nghiệp xuyên biên giới | Đầu tư, thương mại và chuỗi cung ứng Trung – Việt — YATAI',
+    metaTitle: 'Dịch vụ doanh nghiệp xuyên biên giới Trung – Việt — YATAI',
     description:
       'Dịch vụ doanh nghiệp xuyên biên giới của YATAI: doanh nghiệp Trung Quốc đầu tư và thành lập công ty tại Việt Nam, doanh nghiệp Việt Nam vào thị trường Trung Quốc, thương mại và chuỗi cung ứng xuyên biên giới.',
     summary: 'Tổng quan dịch vụ đầu tư, thị trường và chuỗi cung ứng Trung – Việt hai chiều.',
@@ -309,7 +309,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'china-to-vietnam': {
     title: 'Đầu tư vào Việt Nam',
-    metaTitle: 'Doanh nghiệp Trung Quốc đầu tư và thành lập công ty tại Việt Nam — YATAI',
+    metaTitle: 'Doanh nghiệp Trung Quốc lập công ty tại Việt Nam — YATAI',
     description:
       'YATAI hỗ trợ doanh nghiệp Trung Quốc đầu tư và thành lập công ty tại Việt Nam: nghiên cứu môi trường đầu tư, khảo sát địa điểm và khu công nghiệp, hỗ trợ thủ tục thành lập, mở tài khoản ngân hàng và tuân thủ sau thành lập.',
     summary: 'Đánh giá đầu tư, thành lập công ty và hỗ trợ triển khai tại Việt Nam.',
@@ -380,7 +380,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'vietnam-to-china': {
     title: 'Vào thị trường Trung Quốc',
-    metaTitle: 'Doanh nghiệp Việt Nam vào thị trường Trung Quốc | Nghiên cứu, kênh phân phối và điều kiện gia nhập — YATAI',
+    metaTitle: 'Doanh nghiệp Việt Nam vào thị trường Trung Quốc — YATAI',
     description:
       'YATAI hỗ trợ doanh nghiệp Việt Nam vào thị trường Trung Quốc: nghiên cứu thị trường và người tiêu dùng, điều kiện gia nhập và đăng ký sản phẩm, kết nối nhà phân phối và đối tác, thương mại điện tử xuyên biên giới, hội chợ và đàm phán.',
     summary: 'Nghiên cứu thị trường Trung Quốc, điều kiện gia nhập và kết nối đối tác.',
@@ -449,7 +449,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'trade-supply-chain': {
     title: 'Thương mại và chuỗi cung ứng',
-    metaTitle: 'Thương mại xuyên biên giới và chuỗi cung ứng | Tìm nhà cung cấp, đánh giá nhà máy, logistics — YATAI',
+    metaTitle: 'Thương mại xuyên biên giới & chuỗi cung ứng — YATAI',
     description:
       'Dịch vụ thương mại xuyên biên giới và chuỗi cung ứng: tư vấn quy trình thương mại Trung – Việt và quốc tế, tìm kiếm và đánh giá nhà cung cấp, kiểm tra nhà máy, phương án logistics, quy tắc xuất xứ và thuế quan.',
     summary: 'Quy trình thương mại, tìm nhà cung cấp và logistics xuyên biên giới.',
@@ -516,7 +516,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'market-expansion': {
     title: 'Mở rộng thị trường',
-    metaTitle: 'Nghiên cứu và mở rộng thị trường quốc tế | Chiến lược gia nhập và phát triển kênh — YATAI',
+    metaTitle: 'Nghiên cứu & mở rộng thị trường quốc tế — YATAI',
     description:
       'Dịch vụ nghiên cứu và mở rộng thị trường quốc tế: nghiên cứu thị trường mục tiêu, phân tích đối thủ, khảo sát khách hàng và kênh phân phối, chiến lược gia nhập, phát triển nhà phân phối và kết nối kinh doanh tại Việt Nam, Trung Quốc, ASEAN và toàn cầu.',
     summary: 'Nghiên cứu thị trường, chiến lược gia nhập và phát triển kênh.',
@@ -592,7 +592,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   resources: {
     title: 'Tài nguyên kinh doanh',
-    metaTitle: 'Tài nguyên kinh doanh và đối tác | Kết nối dịch vụ xuyên biên giới — YATAI',
+    metaTitle: 'Tài nguyên kinh doanh & đối tác — YATAI',
     description:
       'Tài nguyên kinh doanh và đối tác của YATAI: kết nối đơn vị dịch vụ xuyên biên giới, chương trình đối tác, kênh thông tin chính thức của Trung Quốc và Việt Nam, danh mục chuẩn bị cho kinh doanh xuyên biên giới.',
     summary: 'Kết nối dịch vụ, chương trình đối tác và thông tin hữu ích.',
@@ -664,7 +664,7 @@ export const viPages: PageSet = {
   /* ------------------------------------------------------------------ */
   news: {
     title: 'Tin tức',
-    metaTitle: 'Tin tức và góc nhìn | Kiến thức kinh doanh xuyên biên giới và tin YATAI',
+    metaTitle: 'Tin tức & góc nhìn kinh doanh xuyên biên giới — YATAI',
     description:
       'Tin tức YATAI: góc nhìn thực tiễn về đầu tư, thương mại và mở rộng thị trường Trung – Việt, cùng tin hoạt động của công ty, giúp doanh nghiệp nắm bắt kiến thức kinh doanh xuyên biên giới.',
     summary: 'Góc nhìn thực tiễn và tin hoạt động công ty.',

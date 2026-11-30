@@ -99,7 +99,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   consulting: {
     title: 'Business Consulting',
-    metaTitle: 'International Business Consulting | Market Entry, Trade & Business Planning — YATAI',
+    metaTitle: 'International Business Consulting | Market Entry & Trade — YATAI',
     description:
       'International business consulting from YATAI: cross-border strategy, market entry assessment, international trade advisory, business planning and negotiation support for China, Vietnam and global markets.',
     summary: 'Cross-border strategy, market entry and international trade advisory.',
@@ -188,7 +188,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'operations-consulting': {
     title: 'Operations Consulting',
-    metaTitle: 'Business Operations Consulting | Overseas Subsidiaries & Localisation — YATAI',
+    metaTitle: 'Business Operations Consulting | Overseas Subsidiaries — YATAI',
     description:
       'Operations consulting for cross-border businesses: overseas subsidiary governance, organisation and process design, localised operations and cross-cultural teamwork — helping overseas operations run smoothly.',
     summary: 'Overseas subsidiary management, processes and localisation.',
@@ -265,7 +265,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'cross-border': {
     title: 'Cross-border Services',
-    metaTitle: 'Cross-border Enterprise Services | China–Vietnam Investment, Trade & Supply Chain — YATAI',
+    metaTitle: 'Cross-border Enterprise Services | China–Vietnam — YATAI',
     description:
       'YATAI cross-border enterprise services: Chinese investment and company setup in Vietnam, Vietnamese market entry into China, and cross-border trade and supply chain support — one partner for both directions.',
     summary: 'Overview of two-way China–Vietnam investment, market entry and supply chain services.',
@@ -341,7 +341,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'china-to-vietnam': {
     title: 'Investing in Vietnam',
-    metaTitle: 'Investing & Setting Up a Company in Vietnam | Support for Chinese Companies — YATAI',
+    metaTitle: 'Setting Up a Company in Vietnam | For Chinese Firms — YATAI',
     description:
       'YATAI helps Chinese companies invest and set up in Vietnam: investment research, location and industrial park visits, company setup support, licensing guidance, bank accounts and post-launch compliance.',
     summary: 'Investment assessment, company setup and launch support in Vietnam.',
@@ -422,7 +422,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'vietnam-to-china': {
     title: 'Entering China',
-    metaTitle: 'Entering the Chinese Market | Support for Vietnamese Companies — YATAI',
+    metaTitle: 'Entering the Chinese Market | For Vietnamese Firms — YATAI',
     description:
       'YATAI helps Vietnamese companies enter China: market and consumer research, product access and registration essentials, distributor and partner introductions, cross-border e-commerce, trade fairs and negotiation support.',
     summary: 'China market research, access essentials and partner introductions.',
@@ -502,7 +502,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'trade-supply-chain': {
     title: 'Trade & Supply Chain',
-    metaTitle: 'Cross-border Trade & Supply Chain Services | Sourcing, Audits & Logistics — YATAI',
+    metaTitle: 'Cross-border Trade & Supply Chain Services — YATAI',
     description:
       'Cross-border trade and supply chain services: China–Vietnam and international trade advisory, supplier sourcing and evaluation, factory audits and quality follow-up, logistics planning, and rules of origin.',
     summary: 'Trade processes, supplier sourcing and cross-border logistics.',
@@ -579,7 +579,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   'market-expansion': {
     title: 'Market Expansion',
-    metaTitle: 'International Market Research & Expansion | Entry Strategy & Channels — YATAI',
+    metaTitle: 'International Market Research & Expansion — YATAI',
     description:
       'International market research and expansion: target market studies, competitor analysis, customer and channel research, entry strategy, distributor development and business introductions across Vietnam, China, ASEAN and beyond.',
     summary: 'Market research, entry strategy, channel development and introductions.',
@@ -655,7 +655,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   resources: {
     title: 'Business Resources',
-    metaTitle: 'Business Resources & Partners | Cross-border Service Network — YATAI',
+    metaTitle: 'Business Resources & Partners | Cross-border Network — YATAI',
     description:
       'YATAI business resources and partnerships: introductions to cross-border service providers, our partner programme, official China and Vietnam information sources, and a practical cross-border readiness checklist.',
     summary: 'Service introductions, partner programme and practical information.',
@@ -727,7 +727,7 @@ export const enPages: PageSet = {
   /* ------------------------------------------------------------------ */
   news: {
     title: 'News & Insights',
-    metaTitle: 'News & Insights | Cross-border Business Know-how and Company Updates — YATAI',
+    metaTitle: 'News & Insights | Cross-border Business — YATAI',
     description:
       'YATAI news and insights: practical know-how on China–Vietnam investment, trade and market expansion, plus company updates to keep you informed about cross-border business.',
     summary: 'Practical cross-border insights and company updates.',

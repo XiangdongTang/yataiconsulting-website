@@ -16,6 +16,7 @@ interface Props {
 
 const { variant = 'mark', alt, class: className, loading = 'lazy' } = Astro.props;
 
+// Keeps working if the site is ever served from a sub-path (BASE_URL is '/' on yataiconsulting.com).
 const base = import.meta.env.BASE_URL;
 
 const sources = {
@@ -23,19 +24,22 @@ const sources = {
     webp: `${base}images/brand/yatai-mark.webp`,
     png: `${base}images/brand/yatai-mark.png`,
     width: 350,
-    height: 240
+    height: 240,
+    sizes: undefined,
   },
+  // Full logo is shown at most ~440px wide, so smaller files are offered to the browser first.
   full: {
-    webp: `${base}images/brand/yatai-logo-full.webp`,
+    webp: `${base}images/brand/yatai-logo-full-480.webp 480w, ${base}images/brand/yatai-logo-full-900.webp 900w, ${base}images/brand/yatai-logo-full.webp 1200w`,
     png: `${base}images/brand/yatai-logo-full.png`,
     width: 1200,
-    height: 900
-  }
+    height: 926, // true size of yatai-logo-full.png
+    sizes: '(max-width: 480px) 90vw, 440px',
+  },
 }[variant];
 ---
 
 <picture class:list={['logo', `logo--${variant}`, className]}>
-  <source srcset={sources.webp} type="image/webp" />
+  <source srcset={sources.webp} sizes={sources.sizes} type="image/webp" />
   <img
     src={sources.png}
     width={sources.width}

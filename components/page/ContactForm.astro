@@ -1,0 +1,465 @@
+---
+/**
+ * Business inquiry form.
+ * - With `site.formEndpoint` empty (current state) nothing is sent: after validation the visitor
+ *   is told plainly that online submission is not active, and can copy what they typed.
+ * - Once a real endpoint is configured, the form POSTs to it (FormData, expects a 2xx response).
+ */
+import { t, type Lang } from '../../i18n/config';
+import { hasContactDetails, site, type ContactKey } from '../../config/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.form;
+const accessKey = site.formAccessKey.trim();
+const endpoint = site.formEndpoint.trim() || (accessKey ? 'https://api.web3forms.com/submit' : '');
+const mailSubject = `[${site.domain}] ${f.title} (${lang.toUpperCase()})`;
+
+const contactRows = (Object.keys(site.contact) as ContactKey[])
+  .filter((key) => site.contact[key].trim() !== '')
+  .map((key) => ({ label: d.footer[key], value: site.contact[key] }));
+---
+
+<div class="contact-grid">
+  <div class="form-card">
+    <h2 id="form-title" class="form-title">{f.title}</h2>
+    <p class="form-intro">{f.intro}</p>
+
+    <form
+      class="inquiry"
+      data-inquiry-form
+      data-endpoint={endpoint}
+      action={endpoint || undefined}
+      method="post"
+      novalidate
+      aria-labelledby="form-title"
+      data-msg-not-connected={f.notConnected}
+      data-msg-sending={f.sending}
+      data-msg-success={f.success}
+      data-msg-error={f.error}
+      data-msg-invalid={f.invalid}
+      data-msg-copied={f.copied}
+    >
+      <div class="field">
+        <label for="f-name">{f.name} <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="f-company">{f.company}</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="f-country">{f.country} <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-country" name="country" type="text" list="f-country-list" autocomplete="country-name" required maxlength="80" aria-describedby="f-country-hint" />
+        <datalist id="f-country-list">
+          {f.countries.map((c) => <option value={c} />)}
+        </datalist>
+        <p class="hint" id="f-country-hint">{f.countryHint}</p>
+      </div>
+      <div class="field">
+        <label for="f-email">{f.email} <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="f-whatsapp">{f.whatsapp}</label>
+        <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" pattern="^\+?[0-9\s\-()]{6,30}$" aria-describedby="f-whatsapp-hint" />
+        <p class="hint" id="f-whatsapp-hint">{f.whatsappHint}</p>
+      </div>
+      <div class="field">
+        <label for="f-type">{f.type} <span class="req" aria-hidden="true">*</span></label>
+        <select id="f-type" name="inquiry_type" required>
+          <option value="" selected disabled>{f.typePlaceholder}</option>
+          {f.types.map((tp) => <option value={tp}>{tp}</option>)}
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="f-message">{f.message} <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="3000" aria-describedby="f-message-hint"></textarea>
+        <p class="hint" id="f-message-hint">{f.messageHint}</p>
+      </div>
+
+      <!-- spam trap: real visitors never see or fill this -->
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="language" value={lang} />
+      {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+      {accessKey && <input type="hidden" name="subject" value={mailSubject} />}
+      {accessKey && <input type="hidden" name="from_name" value={site.nameEn} />}
+
+      <div class="field field--full field--check">
+        <input id="f-consent" name="consent" type="checkbox" required value="yes" />
+        <label for="f-consent">{f.consent} <span class="req" aria-hidden="true">*</span></label>
+      </div>
+
+      <div class="form-actions field--full">
+        <button type="submit" class="btn btn--gold">{f.submit}</button>
+        {!endpoint && <p class="form-notice">{f.notice}</p>}
+      </div>
+
+      <div class="form-status field--full" role="status" aria-live="polite" data-form-status hidden>
+        <p data-form-status-text></p>
+        {!endpoint && <button type="button" class="btn btn--outline copy-btn" data-copy-btn hidden>{f.copy}</button>}
+      </div>
+    </form>
+  </div>
+
+  <aside class="contact-aside">
+    <div class="aside-box">
+      <h2>{f.asideNextTitle}</h2>
+      <ol class="aside-steps">
+        {
+          f.asideNext.map((s, i) => (
+            <li>
+              <span>{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="aside-box aside-box--plain">
+      <h2>{f.asideContactTitle}</h2>
+      <dl>
+        <div>
+          <dt>{d.footer.website}</dt>
+          <dd>{site.domain}</dd>
+        </div>
+        {
+          contactRows.map((r) => (
+            <div>
+              <dt>{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))
+        }
+        <div>
+          <dt>{f.asideLangTitle}</dt>
+          <dd>{f.asideLang}</dd>
+        </div>
+      </dl>
+      {!hasContactDetails && <p class="pending">{d.footer.contactPending}</p>}
+    </div>
+  </aside>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const statusText = form.querySelector<HTMLElement>('[data-form-status-text]')!;
+    const copyBtn = form.querySelector<HTMLButtonElement>('[data-copy-btn]');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const endpoint = form.dataset.endpoint ?? '';
+    const msg = (k: string) => form.dataset[k] ?? '';
+
+    const show = (text: string, kind: 'info' | 'ok' | 'err') => {
+      status.hidden = false;
+      status.dataset.kind = kind;
+      statusText.textContent = text;
+    };
+
+    const summary = () => {
+      const lines: string[] = [];
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
+        if (!el.name || ['website', 'language', 'consent', 'access_key', 'subject', 'from_name'].includes(el.name) || !el.value) return;
+        const label = form.querySelector(`label[for="${el.id}"]`)?.childNodes[0]?.textContent?.trim() ?? el.name;
+        lines.push(`${label}: ${el.value}`);
+      });
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) {
+        show(msg('msgInvalid'), 'err');
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      if ((form.elements.namedItem('website') as HTMLInputElement)?.value) return; // spam trap
+
+      if (!endpoint) {
+        show(msg('msgNotConnected'), 'info');
+        if (copyBtn) copyBtn.hidden = false;
+        return;
+      }
+
+      submit.disabled = true;
+      show(msg('msgSending'), 'info');
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        form.classList.remove('was-validated');
+        show(msg('msgSuccess'), 'ok');
+      } catch {
+        show(msg('msgError'), 'err');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary());
+        copyBtn.textContent = msg('msgCopied');
+      } catch {
+        /* clipboard unavailable — nothing else to do */
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .form-card {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold-500);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+  .form-title {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  }
+  .form-intro {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .inquiry {
+    display: grid;
+    gap: 1.15rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .field label {
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: var(--navy-900);
+  }
+  .req {
+    color: #b3261e;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #cfd6e1;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font: inherit;
+    font-size: 1rem; /* ≥16px avoids iOS zoom */
+    color: var(--ink);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--navy-700);
+    box-shadow: 0 0 0 3px rgb(212 165 60 / 0.35);
+  }
+  .was-validated .field :invalid {
+    border-color: #b3261e;
+  }
+  .hint {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .field--check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.65rem;
+  }
+  .field--check input {
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin-top: 0.2rem;
+    padding: 0;
+    accent-color: var(--navy-900);
+  }
+  .field--check label {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .was-validated .field--check input:invalid + label {
+    color: #b3261e;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-actions {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+    margin-top: 0.25rem;
+  }
+  .form-actions .btn {
+    min-width: 200px;
+  }
+  .form-notice {
+    font-size: 0.86rem;
+    color: var(--gold-text);
+  }
+
+  .form-status {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border-left: 4px solid var(--navy-700);
+  }
+  .form-status[hidden],
+  .copy-btn[hidden] {
+    display: none;
+  }
+  .form-status[data-kind='ok'] {
+    background: #edf7ef;
+    border-left-color: #2e7d32;
+  }
+  .form-status[data-kind='err'] {
+    background: #fdecea;
+    border-left-color: #b3261e;
+  }
+  .copy-btn {
+    min-height: 42px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  /* aside */
+  .contact-aside {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .aside-box {
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--navy-900);
+    color: rgb(255 255 255 / 0.8);
+  }
+  .aside-box h2 {
+    margin-bottom: 1.2rem;
+    font-size: 1.15rem;
+    color: var(--white);
+  }
+  .aside-steps {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .aside-steps li {
+    display: flex;
+    gap: 0.9rem;
+  }
+  .aside-steps li > span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gold-500);
+    color: var(--navy-950);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .aside-steps h3 {
+    font-size: 1rem;
+    color: var(--white);
+  }
+  .aside-steps p {
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+    color: rgb(255 255 255 / 0.7);
+  }
+  .aside-box--plain {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .aside-box--plain h2 {
+    color: var(--navy-900);
+  }
+  .aside-box dl {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+  }
+  .aside-box dt {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .aside-box dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--navy-900);
+    overflow-wrap: anywhere;
+  }
+  .pending {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--gold-text);
+  }
+
+  @media (min-width: 640px) {
+    .inquiry {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field--full {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+    .contact-aside {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+</style>

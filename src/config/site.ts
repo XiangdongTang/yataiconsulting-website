@@ -19,6 +19,13 @@ export const site = {
    */
   formEndpoint: '',
 
+  /**
+   * Web3Forms access key (https://web3forms.com). Not a secret — Web3Forms keys are meant to sit
+   * in the page. When set, formEndpoint defaults to https://api.web3forms.com/submit and every
+   * inquiry is emailed to the address the key was created for.
+   */
+  formAccessKey: '',
+
   contact: {
     email: '', // e.g. 'contact@yataiconsulting.com' — only once the mailbox exists
     phone: '', // e.g. '+84 ...' or '+86 ...'
