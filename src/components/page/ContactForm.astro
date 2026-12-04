@@ -5,19 +5,14 @@
  *   is told plainly that online submission is not active, and can copy what they typed.
  * - Once a real endpoint is configured, the form POSTs to it (FormData, expects a 2xx response).
  */
-import { t, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/config';
 import { hasContactDetails, site, type ContactKey } from '../../config/site';
 
-interface Props {
-  lang: Lang;
-}
-
-const { lang } = Astro.props;
-const d = t(lang);
+const d = t();
 const f = d.form;
 const accessKey = site.formAccessKey.trim();
 const endpoint = site.formEndpoint.trim() || (accessKey ? 'https://api.web3forms.com/submit' : '');
-const mailSubject = `[${site.domain}] ${f.title} (${lang.toUpperCase()})`;
+const mailSubject = `[${site.domain}] ${f.title}`;
 
 const contactRows = (Object.keys(site.contact) as ContactKey[])
   .filter((key) => site.contact[key].trim() !== '')
@@ -87,7 +82,6 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
         <label for="f-website">Website</label>
         <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
-      <input type="hidden" name="language" value={lang} />
       {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
       {accessKey && <input type="hidden" name="subject" value={mailSubject} />}
       {accessKey && <input type="hidden" name="from_name" value={site.nameEn} />}

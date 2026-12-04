@@ -1,16 +1,15 @@
 ---
-import { localizePath, t, type Lang } from '../../i18n/config';
+import { pagePath, t } from '../../i18n/config';
 
 interface Props {
-  lang: Lang;
   /** Optional overrides so inner pages can reuse this block with page-specific wording. */
   title?: string;
   text?: string;
   /** Hide the "contact" button (e.g. on the contact page itself). */
   hidePrimary?: boolean;
 }
-const { lang, title, text, hidePrimary = false } = Astro.props;
-const d = t(lang).cta;
+const { title, text, hidePrimary = false } = Astro.props;
+const d = t().cta;
 ---
 
 <section class="section cta-section" aria-labelledby="cta-title">
@@ -21,8 +20,8 @@ const d = t(lang).cta;
         <p>{text ?? d.text}</p>
       </div>
       <div class="cta-actions">
-        {!hidePrimary && <a class="btn btn--navy" href={localizePath(lang, 'contact')}>{d.primary}</a>}
-        <a class="btn btn--outline" href={localizePath(lang, 'consulting')}>{d.secondary}</a>
+        {!hidePrimary && <a class="btn btn--navy" href={pagePath('contact')}>{d.primary}</a>}
+        <a class="btn btn--outline" href={pagePath('consulting')}>{d.secondary}</a>
       </div>
     </div>
   </div>

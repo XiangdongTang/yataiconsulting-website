@@ -1,6 +1,8 @@
-import type { Dictionary } from './zh';
-
-export const en: Dictionary = {
+/**
+ * English site text: navigation, homepage, footer, forms.
+ * The site is English-only; this is the single source of interface text.
+ */
+export const en = {
   meta: {
     siteName: 'YATAI International Business Consulting',
     homeTitle: 'YATAI International Business Consulting | China, Vietnam & Global',
@@ -39,7 +41,7 @@ export const en: Dictionary = {
     lead: 'YATAI International Business Consulting is an international business advisory and cross-border enterprise services platform, supporting companies from market research and company setup to supply chain and market expansion.',
     primary: 'Book a consultation',
     secondary: 'Explore our services',
-    languagesNote: 'Services in 中文 · English · Tiếng Việt',
+    languagesNote: 'Advisory in English, Chinese and Vietnamese',
   },
   positioning: {
     kicker: 'Who we are',
@@ -187,7 +189,7 @@ export const en: Dictionary = {
     ],
     asideContactTitle: 'Contact details',
     asideLangTitle: 'Languages',
-    asideLang: '中文 · English · Tiếng Việt',
+    asideLang: 'English · Chinese · Vietnamese',
   },
   notFound: {
     title: 'Page not found',
@@ -195,3 +197,5 @@ export const en: Dictionary = {
     back: 'Back to home',
   },
 };
+
+export type Dictionary = typeof en;

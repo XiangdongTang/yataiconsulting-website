@@ -1,12 +1,8 @@
 ---
 import Logo from '../Logo.astro';
-import { localizePath, t, type Lang } from '../../i18n/config';
+import { pagePath, t } from '../../i18n/config';
 
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const d = t(lang);
+const d = t();
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -29,10 +25,10 @@ const d = t(lang);
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="hero-eyebrow">{d.hero.eyebrow}</p>
-      <h1 id="hero-title" class:list={['hero-title', `hero-title--${lang}`]}>{d.hero.title}</h1>
+      <h1 id="hero-title" class="hero-title">{d.hero.title}</h1>
       <p class="hero-lead">{d.hero.lead}</p>
       <div class="hero-actions">
-        <a class="btn btn--gold" href={localizePath(lang, 'contact')}>{d.hero.primary}</a>
+        <a class="btn btn--gold" href={pagePath('contact')}>{d.hero.primary}</a>
         <a class="btn btn--outline-light" href="#services">{d.hero.secondary}</a>
       </div>
       <p class="hero-langs">

@@ -1,49 +1,23 @@
 ---
-/**
- * Root URL ( / ): sends visitors to their language version.
- * Vietnamese browsers → /vi/, Chinese → /zh/, everything else → /en/.
- * Without JavaScript (and for search engines) it falls back to the default language /zh/.
- */
-import { defaultLang, languages, langs, localizePath } from '../i18n/config';
-import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Positioning from '../components/home/Positioning.astro';
+import Services from '../components/home/Services.astro';
+import Advantages from '../components/home/Advantages.astro';
+import Scope from '../components/home/Scope.astro';
+import ChinaVietnam from '../components/home/ChinaVietnam.astro';
+import CooperationCTA from '../components/home/CooperationCTA.astro';
+import { t } from '../i18n/config';
 
-const fallback = localizePath(defaultLang);
+const d = t();
 ---
 
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.nameZh} | YATAI International Business Consulting</title>
-    <meta name="robots" content="noindex, follow" />
-    {langs.map((l) => <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(localizePath(l), site.url).href} />)}
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png" />
-    <script is:inline>
-      (function () {
-        var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (l) {
-          return String(l).toLowerCase();
-        });
-        var target = '/en/';
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].indexOf('vi') === 0) { target = '/vi/'; break; }
-          if (list[i].indexOf('zh') === 0) { target = '/zh/'; break; }
-          if (list[i].indexOf('en') === 0) { target = '/en/'; break; }
-        }
-        location.replace(target);
-      })();
-    </script>
-    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #0b1f3a; color: #fff; }
-      ul { list-style: none; padding: 0; display: flex; gap: 1rem; }
-      a { color: #e2bd67; }
-    </style>
-  </head>
-  <body>
-    <ul>
-      {langs.map((l) => <li><a href={localizePath(l)}>{languages[l].label}</a></li>)}
-    </ul>
-  </body>
-</html>
+<BaseLayout slug="" title={d.meta.homeTitle} description={d.meta.homeDescription}>
+  <Hero />
+  <Positioning />
+  <Services />
+  <Advantages />
+  <Scope />
+  <ChinaVietnam />
+  <CooperationCTA />
+</BaseLayout>

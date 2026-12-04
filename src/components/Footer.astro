@@ -1,15 +1,10 @@
 ---
 import Logo from './Logo.astro';
-import { localizePath, navItems, t, type Lang, type PageSlug } from '../i18n/config';
+import { pagePath, navItems, t, type PageSlug } from '../i18n/config';
 import { getPage } from '../i18n/pages';
 import { hasContactDetails, site, type ContactKey } from '../config/site';
 
-interface Props {
-  lang: Lang;
-}
-
-const { lang } = Astro.props;
-const dict = t(lang);
+const dict = t();
 
 const serviceSlugs: PageSlug[] = [
   'consulting',
@@ -20,7 +15,7 @@ const serviceSlugs: PageSlug[] = [
   'market-expansion',
   'operations-consulting',
 ];
-const serviceLinks = serviceSlugs.map((slug) => ({ label: getPage(lang, slug).title, slug }));
+const serviceLinks = serviceSlugs.map((slug) => ({ label: getPage(slug).title, slug }));
 const companyLinks = navItems
   .filter((i) => ['home', 'about', 'resources', 'news', 'contact'].includes(i.key))
   .map((i) => ({ label: dict.nav[i.key], slug: i.slug }));
@@ -38,7 +33,7 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
   <div class="footer-accent" aria-hidden="true"></div>
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href={localizePath(lang)} class="footer-logo" aria-label={dict.brand.homeLinkLabel}>
+      <a href={pagePath()} class="footer-logo" aria-label={dict.brand.homeLinkLabel}>
         <Logo variant="full" alt={dict.brand.logoAlt} />
       </a>
       <p class="footer-intro">{dict.footer.intro}</p>
@@ -47,14 +42,14 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
     <nav class="footer-col" aria-labelledby="footer-services">
       <h2 id="footer-services" class="footer-title">{dict.footer.servicesTitle}</h2>
       <ul>
-        {serviceLinks.map((l) => <li><a href={localizePath(lang, l.slug)}>{l.label}</a></li>)}
+        {serviceLinks.map((l) => <li><a href={pagePath(l.slug)}>{l.label}</a></li>)}
       </ul>
     </nav>
 
     <nav class="footer-col" aria-labelledby="footer-company">
       <h2 id="footer-company" class="footer-title">{dict.footer.companyTitle}</h2>
       <ul>
-        {companyLinks.map((l) => <li><a href={localizePath(lang, l.slug)}>{l.label}</a></li>)}
+        {companyLinks.map((l) => <li><a href={pagePath(l.slug)}>{l.label}</a></li>)}
       </ul>
     </nav>
 
@@ -83,13 +78,13 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
         }
       </dl>
       {!hasContactDetails && <p class="contact-pending">{dict.footer.contactPending}</p>}
-      <a href={localizePath(lang, 'contact')} class="btn btn--gold footer-cta">{dict.nav.contact}</a>
+      <a href={pagePath('contact')} class="btn btn--gold footer-cta">{dict.nav.contact}</a>
     </div>
   </div>
 
   <div class="footer-bottom">
     <div class="container footer-bottom__inner">
-      <p>© {yearText} {site.nameEn} · {site.nameZh} · {dict.footer.rights}</p>
+      <p>© {yearText} {site.nameEn} · {dict.footer.rights}</p>
       <p class="footer-domain">{site.domain}</p>
     </div>
   </div>

@@ -1,31 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { langs, languages, localizePath, t } from '../i18n/config';
+import { pagePath, t } from '../i18n/config';
 
-const d = t('zh');
+const d = t();
 ---
 
-<BaseLayout lang="zh" title={`404 | ${d.meta.siteName}`} description={d.notFound.text} noindex>
+<BaseLayout path="/404/" title={`${d.notFound.title} | ${d.meta.siteName}`} description={d.notFound.text} noindex>
   <section class="section">
     <div class="container nf">
       <p class="nf-code">404</p>
-      <ul class="nf-list">
-        {
-          langs.map((l) => (
-            <li lang={languages[l].htmlLang}>
-              <h1>{t(l).notFound.title}</h1>
-              <p>{t(l).notFound.text}</p>
-              <a class="btn btn--navy" href={localizePath(l)}>{t(l).notFound.back}</a>
-            </li>
-          ))
-        }
-      </ul>
+      <h1>{d.notFound.title}</h1>
+      <p class="nf-text">{d.notFound.text}</p>
+      <a class="btn btn--navy" href={pagePath()}>{d.notFound.back}</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .nf {
+    max-width: 640px;
     text-align: center;
   }
   .nf-code {
@@ -34,22 +27,12 @@ const d = t('zh');
     line-height: 1;
     color: var(--gold-500);
   }
-  .nf-list {
-    display: grid;
-    gap: 2rem;
-    max-width: 960px;
-    margin: 2.5rem auto 0;
+  .nf h1 {
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
   }
-  .nf-list h1 {
-    font-size: 1.3rem;
-  }
-  .nf-list p {
-    margin: 0.5rem 0 1.25rem;
+  .nf-text {
+    margin: 0.75rem 0 1.75rem;
     color: var(--muted);
-  }
-  @media (min-width: 900px) {
-    .nf-list {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
 </style>
