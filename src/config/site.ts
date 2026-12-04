@@ -8,8 +8,17 @@
 export const site = {
   domain: 'yataiconsulting.com',
   url: 'https://yataiconsulting.com',
-  nameEn: 'YATAI INTERNATIONAL BUSINESS CONSULTING',
-  nameZh: '雅泰国际商务咨询公司',
+  /** Brand name shown on the site. */
+  nameEn: 'YATAI CONSULTING',
+  /** Positioning line (hero and page titles). */
+  positioning: 'Global Business Intelligence & Strategic Advisory',
+  /** Homepage headline (decision 14). */
+  headline: 'Navigate Global Change. Anticipate Business Risk. Seize Strategic Opportunities.',
+  /** Brand message: footer and search descriptions (decision 14). */
+  brandMessage: 'Understanding Global Change. Managing Business Risk. Creating Strategic Opportunities.',
+  /** Hero description (Brief v2). */
+  heroDescription:
+    'We provide global business environment intelligence, policy risk analysis and strategic advisory to help organizations understand international developments, assess emerging risks and identify sustainable growth opportunities.',
   foundedYearForCopyright: null as number | null, // e.g. 2026 → "© 2026–2027"; null → current year only
 
   /**
@@ -25,6 +34,16 @@ export const site = {
    * inquiry is emailed to the address the key was created for.
    */
   formAccessKey: '',
+
+  /**
+   * Newsletter (decision 15): disabled until an external email service is selected and configured.
+   * Set provider and formAction only then; while enabled is false no sign-up form is shown.
+   */
+  newsletter: {
+    enabled: false,
+    provider: '',
+    formAction: '',
+  },
 
   contact: {
     email: '', // e.g. 'contact@yataiconsulting.com' — only once the mailbox exists
