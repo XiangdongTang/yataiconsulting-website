@@ -3,7 +3,16 @@ import { pagePath, pageSlugs } from '../i18n/config';
 import { site } from '../config/site';
 
 /** English sitemap. Every indexable page is listed once, at its root-level URL. */
-const extraPaths: string[] = [];
+const extraPaths: string[] = [
+  '/services/',
+  '/policy-risk/',
+  '/industries/',
+  '/industries/new-energy/',
+  '/industries/climate-sustainability/',
+  '/industries/ai-transformation/',
+  '/market-intelligence/',
+  '/events/',
+];
 
 export const GET: APIRoute = ({ site: astroSite }) => {
   const base = astroSite ?? new URL(site.url);

@@ -1,15 +1,15 @@
 ---
 /**
  * Site footer (plan section D): dark band with brand message, four link columns and contact details.
- * The background is a plain charcoal tone until a licensed greyscale skyline photo is supplied;
- * set `footerPhoto` below to that file then (e.g. '/images/photos/footer-skyline.jpg').
+ * The background is a plain charcoal tone until a licensed greyscale skyline photo is set in
+ * site.photos.footer (src/config/site.ts).
  */
 import Logo from './Logo.astro';
 import { pagePath, serviceSlugs, t } from '../i18n/config';
 import { getPage } from '../i18n/pages';
 import { hasContactDetails, site, type ContactKey } from '../config/site';
 
-const footerPhoto: string | null = null;
+const footerPhoto = site.photos.footer || null;
 
 const dict = t();
 

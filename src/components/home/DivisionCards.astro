@@ -1,0 +1,81 @@
+---
+/** The six business divisions, each linking to its section page. */
+import { divisions } from '../../config/divisions';
+---
+
+<section class="section divisions" aria-labelledby="divisions-title">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="divisions-title">Six business divisions</h2>
+    </div>
+    <ul class="division-grid">
+      {
+        divisions.map((d) => (
+          <li class="reveal">
+            <a href={d.href}>
+              <span class="num">{d.number}</span>
+              <span class="name">{d.name}</span>
+              <span class="text">{d.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .divisions {
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+    background: var(--surface);
+  }
+  .division-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .division-grid a {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 1.3rem 1.4rem 1.4rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition:
+      box-shadow 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .division-grid a:hover {
+    border-color: var(--burgundy-700);
+    box-shadow: var(--shadow-md);
+  }
+  .division-grid a:hover .name {
+    color: var(--burgundy-700);
+  }
+  .num {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--gold-500);
+  }
+  .name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .text {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 640px) {
+    .division-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .division-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

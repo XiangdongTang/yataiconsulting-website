@@ -36,6 +36,17 @@ export const site = {
   formAccessKey: '',
 
   /**
+   * Photography. Leave empty until a licensed (or own) greyscale city photo is supplied;
+   * empty values show a plain dark charcoal background instead. Paths are under public/,
+   * e.g. '/images/photos/hero-skyline.jpg'.
+   */
+  photos: {
+    hero: '',
+    pageBanner: '',
+    footer: '',
+  },
+
+  /**
    * Newsletter (decision 15): disabled until an external email service is selected and configured.
    * Set provider and formAction only then; while enabled is false no sign-up form is shown.
    */

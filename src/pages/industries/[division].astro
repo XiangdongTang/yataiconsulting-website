@@ -1,0 +1,13 @@
+---
+/** The three industry division pages: /industries/new-energy/, /climate-sustainability/, /ai-transformation/ */
+import SectionLanding from '../../components/section/SectionLanding.astro';
+import { sectionPages } from '../../config/divisions';
+
+export function getStaticPaths() {
+  return ['new-energy', 'climate-sustainability', 'ai-transformation'].map((division) => ({ params: { division } }));
+}
+
+const section = sectionPages[Astro.params.division as string];
+---
+
+<SectionLanding section={section} />

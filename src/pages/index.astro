@@ -1,11 +1,17 @@
 ---
+/**
+ * Homepage (plan section C). Phase 1: hero, Policy & Risk Monitor, six divisions,
+ * Advisory Services and contact call-to-action. Phase 2 adds the live content blocks
+ * (Global Business Environment, Latest Research & Insights, Market Intelligence,
+ * New Energy / Climate / AI, Events) between them as content is published.
+ * The earlier homepage sections (Positioning, Advantages, Scope, ChinaVietnam, Hero)
+ * remain in src/components/home/ but are no longer shown here.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import Positioning from '../components/home/Positioning.astro';
-import Services from '../components/home/Services.astro';
-import Advantages from '../components/home/Advantages.astro';
-import Scope from '../components/home/Scope.astro';
-import ChinaVietnam from '../components/home/ChinaVietnam.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import PolicyMonitorTeaser from '../components/home/PolicyMonitorTeaser.astro';
+import DivisionCards from '../components/home/DivisionCards.astro';
+import AdvisoryBand from '../components/home/AdvisoryBand.astro';
 import CooperationCTA from '../components/home/CooperationCTA.astro';
 import { t } from '../i18n/config';
 
@@ -13,11 +19,9 @@ const d = t();
 ---
 
 <BaseLayout slug="" title={d.meta.homeTitle} description={d.meta.homeDescription}>
-  <Hero />
-  <Positioning />
-  <Services />
-  <Advantages />
-  <Scope />
-  <ChinaVietnam />
+  <HomeHero />
+  <PolicyMonitorTeaser />
+  <DivisionCards />
+  <AdvisoryBand />
   <CooperationCTA />
 </BaseLayout>

@@ -1,0 +1,200 @@
+---
+/**
+ * Landing page for a menu section (Global Insights, Policy & Risk, Industries, Market Intelligence,
+ * Events & Networking). Phase 2 adds live listings in the "listing" slot; Phase 1 shows the section's
+ * scope and states plainly that its first publications are being prepared.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../page/PageBanner.astro';
+import type { SectionPage } from '../../config/divisions';
+
+interface Props {
+  section: SectionPage;
+}
+
+const { section } = Astro.props;
+const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name: section.menuName, path: section.path }];
+---
+
+<BaseLayout path={section.path} title={section.metaTitle} description={section.description} breadcrumbs={crumbs}>
+  <PageBanner title={section.title} kicker={section.kicker} lead={section.lead} crumbs={crumbs} />
+
+  <div class="section section-body" id="content">
+    <div class="container section-grid">
+      <div class="section-main">
+        <slot name="before" />
+
+        {
+          section.focus.length > 0 && (
+            <section class="reveal" aria-labelledby="focus-title">
+              <div class="section-header">
+                <h2 id="focus-title">{section.focusTitle}</h2>
+              </div>
+              <ul class="focus-list">
+                {section.focus.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          section.itemFields && (
+            <section class="reveal block-gap" aria-labelledby="fields-title">
+              <div class="section-header">
+                <h2 id="fields-title">What every update shows</h2>
+              </div>
+              <dl class="field-list">
+                {section.itemFields.map((f) => (
+                  <div>
+                    <dt>{f.label}</dt>
+                    <dd>{f.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+
+        <section class="status-note reveal block-gap" aria-labelledby="status-title">
+          <h2 id="status-title">{section.status.title}</h2>
+          <p>{section.status.text}</p>
+        </section>
+
+        <slot name="listing" />
+      </div>
+
+      <aside class="section-aside" aria-label="Related">
+        <div class="panel">
+          <h2 class="panel-title">Related</h2>
+          <ul class="panel-list">
+            {
+              section.related.map((r) => (
+                <li>
+                  <a href={r.href}>{r.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="panel panel--cta">
+          <h2 class="panel-title">Need advice on this topic?</h2>
+          <p>Tell us what you are assessing and we will reply with how we can help.</p>
+          <a class="btn btn--primary" href={section.cta.href}>{section.cta.label}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .section-body {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .section-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .block-gap {
+    margin-top: 2.75rem;
+  }
+
+  .focus-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .focus-list li {
+    position: relative;
+    padding: 0.9rem 1rem 0.9rem 1.25rem;
+    background: var(--panel);
+    border-left: 3px solid var(--burgundy-700);
+    font-weight: 500;
+  }
+
+  .field-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .field-list div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .field-list dt {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .field-list dd {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .status-note {
+    padding: 1.4rem 1.5rem;
+    background: var(--burgundy-50);
+    border: 1px solid #ecd3d8;
+  }
+  .status-note h2 {
+    font-size: 1.05rem;
+    color: var(--burgundy-700);
+  }
+  .status-note p {
+    margin-top: 0.4rem;
+    color: var(--ink);
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .panel + .panel {
+    margin-top: 1.5rem;
+  }
+  .panel-title {
+    padding: 0.9rem 1.1rem;
+    font-size: 1rem;
+    color: var(--burgundy-700);
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-list a {
+    display: block;
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .panel-list li:last-child a {
+    border-bottom: 0;
+  }
+  .panel-list a:hover {
+    color: var(--burgundy-700);
+    background: var(--white);
+  }
+  .panel--cta p {
+    padding: 0.9rem 1.1rem 0;
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+  }
+  .panel--cta .btn {
+    margin: 1rem 1.1rem 1.2rem;
+  }
+
+  @media (min-width: 768px) {
+    .focus-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .field-list div {
+      grid-template-columns: 12rem 1fr;
+      gap: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-grid {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: 3rem;
+    }
+  }
+</style>

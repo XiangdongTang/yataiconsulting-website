@@ -4,18 +4,18 @@
  */
 export const en = {
   meta: {
-    siteName: 'YATAI International Business Consulting',
-    homeTitle: 'YATAI International Business Consulting | China, Vietnam & Global',
+    siteName: 'YATAI CONSULTING',
+    homeTitle: 'YATAI CONSULTING | Global Business Intelligence & Strategic Advisory',
     homeDescription:
-      'YATAI International Business Consulting helps companies in China, Vietnam and global markets with trade consulting, company setup, supply chain and market entry.',
+      'Understanding Global Change. Managing Business Risk. Creating Strategic Opportunities. Global business intelligence, policy risk analysis and strategic advisory.',
   },
   brand: {
-    name: 'YATAI International Business Consulting',
-    shortName: 'YATAI Consulting',
-    nameEn: 'YATAI INTERNATIONAL BUSINESS CONSULTING',
-    tagline: 'International Business Advisory & Cross-border Enterprise Services Platform',
-    logoAlt: 'YATAI International Business Consulting logo',
-    homeLinkLabel: 'YATAI International Business Consulting — back to home',
+    name: 'YATAI CONSULTING',
+    shortName: 'YATAI CONSULTING',
+    nameEn: 'YATAI CONSULTING',
+    tagline: 'Global Business Intelligence & Strategic Advisory',
+    logoAlt: 'YATAI CONSULTING logo',
+    homeLinkLabel: 'YATAI CONSULTING, back to the homepage',
   },
   nav: {
     home: 'Home',
@@ -115,13 +115,13 @@ export const en = {
     ],
   },
   cta: {
-    title: 'Start your international business partnership',
-    text: 'Whether you are evaluating a new market, preparing to set up a company or looking for a reliable cross-border partner, we would be glad to talk about how we can work together.',
+    title: 'Talk to an advisor',
+    text: 'Whether you are assessing a new market, a policy change or a cross-border investment, we would be glad to discuss how we can help.',
     primary: 'Contact us',
-    secondary: 'Business consulting',
+    secondary: 'Advisory services',
   },
   footer: {
-    intro: 'YATAI International Business Consulting is an international business advisory and cross-border enterprise services platform for China, Vietnam and global markets.',
+    intro: 'YATAI CONSULTING: Global Business Intelligence & Strategic Advisory.',
     servicesTitle: 'Services',
     companyTitle: 'Company',
     contactTitle: 'Contact',
@@ -170,7 +170,7 @@ export const en = {
     ],
     message: 'Your message',
     messageHint: 'Please describe your industry, target market, timeline and the support you are looking for.',
-    consent: 'I agree that YATAI International Business Consulting may use this information only to respond to this inquiry.',
+    consent: 'I agree that YATAI CONSULTING may use this information only to respond to this inquiry.',
     required: 'required',
     submit: 'Send inquiry',
     notice: 'Note: online submission is still being connected. Clicking “Send inquiry” does not send any information yet.',

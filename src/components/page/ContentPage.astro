@@ -8,7 +8,7 @@ import PageHero from './PageHero.astro';
 import ContentBlocks from './ContentBlocks.astro';
 import RelatedPages from './RelatedPages.astro';
 import CooperationCTA from '../home/CooperationCTA.astro';
-import { pagePath, parentOf, t, type PageSlug } from '../../i18n/config';
+import { isServiceSlug, pagePath, parentOf, t, type PageSlug } from '../../i18n/config';
 import { getPage } from '../../i18n/pages';
 
 interface Props {
@@ -22,6 +22,7 @@ const parent = parentOf[slug];
 
 const breadcrumbs = [
   { name: d.nav.home, path: pagePath() },
+  ...(isServiceSlug(slug) ? [{ name: 'Advisory Services', path: '/services/' }] : []),
   ...(parent ? [{ name: getPage(parent).title, path: pagePath(parent) }] : []),
   { name: page.title, path: pagePath(slug) },
 ];

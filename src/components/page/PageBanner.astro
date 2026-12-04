@@ -1,0 +1,187 @@
+---
+/**
+ * Page banner (plan section D): greyscale city photo under a dark overlay, white title and breadcrumb.
+ * Until site.photos.pageBanner is set, a plain dark charcoal background is shown.
+ */
+import { site } from '../../config/site';
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+interface Action {
+  label: string;
+  href: string;
+  style?: 'primary' | 'outline-light';
+}
+interface Props {
+  title: string;
+  kicker?: string;
+  lead?: string;
+  crumbs: Crumb[];
+  points?: string[];
+  actions?: Action[];
+}
+
+const { title, kicker, lead, crumbs, points, actions = [] } = Astro.props;
+const photo = site.photos.pageBanner || null;
+---
+
+<section class="page-banner" aria-labelledby="page-title" style={photo ? `--banner-photo: url('${photo}')` : undefined}>
+  <div class="container page-banner__inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {
+          crumbs.map((c, i) =>
+            i < crumbs.length - 1 ? (
+              <li>
+                <a href={c.path}>{c.name}</a>
+              </li>
+            ) : (
+              <li>
+                <span aria-current="page">{c.name}</span>
+              </li>
+            ),
+          )
+        }
+      </ol>
+    </nav>
+
+    <div class:list={['page-banner__grid', { 'has-points': points?.length }]}>
+      <div>
+        {kicker && <p class="page-banner__kicker">{kicker}</p>}
+        <h1 id="page-title">{title}</h1>
+        {lead && <p class="page-banner__lead">{lead}</p>}
+        {
+          actions.length > 0 && (
+            <div class="page-banner__actions">
+              {actions.map((a) => (
+                <a class:list={['btn', a.style === 'outline-light' ? 'btn--outline-light' : 'btn--primary']} href={a.href}>
+                  {a.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        points && points.length > 0 && (
+          <ul class="page-banner__points">
+            {points.map((p) => (
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="m5 12 4.5 4.5L19 7" />
+                </svg>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-banner {
+    position: relative;
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(2.5rem, 6vw, 4.25rem);
+    color: rgb(255 255 255 / 0.82);
+    background-color: var(--charcoal);
+    background-image:
+      linear-gradient(var(--photo-overlay), var(--photo-overlay)),
+      var(--banner-photo, linear-gradient(160deg, #2f333b 0%, #16181c 100%));
+    background-size: cover;
+    background-position: center;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+    color: rgb(255 255 255 / 0.65);
+  }
+  .crumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.4rem;
+    opacity: 0.6;
+  }
+  .crumbs a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .crumbs [aria-current] {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .page-banner__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .page-banner__kicker {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+  .page-banner h1 {
+    max-width: 24em;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--white);
+  }
+  .page-banner__lead {
+    max-width: 46em;
+    margin-top: 1rem;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+    line-height: 1.75;
+  }
+  .page-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .page-banner__points {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-top: 3px solid var(--gold-500);
+    background: rgb(255 255 255 / 0.05);
+  }
+  .page-banner__points li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.96rem;
+    color: rgb(255 255 255 / 0.9);
+  }
+  .page-banner__points svg {
+    flex-shrink: 0;
+    margin-top: 0.3em;
+    color: var(--gold-400);
+  }
+
+  @media (max-width: 639px) {
+    .page-banner__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-banner__grid.has-points {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 3.5rem;
+    }
+  }
+</style>

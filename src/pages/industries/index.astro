@@ -1,0 +1,64 @@
+---
+import SectionLanding from '../../components/section/SectionLanding.astro';
+import { divisions, sectionPages } from '../../config/divisions';
+
+const industry = divisions.filter((d) => d.href.startsWith('/industries/'));
+---
+
+<SectionLanding section={sectionPages.industries}>
+  <section slot="before" class="reveal" aria-labelledby="divisions-title">
+    <div class="section-header">
+      <h2 id="divisions-title">Our industry divisions</h2>
+    </div>
+    <ul class="division-list">
+      {
+        industry.map((d) => (
+          <li>
+            <a href={d.href}>
+              <span class="num">Division {d.number}</span>
+              <span class="name">{d.name}</span>
+              <span class="text">{d.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</SectionLanding>
+
+<style>
+  .division-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .division-list a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--burgundy-700);
+    background: var(--white);
+    transition: box-shadow 0.2s var(--ease);
+  }
+  .division-list a:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .division-list a:hover .name {
+    color: var(--burgundy-700);
+  }
+  .num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+  }
+  .name {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .text {
+    color: var(--ink-muted);
+  }
+</style>
