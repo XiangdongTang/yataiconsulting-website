@@ -1,68 +1,71 @@
-# YATAI INTERNATIONAL BUSINESS CONSULTING — 官方网站
+# YATAI CONSULTING — website
 
-雅泰国际商务咨询公司官网（yataiconsulting.com），基于 Astro 7 构建的静态网站，支持中文 / English / Tiếng Việt 三语。
+Global Business Intelligence & Strategic Advisory — https://yataiconsulting.com
 
-## 常用命令
+English-only static website built with Astro 7, deployed to GitHub Pages by GitHub Actions. DNS is at Cloudflare.
 
-| 命令 | 作用 |
+## Commands
+
+| Command | What it does |
 | :-- | :-- |
-| `npm install` | 安装依赖 |
-| `npm run dev` | 本地开发预览：http://localhost:4321 |
-| `npm run build` | 构建正式网站到 `dist/` |
-| `npm run preview` | 预览构建后的正式网站 |
+| `npm ci` | Install the exact package versions in `package-lock.json` |
+| `npm run dev` | Local development server: http://localhost:4321 |
+| `npm run build` | Build the website into `dist/` |
+| `npm run preview` | Preview the built website locally |
+| `npm run check:redirects` | Check that every old `/en/`, `/zh/`, `/vi/` address redirects correctly (run after build) |
+| `npm run check:english` | Check that the built site is English-only (run after build) |
+| `npm run check:live-redirects` | Read-only test of the live domain; only after the Cloudflare redirect rules are applied |
 
-## 目录结构
+Node.js 22.23.4 or newer is required (Astro 7).
+
+## Structure
 
 ```text
-public/
-  images/yatai-logo.png        正式 Logo 原图（保持不变）
-  images/brand/                由原图生成的网页用版本（透明背景、WebP、favicon、分享图）
-  robots.txt
 src/
-  config/site.ts               域名与联系方式（联系方式请只填写真实信息，留空则不显示）
-  i18n/
-    config.ts                  语言列表、导航菜单、页面网址规则
-    zh.ts / en.ts / vi.ts      三种语言的公共文字：导航、首页、页脚、表单（结构必须一致）
-    pages/                     11 个内页的三语正文内容（zh.ts / en.ts / vi.ts）及内容结构 types.ts
-  layouts/BaseLayout.astro     公共布局：SEO、hreflang、Open Graph、导航栏、页脚
-  components/
-    Header.astro               顶部导航（Logo、菜单、语言切换、手机菜单）
-    Footer.astro               页脚
-    Logo.astro                 Logo 组件（保证比例不变形）
-    LanguageSwitcher.astro     语言切换
-    home/                      首页各板块
-    page/                      内页组件：页头、内容区块、相关页面、联系表单
-  pages/
-    index.astro                根网址 / ：按浏览器语言跳转到 /zh/、/en/ 或 /vi/
-    [lang]/index.astro         三语首页
-    [lang]/[page].astro        全部内页（about、consulting、china-to-vietnam 等 11 个）
-    404.astro
-    sitemap.xml.ts             多语言站点地图
-  styles/global.css            品牌配色（深海军蓝 / 金色 / 白色）与通用样式
+  config/site.ts          Brand, headline, brand message, contact details, photos, newsletter (disabled)
+  config/navigation.ts    Main menu: Home, About Us, Global Insights, Policy & Risk, Industries,
+                          Market Intelligence, Events & Networking, Contact
+  config/divisions.ts     The six business divisions and the section pages' text
+  i18n/en.ts              Interface text (English only)
+  i18n/pages/en.ts        Content pages: About, Contact and the 8 advisory service pages
+  layouts/BaseLayout.astro  Page frame: SEO tags, header, footer
+  components/             Header, Footer, Logo, home/, page/, section/
+  pages/                  /, /about/, /contact/, /services/, /services/<slug>/, /insights/,
+                          /policy-risk/, /industries/ (+3 division pages), /market-intelligence/,
+                          /events/, 404, sitemap.xml
+  styles/global.css       Design system: burgundy #7A1420, white and light grey, gold accent, Inter
+redirects/
+  redirect-map.csv        Old address -> new page (single source for all redirects)
+  cloudflare-bulk-redirects.csv  Same map for Cloudflare Bulk Redirects (not applied; needs approval)
+scripts/                  Redirect and English-only checks
+public/images/brand/      Logo files (original logo unchanged), logo symbol, share image
 ```
 
-## 修改内容
+## Editing content
 
-- **改首页 / 导航 / 页脚文字**：编辑 `src/i18n/zh.ts`、`en.ts`、`vi.ts`。
-- **改内页正文**：编辑 `src/i18n/pages/zh.ts`、`en.ts`、`vi.ts` 中对应页面。
-- **填写联系方式**：编辑 `src/config/site.ts` 中的 `contact`（只填写真实信息）。
-- **开通表单在线提交**：在 `src/config/site.ts` 的 `formEndpoint` 填入表单接收地址（如 Formspree 等服务或自有接口）。留空时表单会如实提示“尚未开通”，不会发送任何信息。
-- **新增内页**：在 `src/i18n/config.ts` 的 `pageSlugs` 中加入网址名称，再在三个 `pages/*.ts` 中分别补充内容（TypeScript 会提示缺少的语言）。
+- **Brand texts, contact details, photos:** `src/config/site.ts`. Only enter real, confirmed contact details; empty fields are hidden.
+- **Section pages (Policy & Risk, Industries, ...):** `src/config/divisions.ts`.
+- **About, Contact and advisory service pages:** `src/i18n/pages/en.ts`.
+- **Photos:** add licensed or own greyscale city photos under `public/images/photos/` and set their paths in `site.photos`. Until then a plain dark background is shown.
+- Phase 2 adds content collections for articles, policy updates, research and events; Phase 3 adds the `/admin/` publishing interface.
 
-## 上线（当前：GitHub Pages + Cloudflare DNS）
+## Redirects
 
-- 网站由仓库中的 `.github/workflows/main.yml` 自动发布到 GitHub Pages：每次推送到 `master` 分支即自动构建并上线。
-- 域名 `yataiconsulting.com` 的 DNS 在 Cloudflare，A 记录指向 GitHub Pages（185.199.108–111.153），`www` 为 CNAME → `xiangdongtang.github.io`。
-- 自定义域名在 GitHub 仓库 Settings → Pages 中设置；请勾选 **Enforce HTTPS**。
-- `astro.config.mjs` 中 `site` 必须是 `https://yataiconsulting.com`，且**不能**设置 `base`（网站位于域名根目录）。
-- `public/_headers` 仅在 Cloudflare Pages 上生效，GitHub Pages 会忽略它（保留无害，便于将来迁移）。
+Every old multilingual address (`/en/...`, `/zh/...`, `/vi/...`) is listed in `redirects/redirect-map.csv`. The build creates a redirect page for each one (instant redirect, `noindex`, canonical link to the new page), and `npm run check:redirects` fails the build if any is missing or wrong. True 301 redirects at the edge are prepared in `redirects/cloudflare-bulk-redirects.csv` and are applied in Cloudflare only after approval.
 
-## 开通咨询表单（Web3Forms）
+## Deployment (GitHub Pages + Cloudflare DNS)
 
-1. 打开 https://web3forms.com ，输入接收留言的邮箱，获取 Access Key（发到该邮箱）。
-2. 填入 `src/config/site.ts` 的 `formAccessKey`，提交并推送即可，客户留言会直接发到该邮箱。
+- `.github/workflows/main.yml` builds the site, runs the redirect and English-only checks, and publishes to GitHub Pages on every push to `master`. A failed check stops the deployment.
+- Development happens on the `redesign` branch. Pushing that branch does not deploy anything.
+- The custom domain `yataiconsulting.com` is set in the repository's Settings → Pages; keep **Enforce HTTPS** on.
+- `astro.config.mjs` must keep `site: 'https://yataiconsulting.com'` and must not set `base` (the site is at the domain root).
+- `public/_headers` only takes effect on Cloudflare Pages; GitHub Pages ignores it.
 
-## 上线后
+## Contact form (Web3Forms)
 
-- Google Search Console 与 Bing Webmaster Tools 中添加网站并提交 `https://yataiconsulting.com/sitemap.xml`
-- Cloudflare 后台可开启免费的 Web Analytics（无 Cookie，不需要隐私弹窗）
+1. Create an access key at https://web3forms.com with the mailbox that should receive inquiries.
+2. Put it in `formAccessKey` in `src/config/site.ts`. Until then the form clearly says online submission is not active.
+
+## After launch
+
+- Submit `https://yataiconsulting.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
