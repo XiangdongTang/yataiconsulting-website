@@ -1,7 +1,7 @@
 /**
  * Site-wide settings for the YATAI website.
  *
- * CONTACT DETAILS: these are intentionally left empty. Fill them in only with
+ * CONTACT DETAILS: confirmed by the company (George Tang, Dec 2026). Use only
  * real, confirmed company information. Any empty field is hidden on the site;
  * if all are empty, a "contact details coming soon" notice is shown instead.
  */
@@ -57,11 +57,11 @@ export const site = {
   },
 
   contact: {
-    email: '', // e.g. 'contact@yataiconsulting.com' — only once the mailbox exists
-    phone: '', // e.g. '+84 ...' or '+86 ...'
-    address: '',
+    email: 'georgetang@yataiconsulting.com',
+    phone: '+84 971 231 148 (Phone / WhatsApp)',
+    address: 'L61, NB4 Street, My Xuan B1 - Conac Industrial Zone, Phu My Ward, Ho Chi Minh City, Vietnam',
     wechat: '',
-    zalo: '',
+    zalo: '+84 971 231 148',
   },
 };
 
