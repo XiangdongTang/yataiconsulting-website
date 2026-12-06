@@ -33,7 +33,7 @@ src/
   pages/                  /, /about/, /contact/, /services/, /services/<slug>/, /insights/,
                           /policy-risk/, /industries/ (+3 division pages), /market-intelligence/,
                           /events/, 404, sitemap.xml
-  styles/global.css       Design system: burgundy #7A1420, white and light grey, gold accent, Inter
+  styles/global.css       Design system V2.0: deep navy #0D2B5C, white, business gold #C39A43, Inter
 redirects/
   redirect-map.csv        Old address -> new page (single source for all redirects)
   cloudflare-bulk-redirects.csv  Same map for Cloudflare Bulk Redirects (not applied; needs approval)
@@ -47,7 +47,11 @@ public/images/brand/      Logo files (original logo unchanged), logo symbol, sha
 - **Section pages (Policy & Risk, Industries, ...):** `src/config/divisions.ts`.
 - **About, Contact and advisory service pages:** `src/i18n/pages/en.ts`.
 - **Photos:** add licensed or own greyscale city photos under `public/images/photos/` and set their paths in `site.photos`. Until then a plain dark background is shown.
-- Phase 2 adds content collections for articles, policy updates, research and events; Phase 3 adds the `/admin/` publishing interface.
+- **Articles:** one Markdown file per article in `src/content/insights/` (full page at `/insights/<file-name>/`).
+- **Policy & market updates:** one Markdown file per update in `src/content/updates/` (full page at `/updates/<file-name>/`). Date, country, at least one source and a verification status are required — the build fails without them.
+- **Edit in the browser:** open the file on GitHub, click the pencil icon, save to `master`; the site republishes automatically. The `/admin/` content manager (Sveltia CMS) works the same way once its sign-in helper is set up (see `public/admin/config.yml`).
+- **Contact form:** set `formAccessKey` in `src/config/site.ts` to a Web3Forms access key to deliver inquiries by email. Until then, the form hands the completed inquiry to WhatsApp or email.
+- **Photos and video:** put licensed files under `public/images/photos/` and set them in `site.heroSlides`, `site.heroVideo` and `site.photos`.
 
 ## Redirects
 

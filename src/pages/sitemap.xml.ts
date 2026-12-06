@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { pagePath, pageSlugs } from '../i18n/config';
 import { site } from '../config/site';
+import { getFeed } from '../lib/content';
 
 /** English sitemap. Every indexable page is listed once, at its root-level URL. */
 const extraPaths: string[] = [
@@ -14,12 +15,17 @@ const extraPaths: string[] = [
   '/events/',
 ];
 
-export const GET: APIRoute = ({ site: astroSite }) => {
+export const GET: APIRoute = async ({ site: astroSite }) => {
   const base = astroSite ?? new URL(site.url);
-  const paths = ['/', ...pageSlugs.map((slug) => pagePath(slug)), ...extraPaths];
+  const feed = await getFeed();
+  const lastmod = new Map(feed.map((i) => [i.href, i.date.toISOString().slice(0, 10)]));
+  const paths = ['/', ...pageSlugs.map((slug) => pagePath(slug)), ...extraPaths, ...feed.map((i) => i.href)];
   const unique = [...new Set(paths)];
 
-  const urls = unique.map((p) => `  <url>\n    <loc>${new URL(p, base).href}</loc>\n  </url>`);
+  const urls = unique.map((p) => {
+    const mod = lastmod.get(p);
+    return `  <url>\n    <loc>${new URL(p, base).href}</loc>${mod ? `\n    <lastmod>${mod}</lastmod>` : ''}\n  </url>`;
+  });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

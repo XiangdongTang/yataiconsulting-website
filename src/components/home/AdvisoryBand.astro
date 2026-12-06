@@ -17,10 +17,11 @@ const items = featured.map((slug) => ({ slug, page: getPage(slug) }));
     <ul class="advisory-grid">
       {
         items.map(({ slug, page }) => (
-          <li class="reveal">
+          <li class="reveal" style={`--i:${items.findIndex((x) => x.slug === slug)}`}>
             <a href={pagePath(slug)}>
               <span class="title">{page.title}</span>
               <span class="text">{page.summary}</span>
+              <span class="more">Read more <span aria-hidden="true">→</span></span>
             </a>
           </li>
         ))
@@ -42,12 +43,20 @@ const items = featured.map((slug) => ({ slug, page: getPage(slug) }));
     gap: 0.45rem;
     height: 100%;
     padding: 1.25rem 1.3rem;
-    border-top: 3px solid var(--burgundy-700);
+    border-top: 3px solid var(--brand-700);
+    border-radius: 0 0 var(--radius) var(--radius);
     background: var(--panel);
-    transition: background-color 0.2s var(--ease);
+    transition:
+      background-color 0.3s var(--ease),
+      transform 0.3s var(--ease),
+      box-shadow 0.3s var(--ease),
+      border-color 0.3s var(--ease);
   }
   .advisory-grid a:hover {
-    background: var(--burgundy-50);
+    background: var(--white);
+    border-top-color: var(--gold-500);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
   }
   .title {
     font-weight: 700;
@@ -56,6 +65,12 @@ const items = featured.map((slug) => ({ slug, page: getPage(slug) }));
   .text {
     font-size: 0.93rem;
     color: var(--ink-muted);
+  }
+  .more {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand-700);
   }
   @media (min-width: 640px) {
     .advisory-grid {

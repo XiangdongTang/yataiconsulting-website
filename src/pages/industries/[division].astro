@@ -10,4 +10,4 @@ export function getStaticPaths() {
 const section = sectionPages[Astro.params.division as string];
 ---
 
-<SectionLanding section={section} />
+<SectionLanding section={section} sectionKey={Astro.params.division as string} />

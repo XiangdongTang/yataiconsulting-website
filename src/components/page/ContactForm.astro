@@ -38,6 +38,9 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
       data-msg-error={f.error}
       data-msg-invalid={f.invalid}
       data-msg-copied={f.copied}
+      data-wa={site.whatsapp}
+      data-mail={site.contact.email}
+      data-subject={mailSubject}
     >
       <div class="field">
         <label for="f-name">{f.name} <span class="req" aria-hidden="true">*</span></label>
@@ -98,7 +101,15 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
 
       <div class="form-status field--full" role="status" aria-live="polite" data-form-status hidden>
         <p data-form-status-text></p>
-        {!endpoint && <button type="button" class="btn btn--outline copy-btn" data-copy-btn hidden>{f.copy}</button>}
+        {
+          !endpoint && (
+            <div class="send-alt" data-send-alt hidden>
+              <a class="btn btn--gold" data-send-wa href="#" target="_blank" rel="noopener">{f.sendWhatsApp}</a>
+              <a class="btn btn--outline" data-send-mail href="#">{f.sendEmail}</a>
+              <button type="button" class="btn btn--outline copy-btn" data-copy-btn>{f.copy}</button>
+            </div>
+          )
+        }
       </div>
     </form>
   </div>
@@ -151,6 +162,9 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
     const status = form.querySelector<HTMLElement>('[data-form-status]')!;
     const statusText = form.querySelector<HTMLElement>('[data-form-status-text]')!;
     const copyBtn = form.querySelector<HTMLButtonElement>('[data-copy-btn]');
+    const sendAlt = form.querySelector<HTMLElement>('[data-send-alt]');
+    const waLink = form.querySelector<HTMLAnchorElement>('[data-send-wa]');
+    const mailLink = form.querySelector<HTMLAnchorElement>('[data-send-mail]');
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const endpoint = form.dataset.endpoint ?? '';
     const msg = (k: string) => form.dataset[k] ?? '';
@@ -182,8 +196,14 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
       if ((form.elements.namedItem('website') as HTMLInputElement)?.value) return; // spam trap
 
       if (!endpoint) {
+        // No form backend yet: hand the completed inquiry to WhatsApp or email, already filled in.
+        const text = `New business inquiry via ${location.hostname}\n\n${summary()}`;
+        if (waLink) waLink.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+        if (mailLink)
+          mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(form.dataset.subject ?? '')}&body=${encodeURIComponent(text)}`;
         show(msg('msgNotConnected'), 'info');
-        if (copyBtn) copyBtn.hidden = false;
+        if (sendAlt) sendAlt.hidden = false;
+        sendAlt?.querySelector<HTMLElement>('a')?.focus();
         return;
       }
 
@@ -343,7 +363,21 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
     background: var(--surface);
     border-left: 4px solid var(--navy-700);
   }
+  .send-alt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+    animation: send-in 0.45s var(--ease) both;
+  }
+  @keyframes send-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
   .form-status[hidden],
+  .send-alt[hidden],
   .copy-btn[hidden] {
     display: none;
   }

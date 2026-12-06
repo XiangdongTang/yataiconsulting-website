@@ -1,0 +1,27 @@
+---
+/** Full page for one research article or guide: /insights/<slug>/ */
+import { render } from 'astro:content';
+import DetailPage from '../../components/feed/DetailPage.astro';
+import { getArticles, getFeed, articleHref } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const href = articleHref(entry.id);
+const feed = await getFeed();
+const item = feed.find((i) => i.href === href)!;
+const related = feed.filter((i) => i.href !== href && i.category === item.category).concat(feed.filter((i) => i.href !== href && i.category !== item.category)).slice(0, 3);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Global Insights', path: '/insights/' },
+  { name: entry.data.title, path: href },
+];
+---
+
+<DetailPage item={item} crumbs={crumbs} related={related} updated={entry.data.updated} author={entry.data.author}>
+  <Content />
+</DetailPage>

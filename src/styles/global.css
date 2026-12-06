@@ -1,56 +1,65 @@
 /* ==========================================================================
-   YATAI CONSULTING design system (plan section D)
-   White and light-grey editorial pages, deep burgundy navigation, subtle gold accents.
+   YATAI CONSULTING design system — V2.0
+   Deep navy, white and business gold. One type family (Inter), one radius,
+   one shadow scale, one motion curve. Every animation is switched off when
+   the visitor's system asks for reduced motion.
    ========================================================================== */
 
 :root {
-  /* Brand */
-  --burgundy-700: #7a1420; /* navigation bar, primary buttons, section headings */
-  --burgundy-800: #5c0f18; /* hover and pressed */
-  --burgundy-50: #f8edef; /* category tag backgrounds */
-  --gold-500: #b8892e; /* thin accent rules only */
-  --gold-400: #d2ac5c;
-  --gold-600: #9c7224;
-  --gold-text: #8a6417; /* gold text on white (AA contrast) */
+  /* Brand: deep navy */
+  --brand-950: #040d1f; /* hero and footer grounds */
+  --brand-900: #071833;
+  --brand-800: #0a2147; /* hover and pressed */
+  --brand-700: #0d2b5c; /* navigation bar, primary buttons, section headings */
+  --brand-600: #1a4384;
+  --brand-50: #edf2fa; /* tag and hover backgrounds */
+
+  /* Business gold */
+  --gold-300: #e6cd8f;
+  --gold-400: #d6b25e; /* gold on navy */
+  --gold-500: #c39a43; /* rules, buttons on dark */
+  --gold-600: #a37c2c;
+  --gold-text: #7d5e1a; /* gold text on white (AA contrast) */
+
   --white: #ffffff;
-  --charcoal: #1f2329; /* footer and dark bands */
-  --photo-overlay: rgb(7 7 7 / 0.6);
+  --charcoal: var(--brand-950);
+  --photo-overlay: rgb(4 13 31 / 0.62);
 
   /* Neutrals */
-  --ink: #1b1e24;
-  --ink-muted: #5b6270;
-  --muted: #5b6270;
-  --line: #e1e4e9;
-  --panel: #f8f9f9; /* sidebar list boxes */
-  --surface: #f3f4f6; /* light-grey section bands */
-  --surface-warm: #f8f9f9;
+  --ink: #111a2b;
+  --ink-muted: #4f5b6e;
+  --muted: #4f5b6e;
+  --line: #dfe4ec;
+  --panel: #f6f8fb;
+  --surface: #f2f5f9;
+  --surface-warm: #f8f9fb;
 
-  /* Legacy names used by existing components, mapped onto the new palette */
-  --navy-950: #121418;
-  --navy-900: #1b1e24;
-  --navy-800: #2a2e36;
-  --navy-700: #7a1420;
+  /* Older names still used by some components, mapped onto the palette */
+  --navy-950: var(--brand-950);
+  --navy-900: var(--brand-900);
+  --navy-800: var(--brand-800);
+  --navy-700: var(--brand-700);
 
-  /* Type: one family, self-hosted (Inter) */
   --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
 
   /* Layout */
   --container: 1240px;
   --gutter: clamp(1rem, 4vw, 1.5rem);
-  --topbar-h: 72px; /* white logo row */
-  --navbar-h: 56px; /* burgundy menu bar */
+  --topbar-h: 72px;
+  --navbar-h: 56px;
   --header-h: calc(var(--topbar-h) + var(--navbar-h));
-  --radius: 4px;
-  --radius-sm: 2px;
-  --shadow-sm: 0 1px 2px rgb(27 30 36 / 0.06);
-  --shadow-md: 0 8px 24px rgb(27 30 36 / 0.08);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow-sm: 0 1px 2px rgb(10 33 71 / 0.06);
+  --shadow-md: 0 10px 28px rgb(10 33 71 / 0.1);
+  --shadow-lg: 0 22px 48px rgb(10 33 71 / 0.16);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (max-width: 1099px) {
   :root {
     --topbar-h: 60px;
-    --header-h: 60px; /* the menu bar folds into the drawer */
+    --header-h: 60px;
   }
 }
 
@@ -70,15 +79,12 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-body {
-  line-height: 1.65;
+  overflow-x: clip;
 }
 
 img,
@@ -98,9 +104,10 @@ h3,
 h4 {
   margin: 0;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.22;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 p {
@@ -114,20 +121,31 @@ ul {
 }
 
 :focus-visible {
-  outline: 3px solid var(--burgundy-700);
+  outline: 3px solid var(--gold-500);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* ---------- Page transitions (browsers that support cross-document view transitions) ---------- */
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 180ms var(--ease) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 260ms var(--ease) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
   }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
@@ -158,7 +176,7 @@ ul {
   top: -100px;
   z-index: 200;
   padding: 0.6rem 1rem;
-  background: var(--burgundy-700);
+  background: var(--brand-700);
   color: var(--white);
   border-radius: var(--radius-sm);
 }
@@ -177,7 +195,7 @@ ul {
 }
 
 .section--navy {
-  background: var(--navy-900);
+  background: var(--brand-900);
   color: rgb(255 255 255 / 0.82);
 }
 .section--navy h2,
@@ -203,7 +221,7 @@ ul {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--burgundy-700);
+  color: var(--gold-text);
 }
 .kicker::before {
   content: '';
@@ -231,6 +249,7 @@ ul {
 /* ---------- Buttons ---------- */
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -239,93 +258,190 @@ ul {
   padding: 0.7rem 1.5rem;
   border: 1.5px solid transparent;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 650;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    transform 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn:active {
+  transform: translateY(0);
 }
 
-/* Primary button: burgundy (the class names --gold and --navy are kept for existing components) */
+/* Primary: navy on light grounds */
 .btn--primary,
-.btn--gold,
 .btn--navy {
-  background: var(--burgundy-700);
+  background: var(--brand-700);
   color: var(--white);
 }
 .btn--primary:hover,
-.btn--gold:hover,
 .btn--navy:hover {
-  background: var(--burgundy-800);
+  background: var(--brand-800);
+}
+
+/* Gold: the main call to action on dark grounds */
+.btn--gold {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: var(--brand-950);
+}
+.btn--gold:hover {
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
 }
 
 .btn--outline-light {
-  border-color: rgb(255 255 255 / 0.45);
+  border-color: rgb(255 255 255 / 0.5);
   color: var(--white);
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(4px);
 }
 .btn--outline-light:hover {
   background: var(--white);
   border-color: var(--white);
-  color: var(--ink);
+  color: var(--brand-900);
 }
 
 .btn--outline {
-  border-color: var(--burgundy-700);
-  color: var(--burgundy-700);
+  border-color: var(--brand-700);
+  color: var(--brand-700);
 }
 .btn--outline:hover {
-  background: var(--burgundy-700);
+  background: var(--brand-700);
   color: var(--white);
 }
 
-/* ---------- Editorial section header (burgundy heading + full-width rule) ---------- */
+.btn .arrow {
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Editorial section header (navy heading + gold-tipped rule) ---------- */
 
 .section-header {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.75rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--burgundy-700);
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.section-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 72px;
+  height: 3px;
+  background: var(--gold-500);
 }
 .section-header h2 {
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.375rem);
-  color: var(--burgundy-700);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+  color: var(--brand-700);
 }
 .section-header a {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--burgundy-700);
+  font-weight: 650;
+  color: var(--brand-700);
   white-space: nowrap;
 }
 .section-header a:hover {
-  text-decoration: underline;
+  color: var(--gold-text);
 }
 
-/* ---------- Gentle entrance animation (switched off for reduced motion) ---------- */
+/* ---------- Cards (shared) ---------- */
+
+.card {
+  position: relative;
+  display: grid;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.tag--gold {
+  background: #f7efdc;
+  color: var(--gold-text);
+}
+
+/* ---------- Scroll-triggered entrance (CSS hides only when JS runs and motion is allowed) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(24px);
     transition:
-      opacity 0.25s var(--ease),
-      transform 0.25s var(--ease);
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js .reveal--left {
+    transform: translateX(-32px);
+  }
+  .js .reveal--right {
+    transform: translateX(32px);
+  }
+  .js .reveal--zoom {
+    transform: scale(0.96);
   }
   .js .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

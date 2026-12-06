@@ -27,7 +27,7 @@ const { title, kicker, lead, crumbs, points, actions = [] } = Astro.props;
 const photo = site.photos.pageBanner || null;
 ---
 
-<section class="page-banner" aria-labelledby="page-title" style={photo ? `--banner-photo: url('${photo}')` : undefined}>
+<section class="page-banner" aria-labelledby="page-title" style={photo ? `--banner-photo: url('${photo}'); --banner-overlay: var(--photo-overlay)` : undefined}>
   <div class="container page-banner__inner">
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol>
@@ -90,10 +90,47 @@ const photo = site.photos.pageBanner || null;
     color: rgb(255 255 255 / 0.82);
     background-color: var(--charcoal);
     background-image:
-      linear-gradient(var(--photo-overlay), var(--photo-overlay)),
-      var(--banner-photo, linear-gradient(160deg, #2f333b 0%, #16181c 100%));
+      linear-gradient(var(--banner-overlay, transparent), var(--banner-overlay, transparent)),
+      var(--banner-photo, radial-gradient(90% 140% at 85% 10%, #164087 0%, #0a2147 45%, #040d1f 100%));
     background-size: cover;
     background-position: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* fine gold dot grid and a slow light sweep give the plain banner depth */
+  .page-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgb(214 178 94 / 0.18) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+  }
+  .page-banner::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-500), transparent 70%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .page-banner h1,
+    .page-banner__lead,
+    .page-banner__kicker {
+      animation: banner-in 0.8s var(--ease) both;
+    }
+    .page-banner__lead {
+      animation-delay: 0.15s;
+    }
+  }
+  @keyframes banner-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
   }
 
   .crumbs ol {

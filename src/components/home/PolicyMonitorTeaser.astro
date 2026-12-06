@@ -1,47 +1,69 @@
 ---
 /**
- * Policy & Risk Monitor block, placed directly under the hero (most prominent section).
- * Phase 1 shows what the monitor tracks; Phase 2 fills it with the latest dated, sourced updates.
+ * Policy & Risk Monitor (most prominent homepage section): the latest dated, sourced
+ * policy updates, each linking to its full page, beside the topics the monitor covers.
  */
 import { sectionPages } from '../../config/divisions';
+import { formatDate, getFeed } from '../../lib/content';
 
 const s = sectionPages['policy-risk'];
+const latest = (await getFeed((i) => i.kind === 'policy')).slice(0, 4);
 ---
 
 <section class="section monitor" aria-labelledby="monitor-title">
   <div class="container">
     <div class="section-header">
       <h2 id="monitor-title">Policy &amp; Risk Monitor</h2>
-      <a href="/policy-risk/">Open the monitor</a>
+      <a href="/policy-risk/">Open the monitor →</a>
     </div>
     <div class="monitor-grid">
-      <div class="monitor-intro reveal">
+      <div class="monitor-intro reveal reveal--left">
         <p class="monitor-lead">{s.lead}</p>
-        <p class="monitor-note">
-          Every update shows its date, source, country or region and verification status. The first updates are being prepared.
-        </p>
+        <p class="monitor-note">Every update shows its date, source, country or region and verification status, and opens to the full text with links to the original documents.</p>
+        <ul class="monitor-topics" aria-label="Topics the monitor covers">
+          {s.focus.map((f) => <li>{f}</li>)}
+        </ul>
       </div>
-      <ul class="monitor-topics reveal" aria-label="Topics the monitor covers">
-        {s.focus.map((f) => <li>{f}</li>)}
-      </ul>
+
+      <ol class="ticker" aria-label="Latest policy updates">
+        {
+          latest.map((u, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              <a href={u.href} class="ticker__item">
+                <span class="ticker__date">
+                  <time datetime={u.date.toISOString().slice(0, 10)}>{formatDate(u.date)}</time>
+                </span>
+                <span class="ticker__body">
+                  <span class="ticker__meta">
+                    <span class="ticker__country">{u.region}</span>
+                    <span class="ticker__cat">{u.category}</span>
+                  </span>
+                  <span class="ticker__title">{u.title}</span>
+                  <span class="ticker__verify">{u.verification} · {u.sources.length} sources</span>
+                </span>
+                <span class="ticker__go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </div>
 </section>
 
 <style>
   .monitor {
-    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
     background: var(--white);
   }
   .monitor-grid {
     display: grid;
-    gap: 1.75rem;
+    gap: 2rem;
   }
   .monitor-lead {
     font-size: 1.15rem;
     font-weight: 500;
     line-height: 1.6;
-    color: var(--ink);
   }
   .monitor-note {
     margin-top: 0.9rem;
@@ -50,27 +72,114 @@ const s = sectionPages['policy-risk'];
     color: var(--ink-muted);
   }
   .monitor-topics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.4rem;
   }
   .monitor-topics li {
-    padding: 0.7rem 0.9rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 550;
+    color: var(--brand-700);
+  }
+  .ticker {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .ticker__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.1rem 0.5rem 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+    transition:
+      background 0.3s var(--ease),
+      padding 0.3s var(--ease);
+  }
+  .ticker__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold-500);
+    transform: scaleY(0);
+    transition: transform 0.3s var(--ease);
+  }
+  .ticker__item:hover {
     background: var(--panel);
-    border-left: 3px solid var(--burgundy-700);
-    font-size: 0.93rem;
-    font-weight: 500;
+    padding-left: 1rem;
+  }
+  .ticker__item:hover::before {
+    transform: scaleY(1);
+  }
+  .ticker__date {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand-700);
+    font-variant-numeric: tabular-nums;
+  }
+  .ticker__body {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .ticker__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ticker__country {
+    color: var(--gold-text);
+  }
+  .ticker__cat {
+    color: var(--ink-muted);
+  }
+  .ticker__title {
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .ticker__item:hover .ticker__title {
+    color: var(--brand-700);
+  }
+  .ticker__verify {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+  .ticker__go {
+    align-self: center;
+    color: var(--brand-700);
+    transition: transform 0.3s var(--ease);
+  }
+  .ticker__item:hover .ticker__go {
+    transform: translateX(4px);
+  }
+  @media (max-width: 519px) {
+    .ticker__item {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .ticker__date {
+      grid-column: 1 / -1;
+    }
   }
   @media (min-width: 1024px) {
     .monitor-grid {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 3rem;
+      gap: 3.5rem;
       align-items: start;
-    }
-  }
-  @media (max-width: 479px) {
-    .monitor-topics {
-      grid-template-columns: 1fr;
     }
   }
 </style>

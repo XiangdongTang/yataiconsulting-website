@@ -1,0 +1,94 @@
+# YATAI CONSULTING content manager (Sveltia CMS)
+# Editors can only create and edit the content folders below; the CMS never changes source code.
+# Each save is a commit to master, and GitHub Actions republishes the site in about two minutes.
+#
+# ACTIVATION (not active yet): sign-in needs a small OAuth helper, because GitHub Pages has no server.
+#   1. Deploy the free "sveltia-cms-auth" Cloudflare Worker (https://github.com/sveltia/sveltia-cms-auth)
+#      and create a GitHub OAuth App whose callback URL is <worker-url>/callback.
+#   2. Put the worker address in base_url below and remove the "#".
+#   3. Only GitHub accounts with write access to the repository can sign in.
+backend:
+  name: github
+  repo: XiangdongTang/yataiconsulting-website
+  branch: master
+  # base_url: https://yatai-cms-auth.<your-account>.workers.dev
+  commit_messages:
+    create: 'Content: add {{collection}} "{{slug}}"'
+    update: 'Content: update {{collection}} "{{slug}}"'
+    delete: 'Content: remove {{collection}} "{{slug}}"'
+
+publish_mode: editorial_workflow   # drafts and reviews before publishing
+media_folder: public/images/uploads
+public_folder: /images/uploads
+site_url: https://yataiconsulting.com
+logo_url: /images/brand/yatai-symbol-192.png
+
+categories: &categories
+  - Policy & Risk
+  - Trade & Investment
+  - New Energy & Industry
+  - Climate & Sustainability
+  - AI & Transformation
+  - Practical Guides
+  - Company News
+verification: &verification
+  - Verified against official source
+  - Reported by credible secondary sources
+  - Developing, details may change
+  - Analysis, YATAI view
+
+collections:
+  - name: updates
+    label: Policy & Market Updates
+    label_singular: Update
+    folder: src/content/updates
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date}} · {{country}} · {{title}}'
+    sortable_fields: [date, title, country]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date of the policy event, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: stream, label: Appears in, widget: select, options: [{ label: Policy & Risk Monitor, value: policy }, { label: Market Intelligence, value: market }] }
+      - { name: category, label: Category, widget: select, options: *categories }
+      - { name: country, label: Country or region, widget: string }
+      - { name: summary, label: Summary (max 400 characters), widget: text }
+      - { name: impact, label: What it means for business, widget: text, required: false }
+      - name: sources
+        label: Sources (at least one)
+        widget: list
+        min: 1
+        fields:
+          - { name: name, label: Source name and date, widget: string }
+          - { name: url, label: Link, widget: string, required: false }
+      - { name: verification, label: Verification status, widget: select, options: *verification }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Full text, widget: markdown, required: false }
+
+  - name: insights
+    label: Insights & Research
+    label_singular: Article
+    folder: src/content/insights
+    create: true
+    slug: '{{slug}}'
+    summary: '{{date}} · {{category}} · {{title}}'
+    sortable_fields: [date, title, category]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publication date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: updated, label: Last updated, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD, required: false }
+      - { name: category, label: Category, widget: select, options: *categories }
+      - { name: region, label: Region, widget: string, default: Global }
+      - { name: summary, label: Summary (max 320 characters), widget: text }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - name: sources
+        label: Sources
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Source name and date, widget: string }
+          - { name: url, label: Link, widget: string, required: false }
+      - { name: verification, label: Verification status, widget: select, options: *verification }
+      - { name: author, label: Author, widget: string, default: YATAI CONSULTING }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Full text, widget: markdown }

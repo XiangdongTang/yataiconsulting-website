@@ -19,7 +19,7 @@ const walk = (dir) =>
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 
-const files = walk(dist).filter((f) => /\.(html|xml|txt)$/.test(f));
+const files = walk(dist).filter((f) => /\.(html|xml|txt|json|yml)$/.test(f));
 
 // Chinese (CJK ideographs and punctuation) and letters used only in Vietnamese.
 const nonEnglish = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]|[\u0102\u0103\u00c2\u00e2\u0110\u0111\u00ca\u00ea\u00d4\u00f4\u01a0\u01a1\u01af\u01b0]|[\u1ea0-\u1ef9]/u;

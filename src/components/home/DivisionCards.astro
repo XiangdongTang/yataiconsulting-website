@@ -1,21 +1,45 @@
 ---
-/** The six business divisions, each linking to its section page. */
+/** The six business divisions as interactive cards, each opening its full division page. */
 import { divisions } from '../../config/divisions';
+
+/* Simple line icons, one per division (navy stroke, gold accent on hover). */
+const icons = [
+  'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z',
+  'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+  'M5 21c0-9 5-14 15-16-1 10-6 15-15 16Zm0 0 8-8',
+  'M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M6 6h12v12H6zM10 10h4v4h-4z',
+  'M3 17l6-6 4 4 8-8M15 7h6v6',
+  'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.3c.5-.2 1-.3 1.5-.3 3.3 0 6 2.7 6 6',
+];
 ---
 
 <section class="section divisions" aria-labelledby="divisions-title">
   <div class="container">
-    <div class="section-header">
-      <h2 id="divisions-title">Six business divisions</h2>
+    <div class="section-head reveal">
+      <p class="kicker">What we cover</p>
+      <h2 id="divisions-title" class="section-title">Six business divisions</h2>
+      <p class="section-intro">
+        Each division follows one force that is changing international business and turns it into dated, sourced research and practical advice.
+      </p>
     </div>
     <ul class="division-grid">
       {
-        divisions.map((d) => (
-          <li class="reveal">
-            <a href={d.href}>
-              <span class="num">{d.number}</span>
-              <span class="name">{d.name}</span>
-              <span class="text">{d.summary}</span>
+        divisions.map((d, i) => (
+          <li class="reveal" style={`--i:${i % 3}`}>
+            <a href={d.href} class="dcard">
+              <span class="dcard__top">
+                <span class="dcard__icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={icons[i]} />
+                  </svg>
+                </span>
+                <span class="dcard__num">{d.number}</span>
+              </span>
+              <span class="dcard__name">{d.name}</span>
+              <span class="dcard__text">{d.summary}</span>
+              <span class="dcard__more">
+                Explore division <span aria-hidden="true">→</span>
+              </span>
             </a>
           </li>
         ))
@@ -26,56 +50,125 @@ import { divisions } from '../../config/divisions';
 
 <style>
   .divisions {
-    padding-block: clamp(2.5rem, 5vw, 3.75rem);
-    background: var(--surface);
+    background:
+      radial-gradient(60% 50% at 100% 0%, rgb(195 154 67 / 0.08), transparent 70%),
+      var(--surface);
   }
   .division-grid {
     display: grid;
-    gap: 1rem;
+    gap: 1.25rem;
   }
-  .division-grid a {
+  .dcard {
+    position: relative;
     display: grid;
-    grid-template-rows: auto auto 1fr;
-    gap: 0.4rem;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.75rem;
     height: 100%;
-    padding: 1.3rem 1.4rem 1.4rem;
+    padding: 1.6rem 1.6rem 1.4rem;
     background: var(--white);
     border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
     transition:
-      box-shadow 0.2s var(--ease),
-      border-color 0.2s var(--ease);
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease),
+      color 0.4s var(--ease);
   }
-  .division-grid a:hover {
-    border-color: var(--burgundy-700);
-    box-shadow: var(--shadow-md);
+  /* navy panel that rises from the bottom on hover */
+  .dcard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg, var(--brand-700), var(--brand-950));
+    transform: translateY(101%);
+    transition: transform 0.45s var(--ease);
   }
-  .division-grid a:hover .name {
-    color: var(--burgundy-700);
+  .dcard__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  .num {
-    font-size: 1.6rem;
-    font-weight: 300;
+  .dcard__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--brand-50);
+    color: var(--brand-700);
+    transition:
+      background 0.4s var(--ease),
+      color 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .dcard__num {
+    font-size: 2.2rem;
+    font-weight: 250;
     line-height: 1;
     color: var(--gold-500);
   }
-  .name {
-    font-size: 1.05rem;
+  .dcard__name {
+    font-size: 1.12rem;
     font-weight: 700;
     line-height: 1.35;
     color: var(--ink);
+    transition: color 0.4s var(--ease);
   }
-  .text {
-    font-size: 0.94rem;
+  .dcard__text {
+    font-size: 0.95rem;
     color: var(--ink-muted);
+    transition: color 0.4s var(--ease);
+  }
+  .dcard__more {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--brand-700);
+    transition: color 0.4s var(--ease);
+  }
+  .dcard__more span {
+    display: inline-block;
+    transition: transform 0.3s var(--ease);
+  }
+  .dcard:hover,
+  .dcard:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .dcard:hover::before,
+  .dcard:focus-visible::before {
+    transform: none;
+  }
+  .dcard:hover .dcard__icon,
+  .dcard:focus-visible .dcard__icon {
+    background: var(--gold-500);
+    color: var(--brand-950);
+    transform: rotate(-8deg) scale(1.06);
+  }
+  .dcard:hover .dcard__name,
+  .dcard:focus-visible .dcard__name {
+    color: var(--white);
+  }
+  .dcard:hover .dcard__text,
+  .dcard:focus-visible .dcard__text {
+    color: rgb(255 255 255 / 0.78);
+  }
+  .dcard:hover .dcard__more,
+  .dcard:focus-visible .dcard__more {
+    color: var(--gold-400);
+  }
+  .dcard:hover .dcard__more span {
+    transform: translateX(5px);
   }
   @media (min-width: 640px) {
     .division-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 1024px) {
     .division-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

@@ -1,68 +1,496 @@
 ---
-/** Homepage hero (decision 14): headline, positioning, description and two actions. */
+/**
+ * Homepage hero (V2.0): full-screen, animated.
+ *  - Background: optional muted video (site.heroVideo) or per-slide licensed photos (site.heroSlides[].photo);
+ *    otherwise a live canvas of a global business network drawn in navy and gold.
+ *  - Slides rotate every 7 s with fade-in text; a pause button and dot controls meet WCAG 2.2.2.
+ *  - With reduced motion: no rotation, no canvas animation (a single still frame is drawn).
+ */
 import { site } from '../../config/site';
 
-const photo = site.photos.hero || null;
+const slides = site.heroSlides;
+const video = site.heroVideo || null;
 ---
 
-<section class="home-hero" aria-labelledby="hero-title" style={photo ? `--hero-photo: url('${photo}')` : undefined}>
-  <div class="container home-hero__inner">
-    <p class="home-hero__kicker">{site.positioning}</p>
-    <h1 id="hero-title">{site.headline}</h1>
-    <p class="home-hero__lead">{site.heroDescription}</p>
-    <div class="home-hero__actions">
-      <a class="btn btn--primary" href="/insights/">Explore Insights</a>
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights" data-hero>
+  <div class="hero__bg" aria-hidden="true">
+    {
+      video ? (
+        <video class="hero__video" src={video} autoplay muted loop playsinline preload="metadata" />
+      ) : (
+        slides.map((s, i) =>
+          s.photo ? <div class:list={['hero__photo', { 'is-active': i === 0 }]} data-photo={i} style={`background-image:url('${s.photo}')`} /> : null,
+        )
+      )
+    }
+    <canvas class="hero__canvas" data-hero-canvas></canvas>
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <p class="hero__positioning anim" style="--d:0">{site.positioning}</p>
+
+    <div class="hero__slides" aria-live="off" data-slides>
+      {
+        slides.map((s, i) => (
+          <div
+            class:list={['hero__slide', { 'is-active': i === 0 }]}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${slides.length}`}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            data-slide
+          >
+            <p class="hero__label">{s.label}</p>
+            {i === 0 ? <h1 id="hero-title">{s.title}</h1> : <p class="hero__title">{s.title}</p>}
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="hero__lead anim" style="--d:2">{site.heroDescription}</p>
+
+    <div class="hero__actions anim" style="--d:3">
+      <a class="btn btn--gold" href="/insights/">Explore Insights <span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn btn--outline-light" href="/contact/">Talk to an Advisor</a>
     </div>
+
+    <div class="hero__controls anim" style="--d:4">
+      <button type="button" class="hero__pause" data-hero-pause aria-label="Pause slide rotation">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="i-pause" x="2" y="1" width="3" height="12" /><rect class="i-pause" x="9" y="1" width="3" height="12" /><path class="i-play" d="M3 1l10 6-10 6z" /></svg>
+      </button>
+      <div class="hero__dots" role="tablist" aria-label="Choose slide">
+        {
+          slides.map((s, i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Slide ${i + 1}: ${s.label}`} data-dot={i}>
+              <span />
+            </button>
+          ))
+        }
+      </div>
+    </div>
   </div>
+
+  <a class="hero__scroll" href="#monitor-title" aria-label="Scroll to the Policy & Risk Monitor">
+    <span aria-hidden="true"></span>
+  </a>
 </section>
 
 <style>
-  .home-hero {
-    color: rgb(255 255 255 / 0.85);
-    background-color: var(--charcoal);
-    background-image:
-      linear-gradient(90deg, rgb(7 7 7 / 0.72) 0%, rgb(7 7 7 / 0.45) 100%),
-      var(--hero-photo, linear-gradient(160deg, #343842 0%, #15171b 100%));
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: calc(100svh - var(--header-h));
+    min-height: clamp(560px, calc(100svh - var(--header-h)), 860px);
+    color: rgb(255 255 255 / 0.86);
+    background: radial-gradient(120% 90% at 75% 30%, #123a78 0%, var(--brand-900) 45%, var(--brand-950) 100%);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__bg,
+  .hero__canvas,
+  .hero__video,
+  .hero__photo,
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero__bg {
+    z-index: -1;
+  }
+  .hero__video {
+    object-fit: cover;
+  }
+  .hero__photo {
     background-size: cover;
     background-position: center;
+    opacity: 0;
+    transform: scale(1.08);
+    transition:
+      opacity 1.4s var(--ease),
+      transform 8s linear;
   }
-  .home-hero__inner {
+  .hero__photo.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero__shade {
+    background:
+      linear-gradient(90deg, rgb(4 13 31 / 0.88) 0%, rgb(4 13 31 / 0.55) 55%, rgb(4 13 31 / 0.2) 100%),
+      linear-gradient(0deg, rgb(4 13 31 / 0.7) 0%, transparent 40%);
+  }
+
+  .hero__inner {
+    position: relative;
     display: grid;
     align-content: center;
-    min-height: clamp(360px, 52vh, 460px);
-    padding-block: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(3.5rem, 9vh, 6rem) clamp(5rem, 12vh, 7rem);
   }
-  .home-hero__kicker {
-    margin-bottom: 1rem;
-    font-size: 0.85rem;
+  .hero__positioning {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--gold-400);
   }
-  .home-hero h1 {
-    max-width: 18em;
-    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 2.9rem);
-    font-weight: 650;
-    line-height: 1.18;
+  .hero__positioning::before {
+    content: '';
+    width: 36px;
+    height: 2px;
+    background: var(--gold-500);
+  }
+
+  .hero__slides {
+    display: grid;
+    margin-top: 1.4rem;
+    max-width: 920px;
+  }
+  .hero__slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.8s var(--ease),
+      visibility 0s linear 0.8s;
+  }
+  .hero__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s var(--ease);
+  }
+  .hero__label {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.7);
+  }
+  .hero h1,
+  .hero__title {
+    font-size: clamp(2.1rem, 1.1rem + 4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     color: var(--white);
+    text-wrap: balance;
   }
-  .home-hero__lead {
+  .hero__slide.is-active h1,
+  .hero__slide.is-active .hero__title {
+    animation: rise 0.9s var(--ease) both;
+  }
+
+  .hero__lead {
     max-width: 44em;
-    margin-top: 1.25rem;
-    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 0.95rem + 0.35vw, 1.18rem);
     line-height: 1.75;
+    color: rgb(255 255 255 / 0.78);
   }
-  .home-hero__actions {
+  .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
+    gap: 0.8rem;
+    margin-top: 2.2rem;
   }
+
+  .hero__controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .hero__pause {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+  }
+  .hero__pause svg {
+    fill: currentColor;
+  }
+  .hero__pause .i-play,
+  .hero.is-paused .hero__pause .i-pause {
+    display: none;
+  }
+  .hero.is-paused .hero__pause .i-play {
+    display: inline;
+  }
+  .hero__dots {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .hero__dots button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .hero__dots span {
+    position: relative;
+    width: 32px;
+    height: 3px;
+    background: rgb(255 255 255 / 0.3);
+    overflow: hidden;
+  }
+  .hero__dots span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-400);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .hero__dots [aria-selected='true'] span::after {
+    transform: scaleX(1);
+  }
+  .hero.is-auto .hero__dots [aria-selected='true'] span::after {
+    animation: progress var(--dur, 7s) linear both;
+  }
+  .hero.is-paused .hero__dots [aria-selected='true'] span::after {
+    animation-play-state: paused;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    transform: translateX(-50%);
+  }
+  .hero__scroll span {
+    width: 22px;
+    height: 34px;
+    border: 2px solid rgb(255 255 255 / 0.55);
+    border-radius: 12px;
+    position: relative;
+  }
+  .hero__scroll span::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 3px;
+    height: 7px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--gold-400);
+    animation: wheel 1.8s var(--ease) infinite;
+  }
+
+  /* Staggered entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .anim {
+      animation: rise 0.9s var(--ease) both;
+      animation-delay: calc(var(--d) * 140ms + 150ms);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes wheel {
+    0% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
   @media (max-width: 639px) {
-    .home-hero__actions .btn {
+    .hero__actions .btn {
       flex: 1 1 100%;
+    }
+    .hero__scroll {
+      display: none;
     }
   }
 </style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const photos = [...hero.querySelectorAll<HTMLElement>('[data-photo]')];
+    const pauseBtn = hero.querySelector<HTMLButtonElement>('[data-hero-pause]')!;
+    const DURATION = 7000;
+    let index = 0;
+    let timer = 0;
+    let paused = reduce.matches;
+
+    const go = (n: number) => {
+      index = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === index);
+        if (i === index) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === index)));
+      photos.forEach((p) => p.classList.toggle('is-active', p.dataset.photo === String(index)));
+      // restart the progress bar animation
+      hero.classList.remove('is-auto');
+      void hero.offsetWidth;
+      if (!paused) hero.classList.add('is-auto');
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      if (!paused && slides.length > 1) timer = window.setInterval(() => go(index + 1), DURATION);
+    };
+    const setPaused = (p: boolean) => {
+      paused = p;
+      hero.classList.toggle('is-paused', p);
+      hero.classList.toggle('is-auto', !p);
+      pauseBtn.setAttribute('aria-label', p ? 'Play slide rotation' : 'Pause slide rotation');
+      schedule();
+    };
+
+    hero.style.setProperty('--dur', `${DURATION}ms`);
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        go(Number(d.dataset.dot));
+        schedule();
+      }),
+    );
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+    hero.addEventListener('focusin', () => clearInterval(timer));
+    hero.addEventListener('focusout', () => schedule());
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : schedule()));
+    setPaused(paused);
+
+    /* ---- Animated global network on canvas ---- */
+    const canvas = hero.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+    const ctx = canvas?.getContext('2d');
+    if (canvas && ctx) {
+      type Node = { x: number; y: number; vx: number; vy: number; r: number; hub: boolean };
+      let w = 0;
+      let h = 0;
+      let nodes: Node[] = [];
+      let raf = 0;
+      let visible = true;
+      let t = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const seed = () => {
+        const count = Math.round(Math.min(110, Math.max(40, (w * h) / 14000)));
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          r: i % 9 === 0 ? 2.6 : 1.3,
+          hub: i % 9 === 0,
+        }));
+      };
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seed();
+        draw();
+      };
+      const LINK = 150;
+      const draw = () => {
+        ctx.clearRect(0, 0, w, h);
+        // faint latitude curves for a globe feel
+        ctx.lineWidth = 1;
+        for (let k = 1; k <= 5; k++) {
+          ctx.strokeStyle = `rgba(214,178,94,${0.05})`;
+          ctx.beginPath();
+          ctx.ellipse(w * 0.72, h * 0.55, w * 0.12 * k, h * 0.06 * k, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < LINK) {
+              const alpha = (1 - d / LINK) * (a.hub || b.hub ? 0.42 : 0.22);
+              ctx.strokeStyle = a.hub || b.hub ? `rgba(214,178,94,${alpha})` : `rgba(140,175,230,${alpha})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+        for (const n of nodes) {
+          ctx.fillStyle = n.hub ? '#d6b25e' : 'rgba(200,220,255,0.75)';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.hub ? n.r + Math.sin(t / 30 + n.x) * 0.8 : n.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (n.hub) {
+            ctx.strokeStyle = 'rgba(214,178,94,0.25)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 8 + ((t / 2 + n.y) % 18), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+      };
+      const step = () => {
+        t++;
+        for (const n of nodes) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -20) n.x = w + 20;
+          if (n.x > w + 20) n.x = -20;
+          if (n.y < -20) n.y = h + 20;
+          if (n.y > h + 20) n.y = -20;
+        }
+        draw();
+        raf = requestAnimationFrame(step);
+      };
+      const start = () => {
+        cancelAnimationFrame(raf);
+        if (!reduce.matches && visible && !document.hidden) raf = requestAnimationFrame(step);
+      };
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+      const io = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        start();
+      });
+      io.observe(hero);
+      document.addEventListener('visibilitychange', start);
+      reduce.addEventListener('change', start);
+      resize();
+      start();
+    }
+  }
+</script>
