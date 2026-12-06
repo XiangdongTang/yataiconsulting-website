@@ -1,8 +1,7 @@
 import type { PageSlug } from '../config';
 
 /**
- * Content model for inner pages. Each language file (zh.ts / en.ts / vi.ts in this folder)
- * provides a PageContent for every slug, written independently in that language.
+ * Content model for content pages. en.ts in this folder provides a PageContent for every slug.
  */
 
 export interface CardItem {

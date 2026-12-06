@@ -37,6 +37,11 @@ jobs:
       - name: Build Astro website
         run: npm run build
 
+      - name: Check redirects and English-only output
+        run: |
+          npm run check:redirects
+          npm run check:english
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

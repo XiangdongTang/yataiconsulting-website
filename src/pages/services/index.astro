@@ -1,0 +1,99 @@
+---
+/** Advisory Services index (decision 13): reached from ABOUT US -> Advisory Services. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/page/PageBanner.astro';
+import CooperationCTA from '../../components/home/CooperationCTA.astro';
+import { pagePath, serviceSlugs } from '../../i18n/config';
+import { getPage } from '../../i18n/pages';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About Us', path: '/about/' },
+  { name: 'Advisory Services', path: '/services/' },
+];
+const services = serviceSlugs.map((slug) => ({ slug, page: getPage(slug) }));
+---
+
+<BaseLayout
+  path="/services/"
+  title="Advisory Services | YATAI CONSULTING"
+  description="Advisory services from YATAI CONSULTING: business and operations consulting, cross-border services between China and Vietnam, trade and supply chain, and market expansion."
+  breadcrumbs={crumbs}
+>
+  <PageBanner
+    kicker="About Us"
+    title="Advisory Services"
+    lead="Practical advisory support for companies working across borders, from market entry and company setup to supply chains and operations."
+    crumbs={crumbs}
+  />
+
+  <section class="section" id="content" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="services-title">Our services</h2>
+      </div>
+      <ul class="service-grid">
+        {
+          services.map(({ slug, page }) => (
+            <li class="reveal">
+              <a href={pagePath(slug)}>
+                <span class="service-title">{page.title}</span>
+                <span class="service-text">{page.summary}</span>
+                <span class="service-more">Learn more</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CooperationCTA />
+</BaseLayout>
+
+<style>
+  .service-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .service-grid a {
+    display: grid;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--burgundy-700);
+    background: var(--white);
+    transition: box-shadow 0.2s var(--ease);
+  }
+  .service-grid a:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .service-grid a:hover .service-title {
+    color: var(--burgundy-700);
+  }
+  .service-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .service-text {
+    color: var(--ink-muted);
+  }
+  .service-more {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--burgundy-700);
+  }
+  @media (min-width: 640px) {
+    .service-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .service-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

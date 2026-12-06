@@ -1,11 +1,7 @@
 ---
-import { localizePath, t, type Lang } from '../../i18n/config';
+import { pagePath, t } from '../../i18n/config';
 
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const d = t(lang).services;
+const d = t().services;
 
 const iconPaths: Record<string, string> = {
   trade: 'M3 7h13l-3-3M21 17H8l3 3M4 7v4M20 17v-4',
@@ -36,7 +32,7 @@ const iconPaths: Record<string, string> = {
             </span>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-            <a class="service-link" href={localizePath(lang, item.slug)}>
+            <a class="service-link" href={pagePath(item.slug)}>
               {d.more}
               <span class="visually-hidden">: {item.title}</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

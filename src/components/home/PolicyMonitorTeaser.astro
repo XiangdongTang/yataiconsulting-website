@@ -1,0 +1,76 @@
+---
+/**
+ * Policy & Risk Monitor block, placed directly under the hero (most prominent section).
+ * Phase 1 shows what the monitor tracks; Phase 2 fills it with the latest dated, sourced updates.
+ */
+import { sectionPages } from '../../config/divisions';
+
+const s = sectionPages['policy-risk'];
+---
+
+<section class="section monitor" aria-labelledby="monitor-title">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="monitor-title">Policy &amp; Risk Monitor</h2>
+      <a href="/policy-risk/">Open the monitor</a>
+    </div>
+    <div class="monitor-grid">
+      <div class="monitor-intro reveal">
+        <p class="monitor-lead">{s.lead}</p>
+        <p class="monitor-note">
+          Every update shows its date, source, country or region and verification status. The first updates are being prepared.
+        </p>
+      </div>
+      <ul class="monitor-topics reveal" aria-label="Topics the monitor covers">
+        {s.focus.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .monitor {
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+    background: var(--white);
+  }
+  .monitor-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .monitor-lead {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .monitor-note {
+    margin-top: 0.9rem;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--gold-500);
+    color: var(--ink-muted);
+  }
+  .monitor-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .monitor-topics li {
+    padding: 0.7rem 0.9rem;
+    background: var(--panel);
+    border-left: 3px solid var(--burgundy-700);
+    font-size: 0.93rem;
+    font-weight: 500;
+  }
+  @media (min-width: 1024px) {
+    .monitor-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  @media (max-width: 479px) {
+    .monitor-topics {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

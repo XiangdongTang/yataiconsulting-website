@@ -1,29 +1,17 @@
-import { zh } from './zh';
-import { en } from './en';
-import { vi } from './vi';
-import type { Dictionary } from './zh';
+import { en, type Dictionary } from './en';
 
-export const languages = {
-  zh: { label: '中文', short: '中', htmlLang: 'zh-CN', ogLocale: 'zh_CN' },
-  en: { label: 'English', short: 'EN', htmlLang: 'en', ogLocale: 'en_US' },
-  vi: { label: 'Tiếng Việt', short: 'VI', htmlLang: 'vi', ogLocale: 'vi_VN' },
-} as const;
+/**
+ * The site is English-only. Every page lives at the domain root with no language prefix.
+ * (Older /zh/, /vi/ and /en/ addresses are redirected; see redirects/redirect-map.csv.)
+ */
+export const siteLang = { htmlLang: 'en', ogLocale: 'en_US' } as const;
 
-export type Lang = keyof typeof languages;
-export const langs = Object.keys(languages) as Lang[];
-export const defaultLang: Lang = 'zh';
-
-export function isLang(value: unknown): value is Lang {
-  return typeof value === 'string' && value in languages;
+/** Interface text. Kept as a function so components read it the same way everywhere. */
+export function t(): Dictionary {
+  return en;
 }
 
-const dictionaries: Record<Lang, Dictionary> = { zh, en, vi };
-
-export function t(lang: Lang): Dictionary {
-  return dictionaries[lang];
-}
-
-/** All inner pages (slug = URL segment), generated for every language. */
+/** All content pages that come from src/i18n/pages/en.ts. */
 export const pageSlugs = [
   'about',
   'consulting',
@@ -39,7 +27,24 @@ export const pageSlugs = [
 ] as const;
 export type PageSlug = (typeof pageSlugs)[number];
 
-/** Sub-pages and the main-navigation section they belong to (for nav highlight and breadcrumbs). */
+/** The existing advisory service pages, served under /services/<slug>/. */
+export const serviceSlugs = [
+  'consulting',
+  'operations-consulting',
+  'cross-border',
+  'china-to-vietnam',
+  'vietnam-to-china',
+  'trade-supply-chain',
+  'market-expansion',
+  'resources',
+] as const satisfies readonly PageSlug[];
+export type ServiceSlug = (typeof serviceSlugs)[number];
+
+export function isServiceSlug(slug: string): slug is ServiceSlug {
+  return (serviceSlugs as readonly string[]).includes(slug);
+}
+
+/** Sub-pages and the page they belong to (for breadcrumbs). */
 export const parentOf: Partial<Record<PageSlug, PageSlug>> = {
   'operations-consulting': 'consulting',
   'china-to-vietnam': 'cross-border',
@@ -47,7 +52,24 @@ export const parentOf: Partial<Record<PageSlug, PageSlug>> = {
   'trade-supply-chain': 'cross-border',
 };
 
-/** Main navigation order. `slug: ''` is the language home page. */
+/**
+ * URL of a content page, always with a trailing slash.
+ *   ''          -> /
+ *   about       -> /about/
+ *   contact     -> /contact/
+ *   news        -> /insights/
+ *   service     -> /services/<slug>/
+ */
+export function pagePath(slug: string = ''): string {
+  const clean = slug.replace(/^\/+|\/+$/g, '');
+  if (!clean) return '/';
+  if (clean === 'about' || clean === 'contact') return `/${clean}/`;
+  if (clean === 'news') return '/insights/';
+  if (isServiceSlug(clean)) return `/services/${clean}/`;
+  return `/${clean}/`;
+}
+
+/** Main navigation order. */
 export const navItems: { key: keyof Dictionary['nav']; slug: '' | PageSlug }[] = [
   { key: 'home', slug: '' },
   { key: 'about', slug: 'about' },
@@ -58,9 +80,3 @@ export const navItems: { key: keyof Dictionary['nav']; slug: '' | PageSlug }[] =
   { key: 'news', slug: 'news' },
   { key: 'contact', slug: 'contact' },
 ];
-
-/** Build a localized URL path, always with a trailing slash: /zh/, /en/about/ */
-export function localizePath(lang: Lang, slug: string = ''): string {
-  const clean = slug.replace(/^\/+|\/+$/g, '');
-  return clean ? `/${lang}/${clean}/` : `/${lang}/`;
-}

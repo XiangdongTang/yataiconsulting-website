@@ -1,15 +1,24 @@
 /**
  * Site-wide settings for the YATAI website.
  *
- * CONTACT DETAILS: these are intentionally left empty. Fill them in only with
+ * CONTACT DETAILS: confirmed by the company (George Tang, Dec 2026). Use only
  * real, confirmed company information. Any empty field is hidden on the site;
  * if all are empty, a "contact details coming soon" notice is shown instead.
  */
 export const site = {
   domain: 'yataiconsulting.com',
   url: 'https://yataiconsulting.com',
-  nameEn: 'YATAI INTERNATIONAL BUSINESS CONSULTING',
-  nameZh: '雅泰国际商务咨询公司',
+  /** Brand name shown on the site. */
+  nameEn: 'YATAI CONSULTING',
+  /** Positioning line (hero and page titles). */
+  positioning: 'Global Business Intelligence & Strategic Advisory',
+  /** Homepage headline (decision 14). */
+  headline: 'Navigate Global Change. Anticipate Business Risk. Seize Strategic Opportunities.',
+  /** Brand message: footer and search descriptions (decision 14). */
+  brandMessage: 'Understanding Global Change. Managing Business Risk. Creating Strategic Opportunities.',
+  /** Hero description (Brief v2). */
+  heroDescription:
+    'We provide global business environment intelligence, policy risk analysis and strategic advisory to help organizations understand international developments, assess emerging risks and identify sustainable growth opportunities.',
   foundedYearForCopyright: null as number | null, // e.g. 2026 → "© 2026–2027"; null → current year only
 
   /**
@@ -26,12 +35,33 @@ export const site = {
    */
   formAccessKey: '',
 
+  /**
+   * Photography. Leave empty until a licensed (or own) greyscale city photo is supplied;
+   * empty values show a plain dark charcoal background instead. Paths are under public/,
+   * e.g. '/images/photos/hero-skyline.jpg'.
+   */
+  photos: {
+    hero: '',
+    pageBanner: '',
+    footer: '',
+  },
+
+  /**
+   * Newsletter (decision 15): disabled until an external email service is selected and configured.
+   * Set provider and formAction only then; while enabled is false no sign-up form is shown.
+   */
+  newsletter: {
+    enabled: false,
+    provider: '',
+    formAction: '',
+  },
+
   contact: {
-    email: '', // e.g. 'contact@yataiconsulting.com' — only once the mailbox exists
-    phone: '', // e.g. '+84 ...' or '+86 ...'
-    address: '',
+    email: 'georgetang@yataiconsulting.com',
+    phone: '+84 971 231 148 (Phone / WhatsApp)',
+    address: 'L61, NB4 Street, My Xuan B1 - Conac Industrial Zone, Phu My Ward, Ho Chi Minh City, Vietnam',
     wechat: '',
-    zalo: '',
+    zalo: '+84 971 231 148',
   },
 };
 

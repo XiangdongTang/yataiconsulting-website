@@ -1,0 +1,36 @@
+---
+/**
+ * One content page (About, Contact, an advisory service page...).
+ * Text lives in src/i18n/pages/en.ts; edit it there, not here.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import ContentBlocks from './ContentBlocks.astro';
+import RelatedPages from './RelatedPages.astro';
+import CooperationCTA from '../home/CooperationCTA.astro';
+import { isServiceSlug, pagePath, parentOf, t, type PageSlug } from '../../i18n/config';
+import { getPage } from '../../i18n/pages';
+
+interface Props {
+  slug: PageSlug;
+}
+
+const { slug } = Astro.props;
+const d = t();
+const page = getPage(slug);
+const parent = parentOf[slug];
+
+const breadcrumbs = [
+  { name: d.nav.home, path: pagePath() },
+  ...(isServiceSlug(slug) ? [{ name: 'Advisory Services', path: '/services/' }] : []),
+  ...(parent ? [{ name: getPage(parent).title, path: pagePath(parent) }] : []),
+  { name: page.title, path: pagePath(slug) },
+];
+---
+
+<BaseLayout slug={slug} title={page.metaTitle} description={page.description} breadcrumbs={breadcrumbs}>
+  <PageHero slug={slug} page={page} />
+  <ContentBlocks blocks={page.blocks} />
+  <RelatedPages slugs={page.related} />
+  <CooperationCTA title={page.cta.title} text={page.cta.text} hidePrimary={slug === 'contact'} />
+</BaseLayout>

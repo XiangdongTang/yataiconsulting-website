@@ -1,14 +1,16 @@
 ---
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { defaultLang, languages, langs, localizePath, t, type Lang } from '../i18n/config';
+import { pagePath, siteLang, t } from '../i18n/config';
 import { site } from '../config/site';
 
 interface Props {
-  lang: Lang;
-  /** Page slug ('' for the language home page). Used for nav state, hreflang and canonical. */
+  /** Content page slug ('' for the homepage). Used for menu highlighting and, by default, the canonical URL. */
   slug?: string;
+  /** URL path of this page when it is not a content page (e.g. '/services/'). Overrides the canonical URL. */
+  path?: string;
   title: string;
   description: string;
   /** Set for pages that should not be indexed (e.g. 404). */
@@ -17,25 +19,20 @@ interface Props {
   breadcrumbs?: { name: string; path: string }[];
 }
 
-const { lang, slug = '', title, description, noindex = false, breadcrumbs = [] } = Astro.props;
-const dict = t(lang);
+const { slug = '', path, title, description, noindex = false, breadcrumbs = [] } = Astro.props;
+const dict = t();
 const base = Astro.site ?? new URL(site.url);
 
-const canonical = new URL(localizePath(lang, slug), base).href;
-const alternates = langs.map((code) => ({
-  hreflang: languages[code].htmlLang,
-  href: new URL(localizePath(code, slug), base).href,
-}));
-const xDefault = new URL(localizePath(defaultLang, slug), base).href;
+const canonical = new URL(path ?? pagePath(slug), base).href;
 const ogImage = new URL('/images/brand/og-image.jpg', base).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: site.nameEn,
-  alternateName: site.nameZh,
+  slogan: site.brandMessage,
   url: site.url,
-  logo: new URL('/images/brand/yatai-logo-full.png', base).href,
+  logo: new URL('/images/brand/yatai-symbol.png', base).href,
 };
 const breadcrumbLd =
   breadcrumbs.length > 1
@@ -53,17 +50,16 @@ const breadcrumbLd =
 ---
 
 <!doctype html>
-<html lang={languages[lang].htmlLang}>
+<html lang={siteLang.htmlLang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
-    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="theme-color" content="#7a1420" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="64x64" href="/images/brand/favicon-64.png" />
     <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
@@ -77,12 +73,7 @@ const breadcrumbLd =
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={languages[lang].ogLocale} />
-    {
-      langs
-        .filter((c) => c !== lang)
-        .map((c) => <meta property="og:locale:alternate" content={languages[c].ogLocale} />)
-    }
+    <meta property="og:locale" content={siteLang.ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -90,10 +81,30 @@ const breadcrumbLd =
   </head>
   <body>
     <a class="skip-link" href="#main">{dict.ui.skipToContent}</a>
-    <Header lang={lang} slug={slug} />
+    <Header slug={slug} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer />
+    <script>
+      // Gentle entrance for elements marked .reveal (CSS hides them only when JS runs and motion is allowed).
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window && items.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
   </body>
 </html>

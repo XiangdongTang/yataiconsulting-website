@@ -1,15 +1,14 @@
 ---
 import ContactForm from './ContactForm.astro';
-import { t, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/config';
 import type { Block } from '../../i18n/pages';
 
 interface Props {
-  lang: Lang;
   blocks: Block[];
 }
 
-const { lang, blocks } = Astro.props;
-const d = t(lang);
+const { blocks } = Astro.props;
+const d = t();
 
 /** Alternate white / light-grey sections; process steps sit on navy for rhythm. */
 let n = 0;
@@ -209,7 +208,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
           )}
 
           {/* ---------- contact form ---------- */}
-          {block.type === 'contact' && <ContactForm lang={lang} />}
+          {block.type === 'contact' && <ContactForm />}
         </div>
       </section>
     ))

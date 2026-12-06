@@ -1,14 +1,15 @@
 ---
 /**
  * Official YATAI logo.
- * - variant "mark": emblem + YATAI wordmark (header) — cropped from the official logo, never stretched
+ * - variant "symbol": emblem only (Y, globe and swoosh), used beside the HTML text "YATAI CONSULTING"
+ * - variant "mark": emblem + YATAI wordmark — cropped from the official logo, never stretched
  * - variant "full": complete official logo with company names and taglines
  * Both are transparent PNG/WebP versions generated from public/images/yatai-logo.png
  * (the original file is kept unchanged). Size is controlled by height (or width) in CSS
  * with the other dimension on `auto`, so the aspect ratio is always preserved.
  */
 interface Props {
-  variant?: 'mark' | 'full';
+  variant?: 'symbol' | 'mark' | 'full';
   alt: string;
   class?: string;
   loading?: 'eager' | 'lazy';
@@ -20,6 +21,14 @@ const { variant = 'mark', alt, class: className, loading = 'lazy' } = Astro.prop
 const base = import.meta.env.BASE_URL;
 
 const sources = {
+  // Emblem only, cropped from yatai-logo-full.png (no text). 96 px and 192 px tall versions for normal and high-density screens.
+  symbol: {
+    webp: `${base}images/brand/yatai-symbol-96.webp 1x, ${base}images/brand/yatai-symbol-192.webp 2x`,
+    png: `${base}images/brand/yatai-symbol-192.png`,
+    width: 325,
+    height: 192,
+    sizes: undefined,
+  },
   mark: {
     webp: `${base}images/brand/yatai-mark.webp`,
     png: `${base}images/brand/yatai-mark.png`,

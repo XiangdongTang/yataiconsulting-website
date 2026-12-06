@@ -1,15 +1,14 @@
 ---
-import { localizePath, t, type Lang, type PageSlug } from '../../i18n/config';
+import { pagePath, t, type PageSlug } from '../../i18n/config';
 import { getPage } from '../../i18n/pages';
 
 interface Props {
-  lang: Lang;
   slugs: PageSlug[];
 }
 
-const { lang, slugs } = Astro.props;
-const d = t(lang);
-const items = slugs.map((slug) => ({ slug, page: getPage(lang, slug) }));
+const { slugs } = Astro.props;
+const d = t();
+const items = slugs.map((slug) => ({ slug, page: getPage(slug) }));
 ---
 
 {
@@ -23,7 +22,7 @@ const items = slugs.map((slug) => ({ slug, page: getPage(lang, slug) }));
         <ul class="related-grid">
           {items.map(({ slug, page }) => (
             <li>
-              <a class="related-card" href={localizePath(lang, slug)}>
+              <a class="related-card" href={pagePath(slug)}>
                 <h3>{page.title}</h3>
                 <p>{page.summary}</p>
                 <span class="related-more">

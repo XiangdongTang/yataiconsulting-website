@@ -1,0 +1,13 @@
+---
+/** The existing advisory service pages: /services/<slug>/ */
+import ContentPage from '../../components/page/ContentPage.astro';
+import { serviceSlugs, type ServiceSlug } from '../../i18n/config';
+
+export function getStaticPaths() {
+  return serviceSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug as ServiceSlug;
+---
+
+<ContentPage slug={slug} />

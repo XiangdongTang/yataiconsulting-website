@@ -1,0 +1,70 @@
+---
+/** Advisory Services band: four existing service pages plus a link to all of them. */
+import { pagePath } from '../../i18n/config';
+import { getPage } from '../../i18n/pages';
+import type { ServiceSlug } from '../../i18n/config';
+
+const featured: ServiceSlug[] = ['consulting', 'cross-border', 'market-expansion', 'trade-supply-chain'];
+const items = featured.map((slug) => ({ slug, page: getPage(slug) }));
+---
+
+<section class="section advisory" aria-labelledby="advisory-title">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="advisory-title">Advisory Services</h2>
+      <a href="/services/">All advisory services</a>
+    </div>
+    <ul class="advisory-grid">
+      {
+        items.map(({ slug, page }) => (
+          <li class="reveal">
+            <a href={pagePath(slug)}>
+              <span class="title">{page.title}</span>
+              <span class="text">{page.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .advisory {
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  }
+  .advisory-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .advisory-grid a {
+    display: grid;
+    gap: 0.45rem;
+    height: 100%;
+    padding: 1.25rem 1.3rem;
+    border-top: 3px solid var(--burgundy-700);
+    background: var(--panel);
+    transition: background-color 0.2s var(--ease);
+  }
+  .advisory-grid a:hover {
+    background: var(--burgundy-50);
+  }
+  .title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .text {
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 640px) {
+    .advisory-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .advisory-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

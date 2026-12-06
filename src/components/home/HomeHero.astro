@@ -1,0 +1,68 @@
+---
+/** Homepage hero (decision 14): headline, positioning, description and two actions. */
+import { site } from '../../config/site';
+
+const photo = site.photos.hero || null;
+---
+
+<section class="home-hero" aria-labelledby="hero-title" style={photo ? `--hero-photo: url('${photo}')` : undefined}>
+  <div class="container home-hero__inner">
+    <p class="home-hero__kicker">{site.positioning}</p>
+    <h1 id="hero-title">{site.headline}</h1>
+    <p class="home-hero__lead">{site.heroDescription}</p>
+    <div class="home-hero__actions">
+      <a class="btn btn--primary" href="/insights/">Explore Insights</a>
+      <a class="btn btn--outline-light" href="/contact/">Talk to an Advisor</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    color: rgb(255 255 255 / 0.85);
+    background-color: var(--charcoal);
+    background-image:
+      linear-gradient(90deg, rgb(7 7 7 / 0.72) 0%, rgb(7 7 7 / 0.45) 100%),
+      var(--hero-photo, linear-gradient(160deg, #343842 0%, #15171b 100%));
+    background-size: cover;
+    background-position: center;
+  }
+  .home-hero__inner {
+    display: grid;
+    align-content: center;
+    min-height: clamp(360px, 52vh, 460px);
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .home-hero__kicker {
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+  .home-hero h1 {
+    max-width: 18em;
+    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 2.9rem);
+    font-weight: 650;
+    line-height: 1.18;
+    color: var(--white);
+  }
+  .home-hero__lead {
+    max-width: 44em;
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    line-height: 1.75;
+  }
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 639px) {
+    .home-hero__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>
