@@ -1,9 +1,12 @@
 ---
 /**
  * Business inquiry form.
- * - With `site.formEndpoint` empty (current state) nothing is sent: after validation the visitor
- *   is told plainly that online submission is not active, and can copy what they typed.
- * - Once a real endpoint is configured, the form POSTs to it (FormData, expects a 2xx response).
+ * - mode "api" (site.inquiryApi set, V2.0): posts JSON to the YATAI backend. Success is shown only
+ *   when the server answers 201 with an inquiry number, i.e. after the inquiry is saved in the
+ *   database. On any failure the visitor is told it was NOT sent and gets WhatsApp/email buttons
+ *   with the inquiry already filled in.
+ * - mode "legacy" (site.formEndpoint / Web3Forms): FormData POST, expects a 2xx response.
+ * - mode "offline" (nothing configured): hands the completed inquiry to WhatsApp or email.
  */
 import { t } from '../../i18n/config';
 import { hasContactDetails, site, type ContactKey } from '../../config/site';
@@ -11,7 +14,10 @@ import { hasContactDetails, site, type ContactKey } from '../../config/site';
 const d = t();
 const f = d.form;
 const accessKey = site.formAccessKey.trim();
-const endpoint = site.formEndpoint.trim() || (accessKey ? 'https://api.web3forms.com/submit' : '');
+const inquiryApi = site.inquiryApi.trim();
+const endpoint = inquiryApi || site.formEndpoint.trim() || (accessKey ? 'https://api.web3forms.com/submit' : '');
+const mode = inquiryApi ? 'api' : endpoint ? 'legacy' : 'offline';
+const turnstileKey = site.turnstileSiteKey.trim();
 const mailSubject = `[${site.domain}] ${f.title}`;
 
 const contactRows = (Object.keys(site.contact) as ContactKey[])
@@ -28,7 +34,9 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
       class="inquiry"
       data-inquiry-form
       data-endpoint={endpoint}
-      action={endpoint || undefined}
+      data-mode={mode}
+      data-site-url={site.url}
+      action={mode === 'legacy' ? endpoint : undefined}
       method="post"
       novalidate
       aria-labelledby="form-title"
@@ -38,6 +46,9 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
       data-msg-error={f.error}
       data-msg-invalid={f.invalid}
       data-msg-copied={f.copied}
+      data-msg-success-ref={f.successRef}
+      data-msg-rate-limited={f.rateLimited}
+      data-msg-error-alt={f.errorAlt}
       data-wa={site.whatsapp}
       data-mail={site.contact.email}
       data-subject={mailSubject}
@@ -64,7 +75,7 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
       </div>
       <div class="field">
         <label for="f-whatsapp">{f.whatsapp}</label>
-        <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" pattern="^\+?[0-9\s\-()]{6,30}$" aria-describedby="f-whatsapp-hint" />
+        <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" pattern="\+?[0-9\s\-\(\)]{6,30}" aria-describedby="f-whatsapp-hint" />
         <p class="hint" id="f-whatsapp-hint">{f.whatsappHint}</p>
       </div>
       <div class="field">
@@ -89,6 +100,11 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
       {accessKey && <input type="hidden" name="subject" value={mailSubject} />}
       {accessKey && <input type="hidden" name="from_name" value={site.nameEn} />}
 
+      <input type="hidden" name="started_at" value="" data-started-at />
+      <input type="hidden" name="source_page" value="" data-source-page />
+      {turnstileKey && <div class="field field--full cf-turnstile" data-sitekey={turnstileKey} data-theme="light"></div>}
+      {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
       <div class="field field--full field--check">
         <input id="f-consent" name="consent" type="checkbox" required value="yes" />
         <label for="f-consent">{f.consent} <span class="req" aria-hidden="true">*</span></label>
@@ -96,20 +112,16 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
 
       <div class="form-actions field--full">
         <button type="submit" class="btn btn--gold">{f.submit}</button>
-        {!endpoint && <p class="form-notice">{f.notice}</p>}
+        {mode === 'offline' && <p class="form-notice">{f.notice}</p>}
       </div>
 
       <div class="form-status field--full" role="status" aria-live="polite" data-form-status hidden>
         <p data-form-status-text></p>
-        {
-          !endpoint && (
-            <div class="send-alt" data-send-alt hidden>
-              <a class="btn btn--gold" data-send-wa href="#" target="_blank" rel="noopener">{f.sendWhatsApp}</a>
-              <a class="btn btn--outline" data-send-mail href="#">{f.sendEmail}</a>
-              <button type="button" class="btn btn--outline copy-btn" data-copy-btn>{f.copy}</button>
-            </div>
-          )
-        }
+        <div class="send-alt" data-send-alt hidden>
+          <a class="btn btn--gold" data-send-wa href="#" target="_blank" rel="noopener">{f.sendWhatsApp}</a>
+          <a class="btn btn--outline" data-send-mail href="#">{f.sendEmail}</a>
+          <button type="button" class="btn btn--outline copy-btn" data-copy-btn>{f.copy}</button>
+        </div>
       </div>
     </form>
   </div>
@@ -178,12 +190,30 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
     const summary = () => {
       const lines: string[] = [];
       form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
-        if (!el.name || ['website', 'language', 'consent', 'access_key', 'subject', 'from_name'].includes(el.name) || !el.value) return;
+        if (!el.name || ['website', 'language', 'consent', 'access_key', 'subject', 'from_name', 'started_at', 'source_page', 'cf-turnstile-response'].includes(el.name) || !el.value) return;
         const label = form.querySelector(`label[for="${el.id}"]`)?.childNodes[0]?.textContent?.trim() ?? el.name;
         lines.push(`${label}: ${el.value}`);
       });
       return lines.join('\n');
     };
+
+    const mode = form.dataset.mode ?? 'offline';
+    const siteUrl = form.dataset.siteUrl ?? 'https://yataiconsulting.com';
+    const startedAt = form.querySelector<HTMLInputElement>('[data-started-at]');
+    const sourcePage = form.querySelector<HTMLInputElement>('[data-source-page]');
+    if (startedAt) startedAt.value = String(Date.now());
+    if (sourcePage) sourcePage.value = location.pathname;
+
+    /** Prepare the WhatsApp / email buttons with the completed inquiry (always the official site URL). */
+    const offerAlternatives = (note?: string) => {
+      const text = `New business inquiry via ${siteUrl}\n\n${note ? `${note}\n\n` : ''}${summary()}`;
+      if (waLink) waLink.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      if (mailLink)
+        mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(form.dataset.subject ?? '')}&body=${encodeURIComponent(text)}`;
+      if (sendAlt) sendAlt.hidden = false;
+    };
+
+    const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value ?? '';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -193,22 +223,71 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
         form.querySelector<HTMLElement>(':invalid')?.focus();
         return;
       }
-      if ((form.elements.namedItem('website') as HTMLInputElement)?.value) return; // spam trap
+      if (field('website')) return; // spam trap
 
-      if (!endpoint) {
-        // No form backend yet: hand the completed inquiry to WhatsApp or email, already filled in.
-        const text = `New business inquiry via ${location.hostname}\n\n${summary()}`;
-        if (waLink) waLink.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
-        if (mailLink)
-          mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(form.dataset.subject ?? '')}&body=${encodeURIComponent(text)}`;
+      if (mode === 'offline') {
+        // No form backend: hand the completed inquiry to WhatsApp or email, already filled in.
+        offerAlternatives();
         show(msg('msgNotConnected'), 'info');
-        if (sendAlt) sendAlt.hidden = false;
         sendAlt?.querySelector<HTMLElement>('a')?.focus();
         return;
       }
 
       submit.disabled = true;
+      if (sendAlt) sendAlt.hidden = true;
       show(msg('msgSending'), 'info');
+
+      if (mode === 'api') {
+        const consent = form.elements.namedItem('consent') as HTMLInputElement | null;
+        const payload = {
+          name: field('name'),
+          company: field('company'),
+          country: field('country'),
+          email: field('email'),
+          whatsapp: field('whatsapp'),
+          category: field('inquiry_type'),
+          message: field('message'),
+          consent: consent?.checked ? 'yes' : '',
+          website: field('website'),
+          started_at: field('started_at'),
+          source_page: field('source_page'),
+          'cf-turnstile-response': field('cf-turnstile-response'),
+        };
+        let saved = false;
+        let ref = '';
+        let status = 0;
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          status = res.status;
+          const data = await res.json().catch(() => ({}));
+          // Only a 201 with an inquiry number means the server has stored the inquiry.
+          if (res.status === 201 && data?.ok === true && typeof data.ref === 'string' && data.ref) {
+            saved = true;
+            ref = data.ref;
+          }
+        } catch {
+          /* network error – handled below as "not sent" */
+        }
+        if (saved) {
+          form.reset();
+          form.classList.remove('was-validated');
+          if (startedAt) startedAt.value = String(Date.now());
+          if (sourcePage) sourcePage.value = location.pathname;
+          show(`${msg('msgSuccess')} ${msg('msgSuccessRef').replace('{ref}', ref)}`, 'ok');
+        } else {
+          offerAlternatives('(Online submission failed – sent by message instead.)');
+          show(status === 429 ? msg('msgRateLimited') : status === 422 ? msg('msgInvalid') : msg('msgErrorAlt'), 'err');
+        }
+        // A Turnstile token is single-use.
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+        submit.disabled = false;
+        return;
+      }
+
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
@@ -216,7 +295,8 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
         form.classList.remove('was-validated');
         show(msg('msgSuccess'), 'ok');
       } catch {
-        show(msg('msgError'), 'err');
+        offerAlternatives();
+        show(msg('msgErrorAlt'), 'err');
       } finally {
         submit.disabled = false;
       }

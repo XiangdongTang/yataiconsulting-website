@@ -23,3 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 redirect-report.txt
+
+# Cloudflare Worker local state and secrets
+.wrangler/
+.dev.vars
+.dev.vars.*

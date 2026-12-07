@@ -2,7 +2,7 @@
 /** Full page for one Policy & Risk or Market Intelligence update: /updates/<slug>/ */
 import { render } from 'astro:content';
 import DetailPage from '../../components/feed/DetailPage.astro';
-import { getUpdates, getFeed, updateHref } from '../../lib/content';
+import { getUpdates, getFeed, updateHref, formatDate } from '../../lib/content';
 
 export async function getStaticPaths() {
   const updates = await getUpdates();
@@ -17,8 +17,16 @@ const item = feed.find((i) => i.href === href)!;
 const related = feed.filter((i) => i.href !== href && (i.region === item.region || i.category === item.category)).slice(0, 3);
 const parent = entry.data.stream === 'policy' ? { name: 'Policy & Risk', path: '/policy-risk/' } : { name: 'Market Intelligence', path: '/market-intelligence/' };
 const crumbs = [{ name: 'Home', path: '/' }, parent, { name: entry.data.title, path: href }];
+const d = entry.data;
+const facts = [
+  { label: 'Issuing authority', value: d.issuingAuthority, wide: true },
+  { label: 'Document', value: d.documentNumber },
+  { label: 'Effective date', value: d.effectiveDate ? formatDate(d.effectiveDate) : undefined },
+  { label: 'Scope', value: d.scope, wide: true },
+  { label: 'Last verified', value: d.verifiedOn ? formatDate(d.verifiedOn) : undefined },
+];
 ---
 
-<DetailPage item={item} crumbs={crumbs} related={related} impact={entry.data.impact}>
+<DetailPage item={item} crumbs={crumbs} related={related} impact={entry.data.impact} facts={facts}>
   {entry.body?.trim() ? <Content /> : <p>{entry.data.summary}</p>}
 </DetailPage>

@@ -11,8 +11,16 @@ sources:
     url: "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en"
   - name: "European Commission Access2Markets — Start of the definitive period of the CBAM"
     url: "https://trade.ec.europa.eu/access-to-markets/en/news/start-definitive-period-cbam-eu"
+  - name: "ICAP — EU CBAM definitive period: first declaration and surrender due 30 September 2027"
+    url: "https://icapcarbonaction.com/en/node/1126"
   - name: "EY — EU adopts CBAM Omnibus Regulation (22 October 2025)"
     url: "https://globaltaxnews.ey.com/news/2025-2136-eu-adopts-cbam-omnibus-regulation"
+issuingAuthority: "European Union — European Commission (Regulation (EU) 2023/956, as amended by Regulation (EU) 2025/2083)"
+documentNumber: "Regulation (EU) 2023/956; Regulation (EU) 2025/2083 (CBAM simplification)"
+effectiveDate: 2026-01-01
+scope: "EU importers (and indirect customs representatives) of CBAM goods: iron and steel, aluminium, cement, fertilisers, hydrogen and electricity. The 50-tonne annual exemption applies to iron and steel, aluminium, cement and fertilisers, not to hydrogen or electricity."
+verifiedOn: 2026-12-06
+verifiedBy: "AI-assisted source check, to be confirmed by the editor"
 verification: Verified against official source
 ---
 
@@ -24,7 +32,7 @@ The EU Carbon Border Adjustment Mechanism (CBAM) ran in a transitional phase fro
 
 - **Authorisation.** Imports of CBAM goods above the threshold may only be made by an authorised CBAM declarant.
 - **Threshold.** Importers whose annual imports of covered goods (iron and steel, aluminium, cement and fertilisers) stay at or below 50 tonnes are exempt from authorisation, declarations and certificates. If the threshold is exceeded, all imports of that calendar year become subject to CBAM.
-- **Certificates.** Importers buy CBAM certificates from the national authority of their EU country and surrender them for the emissions embedded in their imports. Certificates covering 2026 imports can be bought from February 2027, and the first annual declaration is due in 2027.
+- **Certificates.** Importers buy CBAM certificates from the national authority of their EU country and surrender them for the emissions embedded in their imports. Certificates covering 2026 imports can be bought from 1 February 2027, and the first annual declaration and surrender are due by 30 September 2027.
 - **Credit for carbon paid.** Where a carbon price has already been paid in the country of production, the corresponding amount can be deducted.
 - **Data.** Where verified actual emissions data is not available, default values set by the European Commission are used.
 

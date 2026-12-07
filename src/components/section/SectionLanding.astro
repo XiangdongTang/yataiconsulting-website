@@ -9,7 +9,7 @@ import PageBanner from '../page/PageBanner.astro';
 import FeedBrowser from '../feed/FeedBrowser.astro';
 import type { SectionPage } from '../../config/divisions';
 import { sectionDetails } from '../../config/sectionDetails';
-import { getFeed, sectionFilters } from '../../lib/content';
+import { getFeed, sectionFilters, type FeedItem } from '../../lib/content';
 
 interface Props {
   section: SectionPage;
@@ -17,12 +17,16 @@ interface Props {
   sectionKey: string;
   /** Hide the publications list (e.g. on the Industries overview, which lists its divisions instead). */
   hideFeed?: boolean;
+  /** Items to list instead of the publication feed (e.g. events). */
+  items?: FeedItem[];
+  /** Heading of the list. */
+  listTitle?: string;
 }
 
-const { section, sectionKey, hideFeed = false } = Astro.props;
+const { section, sectionKey, hideFeed = false, listTitle } = Astro.props;
 const detail = sectionDetails[sectionKey];
 const filter = sectionFilters[sectionKey] ?? (() => false);
-const items = hideFeed ? [] : await getFeed(filter);
+const items = Astro.props.items ?? (hideFeed ? [] : await getFeed(filter));
 const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name: section.menuName, path: section.path }];
 ---
 
@@ -52,7 +56,7 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
         {
           !hideFeed && items.length > 0 && (
             <div class="block-gap">
-              <FeedBrowser items={items} title={sectionKey === 'insights' ? 'Research library' : 'Latest publications'} controls={items.length > 3} />
+              <FeedBrowser items={items} title={listTitle ?? (sectionKey === 'insights' ? 'Research library' : 'Latest publications')} controls={items.length > 3} />
             </div>
           )
         }

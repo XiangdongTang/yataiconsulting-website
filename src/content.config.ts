@@ -6,8 +6,19 @@
  *  - insights: research articles, briefings and practical guides (Global Insights)
  *  - updates:  short dated updates for the Policy & Risk Monitor and Market Intelligence
  *
+ *  - events:   Events & Networking (V2.0 backend)
+ *
  * The schema makes the editorial rules enforceable: no date, no source or no verification
  * status means the build fails, so an unsourced item can never be published by accident.
+ *
+ * V2.0 publishing controls (applied in src/lib/content.ts):
+ *  - Draft / In review / Ready are handled by the CMS editorial workflow (pull requests), so
+ *    unpublished work never reaches master. `draft: true` still hides an item.
+ *  - status "withdrawn" removes a published item from the site but keeps it in the repository.
+ *  - publishAt in the future schedules an item; it appears on the first build after that time
+ *    (the deploy workflow rebuilds every 3 hours).
+ *  - A policy update must name the issuing authority, scope and verification date, and is shown
+ *    only when verified against an official source or confirmed by credible secondary sources.
  */
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
@@ -31,6 +42,14 @@ export const verificationLevels = [
 
 const source = z.object({ name: z.string(), url: z.string().url().optional() });
 
+/** Publishing controls shared by every collection. */
+const publishing = {
+  draft: z.boolean().default(false),
+  status: z.enum(['published', 'withdrawn']).default('published'),
+  withdrawnReason: z.string().max(300).optional(),
+  publishAt: z.coerce.date().optional(),
+};
+
 const insights = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
   schema: z.object({
@@ -44,7 +63,7 @@ const insights = defineCollection({
     sources: z.array(source).default([]),
     verification: z.enum(verificationLevels),
     author: z.string().default('YATAI CONSULTING'),
-    draft: z.boolean().default(false),
+    ...publishing,
   }),
 });
 
@@ -62,8 +81,39 @@ const updates = defineCollection({
     impact: z.string().max(400).optional(),
     sources: z.array(source).min(1),
     verification: z.enum(verificationLevels),
-    draft: z.boolean().default(false),
+    /** Policy record fields, checked against the official document. */
+    issuingAuthority: z.string().max(200).optional(),
+    documentNumber: z.string().max(160).optional(),
+    effectiveDate: z.coerce.date().optional(),
+    scope: z.string().max(500).optional(),
+    verifiedOn: z.coerce.date().optional(),
+    verifiedBy: z.string().max(80).optional(),
+    ...publishing,
+  }).superRefine((d, ctx) => {
+    if (d.stream !== 'policy') return;
+    for (const key of ['issuingAuthority', 'scope', 'verifiedOn'] as const) {
+      if (!d[key]) ctx.addIssue({ code: 'custom', path: [key], message: `Policy updates must state ${key}` });
+    }
   }),
 });
 
-export const collections = { insights, updates };
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string().max(140),
+    summary: z.string().max(320),
+    category: z.enum(categories).default('Company News'),
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date().optional(),
+    location: z.string().max(200),
+    format: z.enum(['In person', 'Online', 'Hybrid']).default('In person'),
+    organizer: z.string().max(200).default('YATAI CONSULTING'),
+    registrationUrl: z.string().url().optional(),
+    eventStatus: z.enum(['Upcoming', 'Completed', 'Postponed', 'Cancelled']).default('Upcoming'),
+    region: z.string().default('Global'),
+    sources: z.array(source).default([]),
+    ...publishing,
+  }),
+});
+
+export const collections = { insights, updates, events };

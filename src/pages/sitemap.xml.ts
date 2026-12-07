@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { pagePath, pageSlugs } from '../i18n/config';
 import { site } from '../config/site';
-import { getFeed } from '../lib/content';
+import { eventToFeedItem, getEvents, getFeed } from '../lib/content';
 
 /** English sitemap. Every indexable page is listed once, at its root-level URL. */
 const extraPaths: string[] = [
@@ -17,7 +17,8 @@ const extraPaths: string[] = [
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const base = astroSite ?? new URL(site.url);
-  const feed = await getFeed();
+  const { upcoming, past } = await getEvents();
+  const feed = [...(await getFeed()), ...[...upcoming, ...past].map(eventToFeedItem)];
   const lastmod = new Map(feed.map((i) => [i.href, i.date.toISOString().slice(0, 10)]));
   const paths = ['/', ...pageSlugs.map((slug) => pagePath(slug)), ...extraPaths, ...feed.map((i) => i.href)];
   const unique = [...new Set(paths)];

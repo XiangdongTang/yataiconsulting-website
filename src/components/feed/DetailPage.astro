@@ -16,11 +16,33 @@ interface Props {
   impact?: string;
   updated?: Date;
   author?: string;
+  /** Extra rows for the facts panel (policy record, event details). Empty values are skipped. */
+  facts?: { label: string; value?: string; wide?: boolean; href?: string }[];
+  /** Event pages: schema.org Event data instead of an article. */
+  event?: { startDate: Date; endDate?: Date; location: string; online: boolean; status: string };
 }
-const { item, crumbs, related, impact, updated, author } = Astro.props;
+const { item, crumbs, related, impact, updated, author, facts = [], event } = Astro.props;
+const extraFacts = facts.filter((f) => f.value && f.value.trim() !== '');
 const canonical = new URL(item.href, site.url).href;
 const share = encodeURIComponent(`${item.title} — ${canonical}`);
-const articleLd = {
+const eventStatus: Record<string, string> = {
+  Upcoming: 'https://schema.org/EventScheduled',
+  Completed: 'https://schema.org/EventScheduled',
+  Postponed: 'https://schema.org/EventPostponed',
+  Cancelled: 'https://schema.org/EventCancelled',
+};
+const articleLd = event ? {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: item.title,
+  description: item.summary,
+  startDate: event.startDate.toISOString(),
+  ...(event.endDate ? { endDate: event.endDate.toISOString() } : {}),
+  eventStatus: eventStatus[event.status],
+  eventAttendanceMode: event.online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+  location: event.online ? { '@type': 'VirtualLocation', url: canonical } : { '@type': 'Place', name: event.location, address: event.location },
+  organizer: { '@type': 'Organization', name: site.nameEn, url: site.url },
+} : {
   '@context': 'https://schema.org',
   '@type': item.kind === 'article' ? 'Article' : 'NewsArticle',
   headline: item.title,
@@ -41,10 +63,13 @@ const articleLd = {
     <div class="container detail__grid">
       <article class="detail__main reveal">
         <dl class="facts">
-          <div><dt>Published</dt><dd><time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date)}</time></dd></div>
+          <div><dt>{event ? 'Date' : item.kind === 'policy' ? 'Date of policy event' : 'Published'}</dt><dd><time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date)}</time></dd></div>
           {updated && <div><dt>Updated</dt><dd>{formatDate(updated)}</dd></div>}
           <div><dt>{item.kind === 'article' ? 'Region' : 'Country or region'}</dt><dd>{item.region}</dd></div>
           <div><dt>Category</dt><dd>{item.category}</dd></div>
+          {extraFacts.map((f) => (
+            <div class={f.wide ? 'facts__wide' : undefined}><dt>{f.label}</dt><dd>{f.href ? <a href={f.href} rel="noopener" target="_blank">{f.value} <span class="ext" aria-label="(opens in a new tab)">↗</span></a> : f.value}</dd></div>
+          ))}
           <div class="facts__wide"><dt>Verification</dt><dd>{item.verification}</dd></div>
         </dl>
 

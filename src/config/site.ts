@@ -29,6 +29,17 @@ export const site = {
   formEndpoint: '',
 
   /**
+   * V2.0 inquiry backend (Cloudflare Worker + D1). When set, the form posts here and shows
+   * "sent" only after the server confirms the inquiry was saved, with its inquiry number.
+   * Fill in after the Worker is deployed, e.g. 'https://yatai-backend.<subdomain>.workers.dev/api/inquiries'.
+   * While empty, the form hands the completed inquiry to WhatsApp or email (previous behaviour).
+   */
+  inquiryApi: '',
+
+  /** Cloudflare Turnstile site key (optional anti-spam check; public, not a secret). Empty = off. */
+  turnstileSiteKey: '',
+
+  /**
    * Web3Forms access key (https://web3forms.com). Not a secret — Web3Forms keys are meant to sit
    * in the page. When set, formEndpoint defaults to https://api.web3forms.com/submit and every
    * inquiry is emailed to the address the key was created for.

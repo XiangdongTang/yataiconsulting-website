@@ -1,6 +1,12 @@
 ---
 import SectionLanding from '../../components/section/SectionLanding.astro';
 import { sectionPages } from '../../config/divisions';
+import { eventToFeedItem, getEvents } from '../../lib/content';
+
+// Events are managed in the CMS (Events & Networking). Until one is published, the section's
+// "in preparation" note is shown, as before.
+const { upcoming, past } = await getEvents();
+const items = [...upcoming, ...past].map(eventToFeedItem);
 ---
 
-<SectionLanding section={sectionPages.events} sectionKey="events" hideFeed />
+<SectionLanding section={sectionPages.events} sectionKey="events" items={items} listTitle={upcoming.length ? 'Upcoming and past events' : 'Past events'} />

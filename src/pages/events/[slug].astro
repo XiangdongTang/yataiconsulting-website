@@ -1,0 +1,39 @@
+---
+/** Full page for one event: /events/<slug>/ */
+import { render } from 'astro:content';
+import DetailPage from '../../components/feed/DetailPage.astro';
+import { eventHref, eventToFeedItem, formatDate, getEvents } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { upcoming, past } = await getEvents();
+  return [...upcoming, ...past].map((entry) => ({ params: { slug: entry.id }, props: { entry, others: [...upcoming, ...past] } }));
+}
+
+const { entry, others } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const item = eventToFeedItem(entry);
+const related = others.filter((e) => e.id !== entry.id).slice(0, 3).map(eventToFeedItem);
+const timeUtc = (date: Date) => date.toISOString().slice(11, 16);
+const when = d.endDate && d.endDate.toDateString() !== d.startDate.toDateString()
+  ? `${formatDate(d.startDate)} – ${formatDate(d.endDate)}`
+  : `${formatDate(d.startDate)}, ${timeUtc(d.startDate)}${d.endDate ? `–${timeUtc(d.endDate)}` : ''} UTC`;
+const facts = [
+  { label: 'When', value: when, wide: true },
+  { label: 'Where', value: d.location },
+  { label: 'Format', value: d.format },
+  { label: 'Organizer', value: d.organizer },
+  { label: 'Registration', value: d.registrationUrl && d.eventStatus === 'Upcoming' ? 'Register online' : undefined, href: d.registrationUrl },
+];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Events & Networking', path: '/events/' }, { name: d.title, path: eventHref(entry.id) }];
+---
+
+<DetailPage
+  item={item}
+  crumbs={crumbs}
+  related={related}
+  facts={facts}
+  event={{ startDate: d.startDate, endDate: d.endDate, location: d.location, online: d.format === 'Online', status: d.eventStatus }}
+>
+  {entry.body?.trim() ? <Content /> : <p>{d.summary}</p>}
+</DetailPage>
