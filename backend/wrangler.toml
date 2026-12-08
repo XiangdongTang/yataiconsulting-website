@@ -17,12 +17,11 @@ crons = ["17 3 * * *"]       # daily clean-up of expired sessions and rate-limit
 [[d1_databases]]
 binding = "DB"
 database_name = "yatai-inquiries"
-database_id = "REPLACE_WITH_DATABASE_ID"   # printed by: npx wrangler d1 create yatai-inquiries
+database_id = "4721cfb2-e18b-49c7-9107-fe2644a371f4"
 migrations_dir = "migrations"
-
 [vars]
 # Exact origin of this Worker (no trailing slash). Fill in after the first deploy prints the URL.
-PUBLIC_ORIGIN = "https://yatai-backend.REPLACE-SUBDOMAIN.workers.dev"
+PUBLIC_ORIGIN = "https://yatai-backend.georgetxd.workers.dev"
 SITE_URL = "https://yataiconsulting.com"
 CMS_URL = "https://yataiconsulting.com/admin/"
 # Website origins allowed to submit the inquiry form.

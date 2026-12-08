@@ -14,7 +14,7 @@ backend:
   repo: XiangdongTang/yataiconsulting-website
   branch: master
   # Replace with the deployed Worker address (see docs/V2-DEPLOYMENT.md, step 4).
-  base_url: https://yatai-backend.REPLACE-SUBDOMAIN.workers.dev
+  base_url: https://yatai-backend.georgetxd.workers.dev
   auth_methods: [oauth]
   commit_messages:
     create: 'CMS: add {{collection}} "{{slug}}"'
