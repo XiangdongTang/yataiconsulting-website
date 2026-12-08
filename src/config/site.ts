@@ -34,7 +34,7 @@ export const site = {
    * Fill in after the Worker is deployed, e.g. 'https://yatai-backend.<subdomain>.workers.dev/api/inquiries'.
    * While empty, the form hands the completed inquiry to WhatsApp or email (previous behaviour).
    */
-      inquiryApi: 'https://yatai-backend.georgetxd.workers.dev/api/inquiries',
+  inquiryApi: 'https://yatai-backend.georgetxd.workers.dev/api/inquiries',
 
   /** Cloudflare Turnstile site key (optional anti-spam check; public, not a secret). Empty = off. */
   turnstileSiteKey: '',
