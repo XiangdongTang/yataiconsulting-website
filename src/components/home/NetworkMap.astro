@@ -1,0 +1,272 @@
+---
+/**
+ * Global Business Network map. The dot map is generated at build time (src/lib/worldmap.ts),
+ * so no map library or tiles are loaded. Arcs draw themselves when the map scrolls into view;
+ * markers pulse; hovering or focusing a marker highlights it in the legend.
+ * Points come from networkMap in src/config/site.ts (confirmed locations only).
+ */
+import { networkMap } from '../../config/site';
+import { MAP_H, MAP_W, arcPath, landDotsPath, project } from '../../lib/worldmap';
+
+const dots = landDotsPath(8);
+const base = { ...networkMap.base, xy: project(networkMap.base.lon, networkMap.base.lat) };
+const points = networkMap.points.map((p) => ({ ...p, xy: project(p.lon, p.lat) }));
+const arcs = points.map((p) => arcPath(base.xy, p.xy));
+const groups = [
+  { kind: 'base', title: 'Registered office', items: [`${base.name}, ${base.country}`] },
+  { kind: 'focus', title: 'Core markets', items: ['Vietnam', ...points.filter((p) => p.kind === 'focus').map((p) => p.name)] },
+  { kind: 'experience', title: 'Founder project experience', items: points.filter((p) => p.kind === 'experience').map((p) => p.name) },
+];
+---
+
+<section class="section network" aria-labelledby="network-title">
+  <div class="container">
+    <div class="network__head reveal">
+      <p class="kicker">Global business network</p>
+      <h2 id="network-title" class="section-title">Based in Vietnam, working across borders</h2>
+      <p class="section-intro">
+        From our office in Ho Chi Minh City we focus on the China–Vietnam corridor and support companies connecting it with
+        markets worldwide, drawing on our founder's hands-on project experience across Asia, the Americas and Africa.
+      </p>
+    </div>
+
+    <div class="network__map reveal reveal--zoom" data-network>
+      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">World map of YATAI CONSULTING's office, core markets and founder project experience</title>
+        <desc id="map-desc">
+          {`Office: ${base.name}. Core markets: China and Vietnam. Founder project experience: ${points
+            .filter((p) => p.kind === 'experience')
+            .map((p) => p.name)
+            .join(', ')}.`}
+        </desc>
+        <defs>
+          <radialGradient id="glow">
+            <stop offset="0" stop-color="#d6b25e" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#d6b25e" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <path d={dots} class="map__land" />
+        {arcs.map((d, i) => <path d={d} class={`map__arc map__arc--${points[i].kind}`} pathLength="1" style={`--i:${i}`} />)}
+        {
+          points.map((p, i) => (
+            <g class={`map__pt map__pt--${p.kind}`} transform={`translate(${p.xy[0]} ${p.xy[1]})`} style={`--i:${i}`} tabindex="0" role="img" aria-label={`${p.name}: ${p.note}`}>
+              <circle r="14" class="map__pulse" />
+              <circle r="4.5" class="map__dot" />
+              <text y="-12" text-anchor="middle">{p.name.replace(/ \(.*\)/, '')}</text>
+            </g>
+          ))
+        }
+        <g class="map__pt map__pt--base" transform={`translate(${base.xy[0]} ${base.xy[1]})`}>
+          <circle r="30" fill="url(#glow)" />
+          <circle r="16" class="map__pulse" />
+          <circle r="6.5" class="map__dot" />
+          <text y="24" text-anchor="middle">{base.name}</text>
+        </g>
+      </svg>
+
+      <ul class="network__legend">
+        {
+          groups.map((g) => (
+            <li class={`lg lg--${g.kind}`}>
+              <span class="lg__key" aria-hidden="true" />
+              <span>
+                <strong>{g.title}</strong>
+                <span class="lg__items">{g.items.join(' · ')}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .network {
+    background: radial-gradient(90% 70% at 50% 0%, #102c5c 0%, var(--brand-950) 70%);
+    color: rgb(255 255 255 / 0.82);
+    overflow: hidden;
+  }
+  .network h2 {
+    color: var(--white);
+  }
+  .network .kicker {
+    color: var(--gold-400);
+  }
+  .network .section-intro {
+    color: rgb(255 255 255 / 0.72);
+  }
+  .network__head {
+    max-width: 780px;
+    margin-bottom: 2rem;
+  }
+  .network__map svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .map__land {
+    fill: none;
+    stroke: rgb(150 180 230 / 0.32);
+    stroke-width: 3.6;
+    stroke-linecap: round;
+  }
+  .map__arc {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .map__arc--focus {
+    stroke: #d6b25e;
+    stroke-width: 2.2;
+  }
+  .map__arc--experience {
+    stroke: rgb(150 190 255 / 0.75);
+    stroke-dasharray: 0.012 0.008;
+  }
+  .map__dot {
+    fill: #d6b25e;
+    stroke: var(--brand-950);
+    stroke-width: 2;
+  }
+  .map__pt--experience .map__dot {
+    fill: #8fb6ff;
+  }
+  .map__pt--base .map__dot {
+    fill: #fff;
+    stroke: #d6b25e;
+    stroke-width: 3;
+  }
+  .map__pulse {
+    fill: none;
+    stroke: #d6b25e;
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .map__pt text {
+    fill: rgb(255 255 255 / 0.9);
+    font-size: 13px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--brand-950);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .map__pt--base text {
+    fill: #e6cd8f;
+    font-size: 14px;
+  }
+  .map__pt {
+    cursor: default;
+    outline: none;
+  }
+  .map__pt:hover .map__dot,
+  .map__pt:focus-visible .map__dot {
+    transform: scale(1.5);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .map__dot {
+    transition: transform 0.3s var(--ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .network__map .map__arc {
+      stroke-dashoffset: 1;
+    }
+    .js .network__map .map__arc--experience {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    .network__map.is-visible .map__arc--focus {
+      animation: draw 1.6s var(--ease) forwards;
+      animation-delay: calc(var(--i) * 0.25s + 0.3s);
+    }
+    .network__map.is-visible .map__arc--experience {
+      animation:
+        fade 1s var(--ease) forwards,
+        flow 3s linear infinite;
+      animation-delay: calc(var(--i) * 0.25s + 0.3s);
+    }
+    .map__pulse {
+      animation: pulse 2.6s var(--ease) infinite;
+      animation-delay: calc(var(--i, 0) * 0.4s);
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fade {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -0.2;
+    }
+  }
+  @keyframes pulse {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.4);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+
+  .network__legend {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .lg {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+  }
+  .lg strong {
+    display: block;
+    color: var(--white);
+  }
+  .lg__items {
+    color: rgb(255 255 255 / 0.7);
+  }
+  .lg__key {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-top: 0.3rem;
+    border-radius: 50%;
+    background: #d6b25e;
+  }
+  .lg--base .lg__key {
+    background: #fff;
+    box-shadow: 0 0 0 3px #d6b25e;
+  }
+  .lg--experience .lg__key {
+    background: #8fb6ff;
+  }
+  @media (min-width: 768px) {
+    .network__legend {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .map__pt text {
+      font-size: 20px;
+    }
+    .map__pt--experience text {
+      display: none;
+    }
+  }
+</style>

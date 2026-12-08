@@ -5,7 +5,7 @@ import { divisions, sectionPages } from '../../config/divisions';
 const industry = divisions.filter((d) => d.href.startsWith('/industries/'));
 ---
 
-<SectionLanding section={sectionPages.industries}>
+<SectionLanding section={sectionPages.industries} sectionKey="industries">
   <section slot="before" class="reveal" aria-labelledby="divisions-title">
     <div class="section-header">
       <h2 id="divisions-title">Our industry divisions</h2>
@@ -36,7 +36,7 @@ const industry = divisions.filter((d) => d.href.startsWith('/industries/'));
     gap: 0.35rem;
     padding: 1.25rem 1.4rem;
     border: 1px solid var(--line);
-    border-top: 3px solid var(--burgundy-700);
+    border-top: 3px solid var(--brand-700);
     background: var(--white);
     transition: box-shadow 0.2s var(--ease);
   }
@@ -44,7 +44,7 @@ const industry = divisions.filter((d) => d.href.startsWith('/industries/'));
     box-shadow: var(--shadow-md);
   }
   .division-list a:hover .name {
-    color: var(--burgundy-700);
+    color: var(--brand-700);
   }
   .num {
     font-size: 0.78rem;

@@ -4,6 +4,12 @@ name: Deploy Astro Website to GitHub Pages
 on:
   push:
     branches: [master]
+  # CMS editorial workflow: check and test-build pull requests before they are published (no deploy).
+  pull_request:
+    branches: [master]
+  # Scheduled publishing: rebuild every 3 hours so items with a future publish date go live.
+  schedule:
+    - cron: '23 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -12,8 +18,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.event_name == 'pull_request' && github.head_ref || 'deploy' }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -21,6 +27,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: CMS content guard (CMS may only change content and uploads)
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            case "$HEAD_REF" in
+              cms/*) node scripts/check-cms-paths.mjs "$PR_BASE" "$PR_HEAD" --all ;;
+              *) echo "Not a CMS pull request - guard skipped." ;;
+            esac
+          elif [ "$EVENT" = "push" ]; then
+            node scripts/check-cms-paths.mjs "$PUSH_BEFORE" "$PUSH_AFTER"
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -29,6 +55,7 @@ jobs:
           cache: npm
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -41,13 +68,16 @@ jobs:
         run: |
           npm run check:redirects
           npm run check:english
+          npm run check:categories
 
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

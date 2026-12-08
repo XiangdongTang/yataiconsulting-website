@@ -12,7 +12,7 @@ export const enPages: PageSet = {
     title: 'About Us',
     metaTitle: 'About YATAI | International Business Advisory & Cross-border Services',
     description:
-      'Meet YATAI International Business Consulting — a cross-border business advisory and enterprise services platform rooted in China and Vietnam, serving companies worldwide in three languages.',
+      'Meet YATAI International Business Consulting — a cross-border business advisory and enterprise services platform rooted in China and Vietnam, serving companies worldwide.',
     summary: 'Who we are, what we stand for and how we work.',
     hero: {
       kicker: 'About YATAI',
@@ -21,7 +21,6 @@ export const enPages: PageSet = {
       points: [
         'Specialists in two-way China–Vietnam business',
         'An international outlook for global markets',
-        'Direct communication in Chinese, English and Vietnamese',
         'One coordinated team from advisory to execution',
       ],
     },
@@ -76,7 +75,7 @@ export const enPages: PageSet = {
         groups: [
           { title: 'Chinese companies', items: ['Planning to invest, build a factory or set up a company in Vietnam', 'Looking to grow in Vietnam and Southeast Asia', 'Searching for suppliers or partners in Vietnam', 'Rebalancing supply chains and production capacity'] },
           { title: 'Vietnamese companies', items: ['Exporting or selling products to China', 'Sourcing Chinese equipment, materials and supply chain partners', 'Planning trade fairs or business trips to China', 'Seeking investment or partnerships with Chinese companies'] },
-          { title: 'International companies', items: ['Building operations in both China and Vietnam', 'Researching and assessing entry into Asian markets', 'Needing Chinese–English–Vietnamese business support', 'Looking for a reliable execution partner in the region'] },
+          { title: 'International companies', items: ['Building operations in both China and Vietnam', 'Researching and assessing entry into Asian markets', 'Needing coordinated business support across the region', 'Looking for a reliable execution partner in the region'] },
         ],
       },
       {
@@ -111,7 +110,6 @@ export const enPages: PageSet = {
         'Cross-border strategy and entry routes',
         'International trade and compliance essentials',
         'Business plans and feasibility analysis',
-        'Business communication in three languages',
       ],
     },
     blocks: [
@@ -233,7 +231,7 @@ export const enPages: PageSet = {
           { title: 'Organisation & roles', text: 'Design a lean, effective structure and role definitions for your stage of growth.', points: ['Organisation chart', 'Job descriptions', 'Expatriate vs. local roles'] },
           { title: 'Processes & policies', text: 'Map core processes — purchasing, sales, finance, HR — and adapt policies to local conditions.', points: ['Core process maps', 'Policy framework', 'Internal control essentials'] },
           { title: 'Localisation', text: 'Understand local business practices, employment rules and management culture to operate more effectively.', points: ['Local business practices', 'Workforce management essentials', 'Managing local vendors'] },
-          { title: 'Cross-cultural collaboration', text: 'Improve how Chinese, Vietnamese and international teams communicate, reducing misunderstandings.', points: ['Communication routines', 'Cross-cultural guidance', 'Trilingual support'] },
+          { title: 'Cross-cultural collaboration', text: 'Improve how Chinese, Vietnamese and international teams communicate, reducing misunderstandings.', points: ['Communication routines', 'Cross-cultural guidance', 'Cross-border team support'] },
           { title: 'Operational review', text: 'Diagnose existing overseas operations, find root causes and set out an improvement plan.', points: ['Interviews and assessment', 'Prioritised issue list', 'Improvement roadmap'] },
         ],
       },
@@ -611,7 +609,7 @@ export const enPages: PageSet = {
         items: [
           { title: 'Market entry strategy', text: 'Define target segments, positioning, pricing and entry mode, with phased goals.', points: ['Segment selection', 'Positioning and pricing', 'Entry mode and pace'] },
           { title: 'Channel development', text: 'Find and screen distributors, agents, wholesalers and retail partners to build your sales channels.', points: ['Potential channel lists', 'Partnership terms advice', 'Meeting arrangements'] },
-          { title: 'Introductions & market visits', text: 'Meetings with potential customers and partners, market visits and industry exchanges.', points: ['Business meetings', 'Market visit itineraries', 'Trilingual support'] },
+          { title: 'Introductions & market visits', text: 'Meetings with potential customers and partners, market visits and industry exchanges.', points: ['Business meetings', 'Market visit itineraries', 'Cross-border team support'] },
           { title: 'Trade fair support', text: 'Recommend relevant trade fairs in the target market and support preparation and follow-up.', points: ['Choosing fairs', 'Exhibition materials', 'Post-show lead follow-up'] },
           { title: 'Localised marketing advice', text: 'Adapt brand messaging, product materials and promotion to local customers.', points: ['Multilingual materials', 'Promotion channels', 'Digital marketing direction'] },
           { title: 'Performance review', text: 'Track market feedback and sales data, evaluate results and adjust strategy.', points: ['Periodic reviews', 'Issues and opportunities', 'Strategy adjustments'] },
@@ -795,7 +793,7 @@ export const enPages: PageSet = {
         intro: 'Company news, events and service updates from YATAI will be published here.',
         columns: 2,
         items: [
-          { title: 'Official website launched', text: 'The YATAI International Business Consulting website is available in Chinese, English and Vietnamese, bringing together our services and contact information.' },
+          { title: 'Official website launched', text: 'The YATAI CONSULTING website brings together our advisory services, research areas and contact information in one place.' },
           { title: 'More updates coming soon', text: 'Upcoming events, briefings and service updates will be shared here. To receive the latest news, please get in touch.' },
         ],
       },
@@ -809,12 +807,12 @@ export const enPages: PageSet = {
     title: 'Contact Us',
     metaTitle: 'Contact YATAI | Business Inquiries & Partnerships',
     description:
-      'Contact YATAI International Business Consulting: send a business inquiry about cross-border investment, market entry, trade and supply chain or partnerships. We communicate in Chinese, English and Vietnamese.',
+      'Contact YATAI International Business Consulting: send a business inquiry about cross-border investment, market entry, trade and supply chain or partnerships.',
     summary: 'Business inquiry form and partnership enquiries.',
     hero: {
       kicker: 'Business inquiries & contact',
       title: 'Tell us what you need and start working across borders',
-      lead: 'Whether you are a Chinese company planning to invest in Vietnam, a Vietnamese company aiming for China, or an international business seeking support in Asia, please complete the form below. We will reply in the language you prefer.',
+      lead: 'Whether you are a Chinese company planning to invest in Vietnam, a Vietnamese company aiming for China, or an international business seeking support in Asia, please complete the form below. We will reply by email or WhatsApp.',
     },
     blocks: [
       { type: 'contact' },

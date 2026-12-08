@@ -1,31 +1,10 @@
 ---
 /**
- * Global Insights. Phase 1 shows the section scope plus the earlier practical articles
- * (from the former News page, src/i18n/pages/en.ts). Phase 2 replaces them with the
- * live research library.
+ * Global Insights: the full research library (articles + policy and market updates),
+ * with category filters and search. Each card opens the item's full page.
  */
 import SectionLanding from '../../components/section/SectionLanding.astro';
-import ContentBlocks from '../../components/page/ContentBlocks.astro';
 import { sectionPages } from '../../config/divisions';
-import { getPage } from '../../i18n/pages';
-
-const articles = getPage('news').blocks.filter((b) => b.type === 'articles');
 ---
 
-<SectionLanding section={sectionPages.insights}>
-  <div slot="listing" class="earlier-articles">
-    <ContentBlocks blocks={articles} />
-  </div>
-</SectionLanding>
-
-<style>
-  .earlier-articles {
-    margin-top: 1rem;
-  }
-  .earlier-articles :global(.section) {
-    padding-block: 2rem 0;
-  }
-  .earlier-articles :global(.container) {
-    padding-inline: 0;
-  }
-</style>
+<SectionLanding section={sectionPages.insights} sectionKey="insights" />

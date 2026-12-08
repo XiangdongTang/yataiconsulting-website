@@ -1,0 +1,46 @@
+---
+/** Latest research and guides on the homepage; each card opens its full page. */
+import FeedCard from '../feed/FeedCard.astro';
+import { getFeed } from '../../lib/content';
+
+const items = (await getFeed((i) => i.kind === 'article')).slice(0, 3);
+const total = (await getFeed()).length;
+---
+
+{
+  items.length > 0 && (
+    <section class="section latest" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="latest-title">Latest Research &amp; Insights</h2>
+          <a href="/insights/">Browse all {total} publications →</a>
+        </div>
+        <div class="latest__grid">
+          {items.map((item, i) => (
+            <FeedCard item={item} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .latest {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  .latest__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 720px) {
+    .latest__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .latest__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

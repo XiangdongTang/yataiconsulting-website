@@ -1,0 +1,190 @@
+---
+/**
+ * Searchable, filterable list of published items. Works without JavaScript (all items shown);
+ * with JavaScript, category chips and the search box filter the list instantly.
+ */
+import FeedCard from './FeedCard.astro';
+import type { FeedItem } from '../../lib/content';
+
+interface Props {
+  items: FeedItem[];
+  title?: string;
+  /** Show category chips and the search box. */
+  controls?: boolean;
+  emptyText?: string;
+}
+const { items, title = 'Latest publications', controls = true, emptyText = 'No items have been published in this section yet.' } = Astro.props;
+const categories = [...new Set(items.map((i) => i.category))];
+---
+
+<section class="feed" aria-labelledby="feed-title" data-feed>
+  <div class="section-header">
+    <h2 id="feed-title">{title}</h2>
+    {items.length > 0 && <span class="feed__count" data-feed-count>{items.length} {items.length === 1 ? 'item' : 'items'}</span>}
+  </div>
+
+  {
+    controls && items.length > 1 && (
+      <div class="feed__controls">
+        <label class="feed__search">
+          <span class="visually-hidden">Search publications</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input type="search" placeholder="Search by keyword, country or topic" data-feed-search />
+        </label>
+        {categories.length > 1 && (
+          <div class="feed__chips" role="group" aria-label="Filter by category">
+            <button type="button" class="chip" aria-pressed="true" data-chip="">All</button>
+            {categories.map((c) => (
+              <button type="button" class="chip" aria-pressed="false" data-chip={c}>
+                {c}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  {
+    items.length > 0 ? (
+      <div class="feed__grid">
+        {items.map((item, i) => (
+          <FeedCard item={item} index={i} />
+        ))}
+      </div>
+    ) : (
+      <p class="feed__empty">{emptyText}</p>
+    )
+  }
+  <p class="feed__empty" data-feed-none hidden role="status">No publications match your search. Try another keyword or category.</p>
+</section>
+
+<style>
+  .feed__count {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .feed__controls {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  .feed__search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink-muted);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .feed__search:focus-within {
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 4px var(--brand-50);
+  }
+  .feed__search input {
+    flex: 1;
+    min-height: 48px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    outline: none;
+  }
+  .feed__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .chip:hover {
+    border-color: var(--brand-600);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--brand-700);
+    border-color: var(--brand-700);
+    color: var(--white);
+  }
+  .feed__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .feed__grid :global([hidden]) {
+    display: none;
+  }
+  .feed__empty {
+    padding: 1.4rem 1.5rem;
+    background: var(--panel);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+  }
+  .feed__empty[hidden] {
+    display: none;
+  }
+  @media (min-width: 720px) {
+    .feed__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
+    const search = feed.querySelector<HTMLInputElement>('[data-feed-search]');
+    const chips = [...feed.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+    const items = [...feed.querySelectorAll<HTMLElement>('[data-feed-item]')];
+    const none = feed.querySelector<HTMLElement>('[data-feed-none]')!;
+    const count = feed.querySelector<HTMLElement>('[data-feed-count]');
+    let cat = '';
+
+    // ?q= and ?category= in the address pre-fill the filters (used by the site search box).
+    const params = new URLSearchParams(location.search);
+    if (search && params.get('q')) search.value = params.get('q') ?? '';
+    if (params.get('category')) cat = params.get('category') ?? '';
+
+    const apply = () => {
+      const words = (search?.value ?? '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const el of items) {
+        const ok = (!cat || el.dataset.category === cat) && words.every((w) => el.dataset.search?.includes(w));
+        el.hidden = !ok;
+        if (ok) {
+          shown++;
+          el.classList.add('is-visible');
+        }
+      }
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.chip === cat)));
+      none.hidden = shown > 0;
+      if (count) count.textContent = `${shown} ${shown === 1 ? 'item' : 'items'}`;
+    };
+    search?.addEventListener('input', apply);
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        cat = c.dataset.chip ?? '';
+        apply();
+      }),
+    );
+    if (search?.value || cat) apply();
+  });
+</script>

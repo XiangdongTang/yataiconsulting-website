@@ -1,0 +1,20 @@
+{
+  "name": "yatai-backend",
+  "private": true,
+  "type": "module",
+  "version": "2.0.0",
+  "description": "YATAI CONSULTING V2.0 backend: inquiry API + D1, inquiry admin, Sveltia CMS GitHub sign-in",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
+    "test": "npm run build:ui && node --test test/worker.test.mjs",
+    "dev": "npm run build:ui && wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply yatai-inquiries --local",
+    "db:migrate:remote": "wrangler d1 migrations apply yatai-inquiries --remote",
+    "deploy": "npm run build:ui && wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "miniflare": "^4.20260730.0",
+    "wrangler": "^4.171.0"
+  }
+}

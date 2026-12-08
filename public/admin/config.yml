@@ -1,0 +1,158 @@
+# YATAI CONSULTING content manager (Sveltia CMS) — V2.0
+# Editors can only create and edit the content folders below; the CMS never changes source code.
+# The "CMS content guard" in .github/workflows/main.yml blocks deployment if a CMS commit or a
+# cms/* pull request touches anything outside src/content/ and public/images/uploads/.
+#
+# Workflow: Draft -> In review -> Ready -> Publish. Unpublished work lives on cms/* branches as
+# pull requests, so nothing reaches the live site until "Publish" is pressed; GitHub Actions then
+# republishes the site in about two minutes.
+#
+# Sign-in: GitHub, through the YATAI backend Worker (GitHub App). Only GitHub accounts on the
+# Worker's ADMIN_GITHUB_LOGINS list, with write access to the repository, can sign in.
+backend:
+  name: github
+  repo: XiangdongTang/yataiconsulting-website
+  branch: master
+  # Replace with the deployed Worker address (see docs/V2-DEPLOYMENT.md, step 4).
+  base_url: https://yatai-backend.georgetxd.workers.dev
+  auth_methods: [oauth]
+  commit_messages:
+    create: 'CMS: add {{collection}} "{{slug}}"'
+    update: 'CMS: update {{collection}} "{{slug}}"'
+    delete: 'CMS: remove {{collection}} "{{slug}}"'
+    uploadMedia: 'CMS: upload "{{path}}"'
+    deleteMedia: 'CMS: delete "{{path}}"'
+
+publish_mode:
+  type: editorial_workflow   # drafts and reviews before publishing
+  stages: [draft, pending_review, pending_publish]
+
+app_title: YATAI CONSULTING — Content Manager
+media_folder: public/images/uploads
+public_folder: /images/uploads
+site_url: https://yataiconsulting.com
+logo:
+  src: /images/brand/yatai-symbol-192.png
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  maxlength: 80
+
+collections:
+  - name: updates
+    label: Policy & Market Updates
+    label_singular: Update
+    description: >-
+      Policy & Risk Monitor and Market Intelligence. A policy update appears on the website only
+      when its verification is "Verified against official source" or "Reported by credible
+      secondary sources", and it must state the issuing authority, scope and verification date.
+    folder: src/content/updates
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{date}} · {{country}} · {{title}} · {{status}}'
+    sortable_fields: [date, title, country]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date of the policy event, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: stream, label: Appears in, widget: select, options: [{ label: Policy & Risk Monitor, value: policy }, { label: Market Intelligence, value: market }] }
+      - name: category
+        label: Category
+        widget: select
+        options: &categories [Policy & Risk, Trade & Investment, New Energy & Industry, Climate & Sustainability, AI & Transformation, Practical Guides, Company News]
+      - { name: country, label: Country or region, widget: string }
+      - { name: summary, label: Summary (max 400 characters), widget: text }
+      - { name: impact, label: What it means for business, widget: text, required: false }
+      - { name: issuingAuthority, label: Issuing authority (required for policy updates), widget: string, required: false, hint: 'e.g. Government of Viet Nam; Ministry of Commerce of the PRC' }
+      - { name: documentNumber, label: Document number, widget: string, required: false, hint: 'e.g. Decree No. 96/2026/ND-CP' }
+      - { name: effectiveDate, label: Effective date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD, required: false }
+      - { name: scope, label: Scope of application (required for policy updates), widget: text, required: false, hint: 'Who and what the rule applies to.' }
+      - name: sources
+        label: Sources (at least one; official source first)
+        widget: list
+        min: 1
+        fields:
+          - { name: name, label: Source name and date, widget: string }
+          - { name: url, label: Link, widget: string, required: false }
+      - name: verification
+        label: Verification status
+        widget: select
+        options: &verification [Verified against official source, Reported by credible secondary sources, 'Developing, details may change', 'Analysis, YATAI view']
+      - { name: verifiedOn, label: Verified on (required for policy updates), widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD, required: false, hint: 'Date you checked the source, dates and scope against the official document.' }
+      - { name: verifiedBy, label: Verified by (internal), widget: string, required: false }
+      - &status
+        name: status
+        label: Website status
+        widget: select
+        default: published
+        options:
+          - { label: Published, value: published }
+          - { label: Withdrawn (removed from the website), value: withdrawn }
+      - &withdrawnReason { name: withdrawnReason, label: Reason for withdrawal (internal), widget: string, required: false }
+      - &publishAt { name: publishAt, label: 'Scheduled publication (UTC, optional)', widget: datetime, picker_utc: true, required: false, hint: 'Leave empty to publish immediately. A future time hides the item until the first site build after it (every 3 hours).' }
+      - { name: draft, label: Hide from the site (draft), widget: boolean, default: false }
+      - { name: body, label: Full text, widget: markdown, required: false }
+
+  - name: insights
+    label: Insights & Research
+    label_singular: Article
+    folder: src/content/insights
+    create: true
+    slug: '{{slug}}'
+    summary: '{{date}} · {{category}} · {{title}} · {{status}}'
+    sortable_fields: [date, title, category]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publication date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { name: updated, label: Last updated, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD, required: false }
+      - { name: category, label: Category, widget: select, options: *categories }
+      - { name: region, label: Region, widget: string, default: Global }
+      - { name: summary, label: Summary (max 320 characters), widget: text }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - name: sources
+        label: Sources
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Source name and date, widget: string }
+          - { name: url, label: Link, widget: string, required: false }
+      - { name: verification, label: Verification status, widget: select, options: *verification }
+      - { name: author, label: Author, widget: string, default: YATAI CONSULTING }
+      - *status
+      - *withdrawnReason
+      - *publishAt
+      - { name: draft, label: Hide from the site (draft), widget: boolean, default: false }
+      - { name: body, label: Full text, widget: markdown }
+
+  - name: events
+    label: Events & Networking
+    label_singular: Event
+    folder: src/content/events
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{startDate}} · {{title}} · {{eventStatus}} · {{status}}'
+    sortable_fields: [startDate, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary (max 320 characters), widget: text }
+      - { name: category, label: Category, widget: select, options: *categories, default: Company News }
+      - { name: startDate, label: Start (UTC), widget: datetime, picker_utc: true }
+      - { name: endDate, label: End (UTC), widget: datetime, picker_utc: true, required: false }
+      - { name: location, label: Location, widget: string, hint: 'City and venue, or "Online"' }
+      - { name: format, label: Format, widget: select, default: In person, options: [In person, Online, Hybrid] }
+      - { name: organizer, label: Organizer, widget: string, default: YATAI CONSULTING }
+      - { name: registrationUrl, label: Registration link, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+      - { name: eventStatus, label: Event status, widget: select, default: Upcoming, options: [Upcoming, Completed, Postponed, Cancelled] }
+      - { name: region, label: Region, widget: string, default: Global }
+      - name: sources
+        label: Sources / partners (optional)
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: url, label: Link, widget: string, required: false }
+      - *status
+      - *withdrawnReason
+      - *publishAt
+      - { name: draft, label: Hide from the site (draft), widget: boolean, default: false }
+      - { name: body, label: Full description, widget: markdown, required: false }

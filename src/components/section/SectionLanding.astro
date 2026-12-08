@@ -1,18 +1,32 @@
 ---
 /**
- * Landing page for a menu section (Global Insights, Policy & Risk, Industries, Market Intelligence,
- * Events & Networking). Phase 2 adds live listings in the "listing" slot; Phase 1 shows the section's
- * scope and states plainly that its first publications are being prepared.
+ * Landing page for a menu section (V2.0). Shows the section's full introduction, the questions it
+ * answers, its working method, and every published item that belongs to it — each linking to its
+ * full page. The "in preparation" note appears only while nothing has been published yet.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../page/PageBanner.astro';
+import FeedBrowser from '../feed/FeedBrowser.astro';
 import type { SectionPage } from '../../config/divisions';
+import { sectionDetails } from '../../config/sectionDetails';
+import { getFeed, sectionFilters, type FeedItem } from '../../lib/content';
 
 interface Props {
   section: SectionPage;
+  /** Key in sectionDetails / sectionFilters (e.g. 'policy-risk'). */
+  sectionKey: string;
+  /** Hide the publications list (e.g. on the Industries overview, which lists its divisions instead). */
+  hideFeed?: boolean;
+  /** Items to list instead of the publication feed (e.g. events). */
+  items?: FeedItem[];
+  /** Heading of the list. */
+  listTitle?: string;
 }
 
-const { section } = Astro.props;
+const { section, sectionKey, hideFeed = false, listTitle } = Astro.props;
+const detail = sectionDetails[sectionKey];
+const filter = sectionFilters[sectionKey] ?? (() => false);
+const items = Astro.props.items ?? (hideFeed ? [] : await getFeed(filter));
 const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name: section.menuName, path: section.path }];
 ---
 
@@ -25,16 +39,57 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
         <slot name="before" />
 
         {
+          detail && (
+            <section class="reveal" aria-labelledby="overview-title">
+              <div class="section-header">
+                <h2 id="overview-title">{detail.overviewTitle}</h2>
+              </div>
+              <div class="prose">
+                {detail.overview.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          !hideFeed && items.length > 0 && (
+            <div class="block-gap">
+              <FeedBrowser items={items} title={listTitle ?? (sectionKey === 'insights' ? 'Research library' : 'Latest publications')} controls={items.length > 3} />
+            </div>
+          )
+        }
+
+        {
           section.focus.length > 0 && (
-            <section class="reveal" aria-labelledby="focus-title">
+            <section class="reveal block-gap" aria-labelledby="focus-title">
               <div class="section-header">
                 <h2 id="focus-title">{section.focusTitle}</h2>
               </div>
               <ul class="focus-list">
-                {section.focus.map((f) => (
-                  <li>{f}</li>
+                {section.focus.map((f, i) => (
+                  <li class="reveal" style={`--i:${i % 4}`}>{f}</li>
                 ))}
               </ul>
+            </section>
+          )
+        }
+
+        {
+          detail && (
+            <section class="reveal block-gap" aria-labelledby="questions-title">
+              <div class="section-header">
+                <h2 id="questions-title">{detail.questionsTitle}</h2>
+              </div>
+              <div class="q-grid">
+                {detail.questions.map((q, i) => (
+                  <div class="q-card card reveal" style={`--i:${i % 4}`}>
+                    <h3>{q.title}</h3>
+                    <p>{q.text}</p>
+                  </div>
+                ))}
+              </div>
             </section>
           )
         }
@@ -57,31 +112,58 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
           )
         }
 
-        <section class="status-note reveal block-gap" aria-labelledby="status-title">
-          <h2 id="status-title">{section.status.title}</h2>
-          <p>{section.status.text}</p>
-        </section>
+        {
+          detail?.approach && (
+            <section class="reveal block-gap" aria-labelledby="approach-title">
+              <div class="section-header">
+                <h2 id="approach-title">{detail.approachTitle}</h2>
+              </div>
+              <ol class="steps">
+                {detail.approach.map((a, i) => (
+                  <li class="reveal" style={`--i:${i}`}>
+                    <span class="steps__n" aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <h3>{a.title}</h3>
+                      <p>{a.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        {
+          (hideFeed || items.length === 0) && (
+            <section class="status-note reveal block-gap" aria-labelledby="status-title">
+              <h2 id="status-title">{section.status.title}</h2>
+              <p>{section.status.text}</p>
+            </section>
+          )
+        }
 
         <slot name="listing" />
       </div>
 
       <aside class="section-aside" aria-label="Related">
-        <div class="panel">
-          <h2 class="panel-title">Related</h2>
-          <ul class="panel-list">
-            {
-              section.related.map((r) => (
-                <li>
-                  <a href={r.href}>{r.label}</a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="panel panel--cta">
-          <h2 class="panel-title">Need advice on this topic?</h2>
-          <p>Tell us what you are assessing and we will reply with how we can help.</p>
-          <a class="btn btn--primary" href={section.cta.href}>{section.cta.label}</a>
+        <div class="aside-sticky">
+          <div class="panel">
+            <h2 class="panel-title">Related</h2>
+            <ul class="panel-list">
+              {
+                section.related.map((r) => (
+                  <li>
+                    <a href={r.href}>{r.label} <span aria-hidden="true">→</span></a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="panel panel--cta">
+            <h2 class="panel-title">Need advice on this topic?</h2>
+            <p>Tell us what you are assessing and we will reply with how we can help.</p>
+            <a class="btn btn--gold" href={section.cta.href}>{section.cta.label}</a>
+          </div>
         </div>
       </aside>
     </div>
@@ -89,6 +171,72 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
 </BaseLayout>
 
 <style>
+  .prose {
+    display: grid;
+    gap: 1rem;
+    font-size: 1.04rem;
+    line-height: 1.8;
+    color: #2b3547;
+  }
+  .q-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .q-card {
+    gap: 0.45rem;
+    padding: 1.25rem 1.3rem;
+    border-top: 3px solid var(--brand-700);
+  }
+  .q-card h3 {
+    font-size: 1.02rem;
+  }
+  .q-card p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+  .steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--brand-700);
+    color: var(--gold-300);
+    font-weight: 700;
+  }
+  .steps h3 {
+    font-size: 1rem;
+  }
+  .steps p {
+    margin-top: 0.2rem;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 720px) {
+    .q-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .aside-sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+
   .section-body {
     padding-block: clamp(2.5rem, 5vw, 4rem);
   }
@@ -106,9 +254,11 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
   }
   .focus-list li {
     position: relative;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    transition: background 0.25s var(--ease), transform 0.25s var(--ease);
     padding: 0.9rem 1rem 0.9rem 1.25rem;
     background: var(--panel);
-    border-left: 3px solid var(--burgundy-700);
+    border-left: 3px solid var(--brand-700);
     font-weight: 500;
   }
 
@@ -135,12 +285,13 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
 
   .status-note {
     padding: 1.4rem 1.5rem;
-    background: var(--burgundy-50);
-    border: 1px solid #ecd3d8;
+    background: var(--brand-50);
+    border: 1px solid #d5e0f0;
+    border-radius: var(--radius);
   }
   .status-note h2 {
     font-size: 1.05rem;
-    color: var(--burgundy-700);
+    color: var(--brand-700);
   }
   .status-note p {
     margin-top: 0.4rem;
@@ -150,6 +301,8 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
   .panel {
     background: var(--panel);
     border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
   }
   .panel + .panel {
     margin-top: 1.5rem;
@@ -157,11 +310,12 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
   .panel-title {
     padding: 0.9rem 1.1rem;
     font-size: 1rem;
-    color: var(--burgundy-700);
+    color: var(--brand-700);
     border-bottom: 1px solid var(--line);
   }
   .panel-list a {
-    display: block;
+    display: flex;
+    justify-content: space-between;
     padding: 0.75rem 1.1rem;
     border-bottom: 1px solid var(--line);
     font-size: 0.95rem;
@@ -170,7 +324,7 @@ const crumbs = [{ name: 'Home', path: '/' }, ...(section.parents ?? []), { name:
     border-bottom: 0;
   }
   .panel-list a:hover {
-    color: var(--burgundy-700);
+    color: var(--brand-700);
     background: var(--white);
   }
   .panel--cta p {

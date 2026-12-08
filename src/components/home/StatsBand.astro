@@ -1,0 +1,132 @@
+---
+/**
+ * Count-up figures. Only confirmed facts: the founder's experience (site.stats) and counts
+ * taken directly from this site's own configuration (divisions, advisory service pages).
+ */
+import { site } from '../../config/site';
+import { divisions } from '../../config/divisions';
+import { serviceSlugs } from '../../i18n/config';
+
+const stats = [
+  ...site.stats.filter((s) => s.note === 'Founder'),
+  { value: divisions.length, suffix: '', label: 'Research and advisory divisions', note: 'YATAI CONSULTING' },
+  { value: serviceSlugs.length, suffix: '', label: 'Advisory service lines', note: 'YATAI CONSULTING' },
+];
+---
+
+<section class="stats" aria-label="Key figures">
+  <div class="container">
+    <ul class="stats__grid">
+      {
+        stats.map((s, i) => (
+          <li class="stat reveal" style={`--i:${i}`}>
+            <span class="stat__num">
+              <span data-count={s.value}>{s.value}</span>
+              {s.suffix}
+            </span>
+            <span class="stat__label">{s.label}</span>
+            <span class="stat__note">{s.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="stats__foot">Founder figures refer to the professional experience of our founder, George Tang.</p>
+  </div>
+</section>
+
+<style>
+  .stats {
+    position: relative;
+    padding-block: clamp(2.75rem, 6vw, 4rem);
+    background: linear-gradient(120deg, var(--brand-950), var(--brand-800));
+    color: var(--white);
+    overflow: hidden;
+  }
+  .stats::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(214 178 94 / 0.16) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+    pointer-events: none;
+  }
+  .stats__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .stat {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--gold-500);
+  }
+  .stat__num {
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--gold-400);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat__label {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.92);
+  }
+  .stat__note {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.5);
+  }
+  .stats__foot {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.8rem;
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.55);
+  }
+  @media (min-width: 900px) {
+    .stats__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const dur = 1600;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const countIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            run(e.target as HTMLElement);
+            countIo.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.6 },
+    );
+    counters.forEach((el) => {
+      el.textContent = '0';
+      countIo.observe(el);
+    });
+  }
+</script>

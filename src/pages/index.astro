@@ -1,16 +1,16 @@
 ---
 /**
- * Homepage (plan section C). Phase 1: hero, Policy & Risk Monitor, six divisions,
- * Advisory Services and contact call-to-action. Phase 2 adds the live content blocks
- * (Global Business Environment, Latest Research & Insights, Market Intelligence,
- * New Energy / Climate / AI, Events) between them as content is published.
- * The earlier homepage sections (Positioning, Advantages, Scope, ChinaVietnam, Hero)
- * remain in src/components/home/ but are no longer shown here.
+ * Homepage (V2.0): full-screen animated hero, Policy & Risk Monitor with the latest sourced
+ * updates, six division cards, key figures, global network map, latest insights, advisory
+ * services and contact call-to-action.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import PolicyMonitorTeaser from '../components/home/PolicyMonitorTeaser.astro';
 import DivisionCards from '../components/home/DivisionCards.astro';
+import StatsBand from '../components/home/StatsBand.astro';
+import NetworkMap from '../components/home/NetworkMap.astro';
+import LatestInsights from '../components/home/LatestInsights.astro';
 import AdvisoryBand from '../components/home/AdvisoryBand.astro';
 import CooperationCTA from '../components/home/CooperationCTA.astro';
 import { t } from '../i18n/config';
@@ -22,6 +22,9 @@ const d = t();
   <HomeHero />
   <PolicyMonitorTeaser />
   <DivisionCards />
+  <StatsBand />
+  <NetworkMap />
+  <LatestInsights />
   <AdvisoryBand />
   <CooperationCTA />
 </BaseLayout>

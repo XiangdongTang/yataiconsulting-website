@@ -1,0 +1,143 @@
+---
+/** WhatsApp quick-contact button and back-to-top button, fixed at the bottom right. */
+import { site } from '../config/site';
+
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappGreeting)}`;
+---
+
+<div class="fab" data-fab>
+  <a class="fab__btn fab__wa" href={wa} target="_blank" rel="noopener" aria-label="Chat with YATAI CONSULTING on WhatsApp (opens in a new tab)">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.9c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5 0-.2-.3-.3-.6-.4Z" /></svg>
+    <span class="fab__tip">WhatsApp us</span>
+  </a>
+  <button class="fab__btn fab__top" type="button" aria-label="Back to top" data-to-top hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    <svg class="fab__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100" data-progress /></svg>
+  </button>
+</div>
+
+<style>
+  .fab {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 90;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: end;
+  }
+  .fab__btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgb(4 13 31 / 0.28);
+    transition:
+      transform 0.3s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+  .fab__btn:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .fab__wa {
+    background: #25d366;
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fab__wa::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #25d366;
+      animation: ring 2.8s var(--ease) infinite 2s;
+    }
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  .fab__tip {
+    position: absolute;
+    right: calc(100% + 0.7rem);
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--brand-950);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s,
+      transform 0.25s;
+  }
+  .fab__wa:hover .fab__tip,
+  .fab__wa:focus-visible .fab__tip {
+    opacity: 1;
+    transform: none;
+  }
+  .fab__top {
+    width: 48px;
+    height: 48px;
+    background: var(--brand-700);
+    color: var(--gold-300);
+  }
+  .fab__top[hidden] {
+    display: grid;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+  }
+  .fab__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .fab__ring circle {
+    fill: none;
+    stroke: var(--gold-400);
+    stroke-width: 2.5;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  @media print {
+    .fab {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const top = document.querySelector<HTMLButtonElement>('[data-to-top]');
+  const ring = document.querySelector<SVGCircleElement>('[data-progress]');
+  if (top) {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      top.hidden = scrollY < 600;
+      if (ring && max > 0) ring.style.strokeDashoffset = String(100 - (scrollY / max) * 100);
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+    top.addEventListener('click', () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      document.querySelector<HTMLElement>('.skip-link')?.focus({ preventScroll: true });
+    });
+  }
+</script>

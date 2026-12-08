@@ -99,8 +99,8 @@ export const sectionPages: Record<string, SectionPage> = {
       'International trade and investment intelligence',
     ],
     status: {
-      title: 'Research library in preparation',
-      text: 'New research from the six divisions will appear here as it is published. The guides below are earlier practical articles on cross-border business.',
+      title: 'Research library',
+      text: 'New research from the six divisions is added here as it is published.',
     },
     related: [
       { label: 'Policy & Risk Monitor', href: '/policy-risk/' },

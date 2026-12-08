@@ -1,0 +1,137 @@
+---
+/** One published item as a card; the whole card links to its full page. */
+import { formatDate, kindLabel, type FeedItem } from '../../lib/content';
+
+interface Props {
+  item: FeedItem;
+  index?: number;
+  compact?: boolean;
+}
+const { item, index = 0, compact = false } = Astro.props;
+const verified = item.verification.startsWith('Verified');
+---
+
+<article
+  class:list={['feed-card card reveal', { 'feed-card--compact': compact }]}
+  style={`--i:${index % 6}`}
+  data-feed-item
+  data-category={item.category}
+  data-kind={item.kind}
+  data-search={`${item.title} ${item.summary} ${item.region} ${item.category}`.toLowerCase()}
+>
+  <div class="feed-card__meta">
+    <span class="tag">{kindLabel[item.kind]}</span>
+    <span class="tag tag--gold">{item.category}</span>
+  </div>
+  <h3 class="feed-card__title">
+    <a href={item.href}>{item.title}</a>
+  </h3>
+  {!compact && <p class="feed-card__summary">{item.summary}</p>}
+  <dl class="feed-card__facts">
+    <div><dt>Date</dt><dd><time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date)}</time></dd></div>
+    <div><dt>Region</dt><dd>{item.region}</dd></div>
+    {item.sources.length > 0 && <div><dt>Sources</dt><dd>{item.sources.length}</dd></div>}
+  </dl>
+  <p class:list={['feed-card__verify', { 'is-verified': verified }]}>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+    {item.verification}
+  </p>
+  <span class="feed-card__more" aria-hidden="true">Read full {item.kind === 'article' ? 'article' : item.kind === 'event' ? 'event details' : 'update'} →</span>
+</article>
+
+<style>
+  .feed-card {
+    grid-template-rows: auto auto 1fr auto auto auto;
+    gap: 0.7rem;
+    padding: 1.35rem 1.4rem 1.25rem;
+    overflow: hidden;
+  }
+  .feed-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-500), var(--brand-600));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .feed-card:hover::before,
+  .feed-card:focus-within::before {
+    transform: scaleX(1);
+  }
+  .feed-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .feed-card__title {
+    font-size: 1.08rem;
+    line-height: 1.38;
+  }
+  .feed-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .feed-card__title a:focus-visible {
+    outline: none;
+  }
+  .feed-card:has(a:focus-visible) {
+    outline: 3px solid var(--gold-500);
+    outline-offset: 2px;
+  }
+  .feed-card:hover .feed-card__title {
+    color: var(--brand-700);
+  }
+  .feed-card__summary {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .feed-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+  .feed-card__facts div {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .feed-card__facts dt {
+    color: var(--ink-muted);
+  }
+  .feed-card__facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .feed-card__verify {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+  .feed-card__verify.is-verified {
+    color: #1d6b43;
+  }
+  .feed-card__more {
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: var(--brand-700);
+    transition: transform 0.3s var(--ease);
+  }
+  .feed-card:hover .feed-card__more {
+    transform: translateX(4px);
+    color: var(--gold-text);
+  }
+  .feed-card--compact {
+    padding: 1.1rem 1.2rem;
+  }
+</style>

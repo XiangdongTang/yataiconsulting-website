@@ -1,0 +1,46 @@
+# YATAI CONSULTING V2.0 backend Worker
+# No secrets in this file. Secrets are set with `npx wrangler secret put NAME` (see docs/V2-DEPLOYMENT.md):
+#   GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, IP_HASH_SALT, (optional) TURNSTILE_SECRET, RESEND_API_KEY
+
+name = "yatai-backend"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+workers_dev = true          # served at https://yatai-backend.<your-subdomain>.workers.dev – no DNS change
+preview_urls = false
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["17 3 * * *"]       # daily clean-up of expired sessions and rate-limit counters
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yatai-inquiries"
+database_id = "4721cfb2-e18b-49c7-9107-fe2644a371f4"
+migrations_dir = "migrations"
+[vars]
+# Exact origin of this Worker (no trailing slash). Fill in after the first deploy prints the URL.
+PUBLIC_ORIGIN = "https://yatai-backend.georgetxd.workers.dev"
+SITE_URL = "https://yataiconsulting.com"
+CMS_URL = "https://yataiconsulting.com/admin/"
+# Website origins allowed to submit the inquiry form.
+ALLOWED_ORIGINS = "https://yataiconsulting.com,https://www.yataiconsulting.com"
+# Hostnames allowed to receive a CMS sign-in token.
+CMS_ALLOWED_DOMAINS = "yataiconsulting.com,www.yataiconsulting.com"
+# GitHub accounts allowed to sign in to the inquiry admin and the CMS (comma-separated).
+ADMIN_GITHUB_LOGINS = "XiangdongTang"
+# Must match the options of the form's "Business category" field exactly (checked by npm run check:categories).
+INQUIRY_CATEGORIES = '''["Chinese investment / company setup in Vietnam", "Vietnamese company entering China", "Cross-border trade & supply chain", "International market research & expansion", "Business operations consulting", "International business consulting (other)", "Business partnership / become a partner"]'''
+RATE_LIMIT_PER_10MIN = "5"
+RATE_LIMIT_PER_DAY = "20"
+RATE_LIMIT_GLOBAL_PER_DAY = "300"
+# Email notification: "cloudflare", "resend" or "none" (inquiries are always saved either way).
+NOTIFY_PROVIDER = "none"
+NOTIFY_TO = "georgetang@yataiconsulting.com"
+NOTIFY_FROM = ""
+
+# Uncomment only after the sending domain is onboarded in Cloudflare Email Service (and approved):
+# [[send_email]]
+# name = "EMAIL"
+# destination_address = "georgetang@yataiconsulting.com"
