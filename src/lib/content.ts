@@ -3,7 +3,7 @@
  * with the address of its full page. Used by the homepage, section pages, search and sitemap.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { restrictedMatch } from '../config/contentPolicy';
+import { logSafeId, restrictedMatch } from '../config/contentPolicy';
 
 export type FeedItem = {
   kind: 'article' | 'policy' | 'market' | 'event';
@@ -41,7 +41,7 @@ const isAllowed = (e: { id: string; collection?: string; data: Record<string, un
   const hit = restrictedMatch([Object.values(e.data), e.body ?? '']);
   if (hit && !reported.has(e.id)) {
     reported.add(e.id);
-    console.warn(`[content-policy] held back from the website: ${e.collection ?? 'item'}/${e.id} (matched "${hit}")`);
+    console.warn(`[content-policy] held back from the website: ${e.collection ?? 'item'}/${logSafeId(e.id)} (rules ${hit})`);
   }
   return hit === null;
 };
