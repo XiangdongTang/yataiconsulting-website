@@ -468,6 +468,7 @@ code {
   .footer-logo,
   .crumbs a,
   .share a,
+  .sources li a,
   a.back {
     display: inline-flex;
     align-items: center;
