@@ -158,16 +158,21 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
     let typing = false;
     let overForm = false;
     const tuck = () => fab.classList.toggle('is-tucked', typing || overForm);
-    // Step aside while any inquiry form is on screen.
-    const forms = document.querySelectorAll('form');
+    // Step aside while a form on screen reaches under the button (it never covers a form field).
+    const forms = [...document.querySelectorAll('form')];
     if (forms.length && 'IntersectionObserver' in window) {
       const seen = new Set<Element>();
+      const check = () => {
+        const left = fab.getBoundingClientRect().left || innerWidth - 90;
+        overForm = [...seen].some((f) => f.getBoundingClientRect().right > left - 8);
+        tuck();
+      };
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
-        overForm = seen.size > 0;
-        tuck();
+        check();
       });
       forms.forEach((f) => io.observe(f));
+      addEventListener('resize', check, { passive: true });
     }
     document.addEventListener('focusin', (e) => {
       typing = !!(e.target as HTMLElement).closest('input, textarea, select');
