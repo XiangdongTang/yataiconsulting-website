@@ -476,7 +476,7 @@ code {
   }
   .section-header > a {
     display: inline-block;
-    padding-block: 0.65rem;
+    padding-block: 0.7rem;
   }
   .footer-col li + li {
     margin-top: 0;
