@@ -18,7 +18,7 @@ for (const s of readFileSync(new URL('../migrations/0001_init.sql', import.meta.
 
 const demo = [
   ['YC-20261206-7KQ4M2', 'New', 'DEMO Client A', 'Demo Manufacturing Co.', 'Vietnam', 'Global Business Environment & Policy Risk'],
-  ['YC-20261205-H3RT9W', 'Contacted', 'DEMO Client B', 'Demo Trading Ltd.', 'China', 'China–Vietnam Market Entry & Company Setup'],
+  ['YC-20261205-H3RT9W', 'Contacted', 'DEMO Client B', 'Demo Trading Ltd.', 'Singapore', 'Cross-border trade & supply chain'],
   ['YC-20261204-P8XN2C', 'In Progress', 'DEMO Client C', '', 'Singapore', 'New Energy & Industrial Transformation'],
   ['YC-20261202-5VB7KD', 'Completed', 'DEMO Client D', 'Demo Logistics', 'Malaysia', 'International Trade & Investment Intelligence'],
   ['YC-20261128-Z4QM6E', 'Closed', 'DEMO Client E', 'Demo Energy', 'Thailand', 'Environment, Climate & Sustainability'],

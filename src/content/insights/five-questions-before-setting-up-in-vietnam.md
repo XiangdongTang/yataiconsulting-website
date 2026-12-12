@@ -1,5 +1,6 @@
 ---
-title: "Five questions Chinese companies should answer before setting up in Vietnam"
+title: "Five questions foreign companies should answer before setting up in Vietnam"
+updated: 2026-12-12
 date: 2026-11-29
 category: Practical Guides
 region: "Vietnam"
@@ -12,7 +13,7 @@ First, which investment structure? A wholly foreign-owned company, a joint ventu
 
 Second, does your sector have access restrictions? Some sectors are conditional business lines with requirements on foreign ownership, capital or qualifications, which must be checked before investing.
 
-Third, where should you locate? The north is close to China with convenient road logistics; the south has a dynamic economy, strong ports and a large consumer market. Decide based on your supply chain, customers and labour needs — and visit in person.
+Third, where should you locate? The north and the south differ in logistics, industrial clusters and labour markets; the south has a dynamic economy, strong ports and a large consumer market. Decide based on your supply chain, customers and labour needs — and visit in person.
 
 Fourth, how will you fund it? Plan charter capital, contribution timing, foreign currency accounts and fund flows, and keep working capital for the period before and after opening.
 

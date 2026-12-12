@@ -47,6 +47,9 @@ collections:
       Policy & Risk Monitor and Market Intelligence. A policy update appears on the website only
       when its verification is "Verified against official source" or "Reported by credible
       secondary sources", and it must state the issuing authority, scope and verification date.
+      Content policy (V2.1): an item whose subject falls under the YATAI public-content policy is
+      held back from the website in full, even after it is published here. The build log lists every
+      held-back item; ask the site owner if an item does not appear.
     folder: src/content/updates
     create: true
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
@@ -63,7 +66,7 @@ collections:
       - { name: country, label: Country or region, widget: string }
       - { name: summary, label: Summary (max 400 characters), widget: text }
       - { name: impact, label: What it means for business, widget: text, required: false }
-      - { name: issuingAuthority, label: Issuing authority (required for policy updates), widget: string, required: false, hint: 'e.g. Government of Viet Nam; Ministry of Commerce of the PRC' }
+      - { name: issuingAuthority, label: Issuing authority (required for policy updates), widget: string, required: false, hint: 'e.g. Government of Viet Nam; European Commission' }
       - { name: documentNumber, label: Document number, widget: string, required: false, hint: 'e.g. Decree No. 96/2026/ND-CP' }
       - { name: effectiveDate, label: Effective date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD, required: false }
       - { name: scope, label: Scope of application (required for policy updates), widget: text, required: false, hint: 'Who and what the rule applies to.' }
@@ -96,6 +99,10 @@ collections:
   - name: insights
     label: Insights & Research
     label_singular: Article
+    description: >-
+      Content policy (V2.1): an item whose subject falls under the YATAI public-content policy is
+      held back from the website in full, even after it is published here. The build log lists every
+      held-back item; ask the site owner if an item does not appear.
     folder: src/content/insights
     create: true
     slug: '{{slug}}'
@@ -127,6 +134,10 @@ collections:
   - name: events
     label: Events & Networking
     label_singular: Event
+    description: >-
+      Content policy (V2.1): an item whose subject falls under the YATAI public-content policy is
+      held back from the website in full, even after it is published here. The build log lists every
+      held-back item; ask the site owner if an item does not appear.
     folder: src/content/events
     create: true
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'

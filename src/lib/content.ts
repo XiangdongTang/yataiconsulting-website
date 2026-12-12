@@ -3,6 +3,7 @@
  * with the address of its full page. Used by the homepage, section pages, search and sitemap.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { logSafeId, restrictedMatch } from '../config/contentPolicy';
 
 export type FeedItem = {
   kind: 'article' | 'policy' | 'market' | 'event';
@@ -33,6 +34,18 @@ type Publishable = { draft: boolean; status: 'published' | 'withdrawn'; publishA
 export const isLive = (d: Publishable) =>
   !d.draft && d.status === 'published' && (!d.publishAt || d.publishAt.getTime() <= BUILD_TIME);
 
+/** V2.1 content policy: the whole entry (front matter + body) is checked; see src/config/contentPolicy.ts. */
+const reported = new Set<string>();
+const isAllowed = (e: { id: string; collection?: string; data: Record<string, unknown>; body?: string }) => {
+  // Only published items are reported, so drafts and withdrawn items stay quiet in the build log.
+  const hit = restrictedMatch([Object.values(e.data), e.body ?? '']);
+  if (hit && !reported.has(e.id)) {
+    reported.add(e.id);
+    console.warn(`[content-policy] held back from the website: ${e.collection ?? 'item'}/${logSafeId(e.id)} (rules ${hit})`);
+  }
+  return hit === null;
+};
+
 const fromArticle = (e: CollectionEntry<'insights'>): FeedItem => ({
   kind: 'article',
   slug: e.id,
@@ -62,19 +75,19 @@ const fromUpdate = (e: CollectionEntry<'updates'>): FeedItem => ({
 const byDate = (a: FeedItem, b: FeedItem) => b.date.getTime() - a.date.getTime();
 
 export async function getArticles() {
-  return (await getCollection('insights', (e) => isLive(e.data))).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return (await getCollection('insights', (e) => isLive(e.data) && isAllowed(e))).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 export async function getUpdates() {
   return (
     await getCollection(
       'updates',
-      (e) => isLive(e.data) && (e.data.stream !== 'policy' || PUBLISHABLE_POLICY_LEVELS.includes(e.data.verification)),
+      (e) => isLive(e.data) && isAllowed(e) && (e.data.stream !== 'policy' || PUBLISHABLE_POLICY_LEVELS.includes(e.data.verification)),
     )
   ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 /** Events, soonest upcoming first, then past events newest first. */
 export async function getEvents() {
-  const list = await getCollection('events', (e) => isLive(e.data));
+  const list = await getCollection('events', (e) => isLive(e.data) && isAllowed(e));
   const now = BUILD_TIME;
   const upcoming = list.filter((e) => e.data.startDate.getTime() >= now).sort((a, b) => a.data.startDate.getTime() - b.data.startDate.getTime());
   const past = list.filter((e) => e.data.startDate.getTime() < now).sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());

@@ -18,10 +18,39 @@ const redirects = Object.fromEntries(
     .map(([from, to]) => [from.trim(), to.trim()]),
 );
 
+/**
+ * V2.1 (F02, step A): Content Security Policy delivered as an HTML <meta> tag on every Astro page.
+ * Astro adds the SHA-256 hashes of its own inline scripts and styles, so no 'unsafe-inline' is
+ * needed for scripts. Limits: a <meta> policy cannot set frame-ancestors, report-uri or sandbox,
+ * and it is NOT a replacement for HTTP response headers (HSTS, X-Frame-Options, nosniff ...).
+ * The CMS page public/admin/index.html is a static file and is not affected.
+ * If Web3Forms or Cloudflare Turnstile are switched on in src/config/site.ts, add their origins here.
+ */
+const INQUIRY_API_ORIGIN = 'https://yatai-backend.georgetxd.workers.dev';
+
 // https://astro.build/config
 export default defineConfig({
   // Production domain — used for canonical URLs, Open Graph and the sitemap.
   site: 'https://yataiconsulting.com',
+  security: {
+    csp: {
+      algorithm: 'SHA-256',
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        `connect-src 'self' ${INQUIRY_API_ORIGIN}`,
+        `form-action 'self' ${INQUIRY_API_ORIGIN}`,
+        "frame-src 'none'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        'upgrade-insecure-requests',
+      ],
+      scriptDirective: { resources: ["'self'"] },
+      // style="" attributes are used for animation delays and map positions; allow those only.
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
   trailingSlash: 'always',
   build: { format: 'directory' },
   redirects,

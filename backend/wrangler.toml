@@ -31,7 +31,7 @@ CMS_ALLOWED_DOMAINS = "yataiconsulting.com,www.yataiconsulting.com"
 # GitHub accounts allowed to sign in to the inquiry admin and the CMS (comma-separated).
 ADMIN_GITHUB_LOGINS = "XiangdongTang"
 # Must match the options of the form's "Business category" field exactly (checked by npm run check:categories).
-INQUIRY_CATEGORIES = '''["Chinese investment / company setup in Vietnam", "Vietnamese company entering China", "Cross-border trade & supply chain", "International market research & expansion", "Business operations consulting", "International business consulting (other)", "Business partnership / become a partner"]'''
+INQUIRY_CATEGORIES = '''["Cross-border trade & supply chain", "International market research & expansion", "Business operations consulting", "International business consulting (other)", "Business partnership / become a partner"]'''
 RATE_LIMIT_PER_10MIN = "5"
 RATE_LIMIT_PER_DAY = "20"
 RATE_LIMIT_GLOBAL_PER_DAY = "300"

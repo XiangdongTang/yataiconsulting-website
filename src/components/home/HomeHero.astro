@@ -5,6 +5,8 @@
  *    otherwise a live canvas of a global business network drawn in navy and gold.
  *  - Slides rotate every 7 s with fade-in text; a pause button and dot controls meet WCAG 2.2.2.
  *  - With reduced motion: no rotation, no canvas animation (a single still frame is drawn).
+ *  - V2.1: swipe left/right on touch screens; lighter canvas on phones (fewer nodes, ~30 fps,
+ *    pixel ratio capped) and no re-seeding when the mobile address bar shows or hides.
  */
 import { site } from '../../config/site';
 
@@ -385,6 +387,29 @@ const video = site.heroVideo || null;
       }),
     );
     pauseBtn.addEventListener('click', () => setPaused(!paused));
+    /* V2.1: touch swipe between slides (horizontal gestures only; vertical scrolling is untouched) */
+    let sx = 0;
+    let sy = 0;
+    let tracking = false;
+    hero.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || slides.length < 2) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        go(index + (dx < 0 ? 1 : -1));
+        schedule();
+      }
+    }, { passive: true });
+    hero.addEventListener('touchcancel', () => (tracking = false), { passive: true });
+    reduce.addEventListener('change', () => setPaused(reduce.matches));
+
     hero.addEventListener('focusin', () => clearInterval(timer));
     hero.addEventListener('focusout', () => schedule());
     document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : schedule()));
@@ -401,10 +426,14 @@ const video = site.heroVideo || null;
       let raf = 0;
       let visible = true;
       let t = 0;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const small = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+      const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+      let lastFrame = 0;
 
       const seed = () => {
-        const count = Math.round(Math.min(110, Math.max(40, (w * h) / 14000)));
+        const count = small
+          ? Math.round(Math.min(48, Math.max(24, (w * h) / 16000)))
+          : Math.round(Math.min(110, Math.max(40, (w * h) / 14000)));
         nodes = Array.from({ length: count }, (_, i) => ({
           x: Math.random() * w,
           y: Math.random() * h,
@@ -416,12 +445,16 @@ const video = site.heroVideo || null;
       };
       const resize = () => {
         const rect = canvas.getBoundingClientRect();
+        const widthChanged = Math.abs(rect.width - w) > 1;
+        const ky = h ? rect.height / h : 1;
         w = rect.width;
         h = rect.height;
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        seed();
+        // a height-only change (mobile address bar) keeps the nodes and just stretches them
+        if (widthChanged || !nodes.length) seed();
+        else for (const n of nodes) n.y *= ky;
         draw();
       };
       const LINK = 150;
@@ -463,7 +496,10 @@ const video = site.heroVideo || null;
           }
         }
       };
-      const step = () => {
+      const step = (now: number) => {
+        raf = requestAnimationFrame(step);
+        if (small && now - lastFrame < 32) return; // ~30 fps on phones and tablets
+        lastFrame = now;
         t++;
         for (const n of nodes) {
           n.x += n.vx;
@@ -474,7 +510,6 @@ const video = site.heroVideo || null;
           if (n.y > h + 20) n.y = -20;
         }
         draw();
-        raf = requestAnimationFrame(step);
       };
       const start = () => {
         cancelAnimationFrame(raf);

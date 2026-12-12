@@ -54,8 +54,9 @@ const breadcrumbLd =
 <html lang={siteLang.htmlLang}>
   <head>
     <meta charset="utf-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -83,7 +84,7 @@ const breadcrumbLd =
   <body>
     <a class="skip-link" href="#main">{dict.ui.skipToContent}</a>
     <Header slug={slug} />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

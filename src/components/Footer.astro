@@ -101,6 +101,10 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
     <div class="container footer-bottom__inner">
       <p>© {yearText} {site.nameEn}. {dict.footer.rights}</p>
       <p>{site.domain}</p>
+      <button class="footer-top" type="button" data-to-top-footer>
+        Back to top
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </button>
     </div>
   </div>
 </footer>
@@ -175,6 +179,8 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
     margin-top: 0.45rem;
   }
   .footer-col a {
+    display: inline-block;
+    padding-block: 0.15rem;
     font-size: 0.92rem;
     transition: color 0.2s;
   }
@@ -201,7 +207,7 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
   }
   .footer-cta {
     margin-top: 1.25rem;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.5rem 1.2rem;
     font-size: 0.8rem;
   }
@@ -218,6 +224,31 @@ const yearText = startYear && startYear < year ? `${startYear}–${year}` : `${y
     padding-block: 1.1rem;
     font-size: 0.82rem;
     color: rgb(255 255 255 / 0.6);
+  }
+
+  /* V2.1: below 1400px "back to top" sits here instead of floating over the page */
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid rgb(214 178 94 / 0.55);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gold-300);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .footer-top:hover,
+  .footer-top:focus-visible {
+    background: rgb(214 178 94 / 0.12);
+  }
+  @media (min-width: 1400px) {
+    .footer-top {
+      display: none;
+    }
   }
 
   @media (min-width: 640px) {
