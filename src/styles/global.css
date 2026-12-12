@@ -186,6 +186,10 @@ ul {
 .skip-link:focus {
   top: 1rem;
 }
+/* V2.1 P6.1: the skip link moves keyboard focus into <main> (tabindex="-1"); the next Tab continues in the content */
+#main:focus {
+  outline: none;
+}
 
 /* ---------- Sections ---------- */
 
