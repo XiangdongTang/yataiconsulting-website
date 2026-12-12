@@ -1,9 +1,10 @@
 ---
 /**
  * WhatsApp quick-contact button and back-to-top button, fixed at the bottom right.
- * V2.1: on phones and tablets (< 1024px) the WhatsApp button waits until the visitor scrolls past
- * the first part of the page, so it never covers the hero buttons or the opening text, and it steps
- * aside while a form field is being filled in. On larger screens it is always shown.
+ * V2.1: below 1400px the WhatsApp button is in the site header instead (Header.astro), because a
+ * floating button there would cover page text or form fields. From 1400px there is free space beside
+ * the content column, so the floating button is shown; it still steps aside over the contact form
+ * and while a form field is being filled in, and whenever the mobile menu is open.
  */
 import { site } from '../config/site';
 
@@ -121,6 +122,23 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
   }
+  .fab__wa {
+    display: none;
+  }
+  @media (min-width: 1400px) {
+    .fab__wa {
+      display: grid;
+    }
+  }
+  @media (max-width: 1399px) {
+    .fab__top,
+    .fab__top[hidden] {
+      display: none;
+    }
+  }
+  :global(.menu-locked) .fab {
+    visibility: hidden;
+  }
   .fab.is-tucked .fab__wa {
     opacity: 0;
     visibility: hidden;
@@ -137,11 +155,20 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
 <script>
   const fab = document.querySelector<HTMLElement>('[data-fab]');
   if (fab) {
-    const small = matchMedia('(max-width: 1023px)');
     let typing = false;
-    const tuck = () => fab.classList.toggle('is-tucked', small.matches && (typing || scrollY < innerHeight * 0.45));
-    addEventListener('scroll', tuck, { passive: true });
-    addEventListener('resize', tuck, { passive: true });
+    let overForm = false;
+    const tuck = () => fab.classList.toggle('is-tucked', typing || overForm);
+    // Step aside while any inquiry form is on screen.
+    const forms = document.querySelectorAll('form');
+    if (forms.length && 'IntersectionObserver' in window) {
+      const seen = new Set<Element>();
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+        overForm = seen.size > 0;
+        tuck();
+      });
+      forms.forEach((f) => io.observe(f));
+    }
     document.addEventListener('focusin', (e) => {
       typing = !!(e.target as HTMLElement).closest('input, textarea, select');
       tuck();
@@ -153,6 +180,13 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
     tuck();
   }
 
+  const toTop = () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector<HTMLElement>('.skip-link')?.focus({ preventScroll: true });
+  };
+  document.querySelector('[data-to-top-footer]')?.addEventListener('click', toTop);
+
   const top = document.querySelector<HTMLButtonElement>('[data-to-top]');
   const ring = document.querySelector<SVGCircleElement>('[data-progress]');
   if (top) {
@@ -163,10 +197,6 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
     };
     addEventListener('scroll', update, { passive: true });
     update();
-    top.addEventListener('click', () => {
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-      document.querySelector<HTMLElement>('.skip-link')?.focus({ preventScroll: true });
-    });
+    top.addEventListener('click', toTop);
   }
 </script>
