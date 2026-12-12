@@ -404,6 +404,17 @@ const contactRows = (Object.keys(site.contact) as ContactKey[])
     font-weight: 500;
     color: var(--ink);
   }
+  /* V2.1: a bigger box and a label row of at least 44px on touch screens */
+  @media (pointer: coarse) {
+    .field--check input {
+      width: 24px;
+      height: 24px;
+      margin-top: 0.1rem;
+    }
+    .field--check label {
+      min-height: 44px;
+    }
+  }
   .was-validated .field--check input:invalid + label {
     color: #b3261e;
   }

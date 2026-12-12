@@ -503,3 +503,20 @@ code {
     overflow-wrap: break-word;
   }
 }
+
+/* V2.1: tables written in articles (CMS Markdown) scroll inside the article on small screens
+   instead of widening the page. */
+.body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+.body th,
+.body td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}

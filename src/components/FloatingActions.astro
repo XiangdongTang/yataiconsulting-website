@@ -1,5 +1,10 @@
 ---
-/** WhatsApp quick-contact button and back-to-top button, fixed at the bottom right. */
+/**
+ * WhatsApp quick-contact button and back-to-top button, fixed at the bottom right.
+ * V2.1: on phones and tablets (< 1024px) the WhatsApp button waits until the visitor scrolls past
+ * the first part of the page, so it never covers the hero buttons or the opening text, and it steps
+ * aside while a form field is being filled in. On larger screens it is always shown.
+ */
 import { site } from '../config/site';
 
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappGreeting)}`;
@@ -116,6 +121,12 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
   }
+  .fab.is-tucked .fab__wa {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
   @media print {
     .fab {
       display: none;
@@ -124,6 +135,24 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsa
 </style>
 
 <script>
+  const fab = document.querySelector<HTMLElement>('[data-fab]');
+  if (fab) {
+    const small = matchMedia('(max-width: 1023px)');
+    let typing = false;
+    const tuck = () => fab.classList.toggle('is-tucked', small.matches && (typing || scrollY < innerHeight * 0.45));
+    addEventListener('scroll', tuck, { passive: true });
+    addEventListener('resize', tuck, { passive: true });
+    document.addEventListener('focusin', (e) => {
+      typing = !!(e.target as HTMLElement).closest('input, textarea, select');
+      tuck();
+    });
+    document.addEventListener('focusout', () => {
+      typing = false;
+      setTimeout(tuck, 0);
+    });
+    tuck();
+  }
+
   const top = document.querySelector<HTMLButtonElement>('[data-to-top]');
   const ring = document.querySelector<SVGCircleElement>('[data-progress]');
   if (top) {

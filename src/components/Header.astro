@@ -159,6 +159,43 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
+
+  /* V2.1: touch screens wide enough for the menu bar (e.g. iPad landscape) have no hover, so the
+     first tap on a menu item with a sub-menu opens the sub-menu and a second tap opens the page. */
+  const parents = [...document.querySelectorAll<HTMLElement>('.nav-item.has-children')];
+  if (parents.length) {
+    let lastPointer = 'mouse';
+    document.addEventListener('pointerdown', (e) => (lastPointer = e.pointerType), { capture: true, passive: true });
+    const closeAll = (except?: HTMLElement) => {
+      for (const p of parents) {
+        if (p === except) continue;
+        p.classList.remove('is-open');
+        p.querySelector(':scope > a')?.setAttribute('aria-expanded', 'false');
+      }
+    };
+    for (const item of parents) {
+      const link = item.querySelector<HTMLAnchorElement>(':scope > a');
+      if (!link) continue;
+      link.setAttribute('aria-haspopup', 'true');
+      link.setAttribute('aria-expanded', 'false');
+      link.addEventListener('click', (e) => {
+        if (lastPointer === 'mouse' || item.classList.contains('is-open')) return;
+        e.preventDefault();
+        closeAll(item);
+        item.classList.add('is-open');
+        link.setAttribute('aria-expanded', 'true');
+      });
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (!(e.target as HTMLElement).closest('.nav-item.has-children')) {
+        closeAll();
+        (document.activeElement as HTMLElement | null)?.closest('.nav-item')?.querySelector<HTMLElement>(':scope > a')?.blur();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+  }
 </script>
 
 <style>
@@ -308,7 +345,8 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
       visibility 0.15s;
   }
   .nav-item:hover .subnav,
-  .nav-item:focus-within .subnav {
+  .nav-item:focus-within .subnav,
+  .nav-item.is-open .subnav {
     visibility: visible;
     opacity: 1;
     transform: none;
@@ -324,6 +362,13 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
   .subnav a[aria-current] {
     background: var(--panel);
     color: var(--brand-700);
+  }
+
+  @media (pointer: coarse) {
+    .subnav a {
+      min-height: 44px;
+      padding-block: 0.7rem;
+    }
   }
 
   /* ---- Menu button ---- */
