@@ -6,6 +6,8 @@ region: "China"
 summary: "Market access, Chinese labelling, channel choice and pricing all need to be prepared before entering China."
 tags: ["China", "Market entry", "Exports"]
 verification: Analysis, YATAI view
+status: withdrawn
+withdrawnReason: "V2.1 content policy (2026-12): withdrawn from the public site; kept for the record pending owner decision."
 ---
 
 On access: for food and agricultural products, confirm whether the category is approved for export to China, whether the overseas manufacturer must register with China Customs, and the inspection, quarantine and Chinese labelling requirements.

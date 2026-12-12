@@ -40,7 +40,7 @@ export const sectionDetails: Record<string, SectionDetail> = {
     overviewTitle: 'Why policy risk now shapes business strategy',
     overview: [
       'For companies working across borders, the most expensive surprises rarely come from customers or competitors. They come from a new tariff schedule, an export licence requirement, a change in investment approval rules or a carbon cost added at the border. These changes are public, but they are scattered across ministries, languages and formats.',
-      'The Policy & Risk Monitor follows these changes in the markets that matter most to companies operating between China, Vietnam and the wider world: trade and tariff policy, investment rules, export controls, regulatory and compliance requirements, and the geopolitical developments behind them.',
+      'The Policy & Risk Monitor follows these changes in the markets that matter most to companies operating in Vietnam and international markets: trade and tariff policy, investment rules, export controls, regulatory and compliance requirements, and the geopolitical developments behind them.',
       'Each update is short, dated and sourced. It states where the change applies, when it takes effect and how far the information has been verified, followed by a plain note on who should pay attention.',
     ],
     questionsTitle: 'Questions the monitor helps answer',
@@ -117,7 +117,7 @@ export const sectionDetails: Record<string, SectionDetail> = {
     overviewTitle: 'Know the market before you commit',
     overview: [
       'Most cross-border projects that run into trouble do so because of something that could have been checked earlier: a licence condition, a realistic cost of land or labour, a channel structure, a tariff line or a partner background. Market intelligence is the work of checking those things before money is committed.',
-      'This division prepares country and sector analysis, investment environment reviews and supply-chain assessments for companies moving between China, Vietnam and international markets. Published briefings appear below; tailored research is available through our advisory services.',
+      'This division prepares country and sector analysis, investment environment reviews and supply-chain assessments for companies moving between Vietnam and international markets. Published briefings appear below; tailored research is available through our advisory services.',
     ],
     questionsTitle: 'Questions this division helps answer',
     questions: [
@@ -133,7 +133,7 @@ export const sectionDetails: Record<string, SectionDetail> = {
   events: {
     overviewTitle: 'Business exchange that leads to real cooperation',
     overview: [
-      'Many international partnerships begin with a well-prepared meeting: a site visit, a matchmaking session or a small executive roundtable where the right people speak directly. This division organises and supports such exchanges between companies from China, Vietnam and other markets.',
+      'Many international partnerships begin with a well-prepared meeting: a site visit, a matchmaking session or a small executive roundtable where the right people speak directly. This division organises and supports such exchanges between companies from Vietnam and other markets.',
       'Events are announced on this page only when they are confirmed, with date, location, agenda and registration details. Companies and organisations interested in co-hosting or joining a delegation are welcome to contact us.',
     ],
     questionsTitle: 'Types of activity',

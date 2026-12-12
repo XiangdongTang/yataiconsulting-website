@@ -17,8 +17,7 @@ export const pageSlugs = [
   'consulting',
   'operations-consulting',
   'cross-border',
-  'china-to-vietnam',
-  'vietnam-to-china',
+  'vietnam-investment',
   'trade-supply-chain',
   'market-expansion',
   'resources',
@@ -32,8 +31,7 @@ export const serviceSlugs = [
   'consulting',
   'operations-consulting',
   'cross-border',
-  'china-to-vietnam',
-  'vietnam-to-china',
+  'vietnam-investment',
   'trade-supply-chain',
   'market-expansion',
   'resources',
@@ -47,8 +45,7 @@ export function isServiceSlug(slug: string): slug is ServiceSlug {
 /** Sub-pages and the page they belong to (for breadcrumbs). */
 export const parentOf: Partial<Record<PageSlug, PageSlug>> = {
   'operations-consulting': 'consulting',
-  'china-to-vietnam': 'cross-border',
-  'vietnam-to-china': 'cross-border',
+  'vietnam-investment': 'cross-border',
   'trade-supply-chain': 'cross-border',
 };
 

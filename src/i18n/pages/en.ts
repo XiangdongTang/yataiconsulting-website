@@ -12,14 +12,14 @@ export const enPages: PageSet = {
     title: 'About Us',
     metaTitle: 'About YATAI | International Business Advisory & Cross-border Services',
     description:
-      'Meet YATAI International Business Consulting — a cross-border business advisory and enterprise services platform rooted in China and Vietnam, serving companies worldwide.',
+      'Meet YATAI International Business Consulting — a cross-border business advisory and enterprise services platform based in Vietnam, serving companies worldwide.',
     summary: 'Who we are, what we stand for and how we work.',
     hero: {
       kicker: 'About YATAI',
-      title: 'Rooted in China and Vietnam, connected to the world',
+      title: 'Based in Vietnam, connected to the world',
       lead: 'YATAI International Business Consulting focuses on international business advisory and cross-border enterprise services. We help companies see the way forward in unfamiliar markets, avoid costly detours and establish themselves with confidence.',
       points: [
-        'Specialists in two-way China–Vietnam business',
+        'Specialists in Vietnam investment and cross-border business',
         'An international outlook for global markets',
         'One coordinated team from advisory to execution',
       ],
@@ -30,16 +30,16 @@ export const enPages: PageSet = {
         kicker: 'Who we are',
         title: 'A professional partner for cross-border growth',
         paragraphs: [
-          'More and more companies are looking beyond their home market. Chinese manufacturers are investing in Vietnam and expanding across Southeast Asia; Vietnamese businesses want to bring their products to the vast Chinese market; and international companies increasingly plan their supply chains and sales around both countries.',
+          'More and more companies are looking beyond their home market. International manufacturers are investing in Vietnam and expanding across Southeast Asia; Vietnamese businesses want to bring their products to international markets; and companies increasingly plan their supply chains and sales across several countries.',
           'The hardest part of cross-border business is rarely spotting the opportunity. It is dealing with information gaps, language and cultural differences, unfamiliar regulations and processes, and the lack of trusted local contacts. Our role is to break these uncertainties down, one by one, into a clear and workable plan of action.',
-          'With China and Vietnam at our core and clients around the world, we provide international business consulting, investment and company setup assistance, cross-border trade and supply chain services, market research and expansion, and business operations consulting.',
+          'With Vietnam as our base and clients around the world, we provide international business consulting, investment and company setup assistance, cross-border trade and supply chain services, market research and expansion, and business operations consulting.',
         ],
         highlight: {
           title: 'Our positioning',
           items: [
             'International business advisory & cross-border enterprise services platform',
-            'China–Vietnam cross-border services at the core',
-            'Serving companies from China, Vietnam and worldwide',
+            'Vietnam investment and cross-border services at the core',
+            'Serving companies from Vietnam and worldwide',
             'A results-focused, long-term partner',
           ],
         },
@@ -51,7 +51,7 @@ export const enPages: PageSet = {
         columns: 3,
         items: [
           { title: 'Mission', text: 'To make cross-border business clearer, smoother and more dependable — so companies can enter new markets with less trial and error.' },
-          { title: 'Vision', text: 'To become a trusted platform for China–Vietnam and international business, connecting opportunities across China, Vietnam and global markets.' },
+          { title: 'Vision', text: 'To become a trusted platform for international business, connecting opportunities across Vietnam and global markets.' },
           { title: 'Values', text: 'Professional, honest, practical and committed for the long term. We only promise what we can deliver, and we stand behind the quality of our work.' },
         ],
       },
@@ -73,9 +73,9 @@ export const enPages: PageSet = {
         kicker: 'Who we serve',
         title: 'Companies we work with',
         groups: [
-          { title: 'Chinese companies', items: ['Planning to invest, build a factory or set up a company in Vietnam', 'Looking to grow in Vietnam and Southeast Asia', 'Searching for suppliers or partners in Vietnam', 'Rebalancing supply chains and production capacity'] },
-          { title: 'Vietnamese companies', items: ['Exporting or selling products to China', 'Sourcing Chinese equipment, materials and supply chain partners', 'Planning trade fairs or business trips to China', 'Seeking investment or partnerships with Chinese companies'] },
-          { title: 'International companies', items: ['Building operations in both China and Vietnam', 'Researching and assessing entry into Asian markets', 'Needing coordinated business support across the region', 'Looking for a reliable execution partner in the region'] },
+          { title: 'Companies investing in Vietnam', items: ['Planning to invest, build a factory or set up a company in Vietnam', 'Looking to grow in Vietnam and Southeast Asia', 'Searching for suppliers or partners in Vietnam', 'Rebalancing supply chains and production capacity'] },
+          { title: 'Vietnamese companies', items: ['Exporting or selling products to international markets', 'Sourcing equipment, materials and supply chain partners abroad', 'Planning trade fairs or business trips abroad', 'Seeking international investment or partnerships'] },
+          { title: 'International companies', items: ['Building operations across several countries', 'Researching and assessing entry into Asian markets', 'Needing coordinated business support across the region', 'Looking for a reliable execution partner in the region'] },
         ],
       },
       {
@@ -100,7 +100,7 @@ export const enPages: PageSet = {
     title: 'Business Consulting',
     metaTitle: 'International Business Consulting | Market Entry & Trade — YATAI',
     description:
-      'International business consulting from YATAI: cross-border strategy, market entry assessment, international trade advisory, business planning and negotiation support for China, Vietnam and global markets.',
+      'International business consulting from YATAI: cross-border strategy, market entry assessment, international trade advisory, business planning and negotiation support for Vietnam and global markets.',
     summary: 'Cross-border strategy, market entry and international trade advisory.',
     hero: {
       kicker: 'International business consulting',
@@ -124,7 +124,7 @@ export const enPages: PageSet = {
         highlight: {
           title: 'Typical situations',
           items: [
-            'Entering Vietnam, China or another overseas market for the first time',
+            'Entering Vietnam or another overseas market for the first time',
             'Assessing an overseas investment or factory',
             'Changing your import or export model',
             'Preparing for negotiations with a foreign partner',
@@ -142,7 +142,7 @@ export const enPages: PageSet = {
           { title: 'Market entry assessment', text: 'Analyse demand, competition, channels and entry requirements to decide when and how to enter.', points: ['Industry and competitive landscape', 'Access and compliance essentials', 'Entry cost and timeline estimates'] },
           { title: 'International trade advisory', text: 'Review import and export processes, deal structures and common risks to make trade safer and more efficient.', points: ['Trade process and documents', 'Incoterms and payment methods', 'Rules of origin and tariff essentials'] },
           { title: 'Business plans & feasibility', text: 'Structure your business plan and test key assumptions to support investment and partnership decisions.', points: ['Business model review', 'Investment and return framework', 'Risk identification and mitigation'] },
-          { title: 'Partnership & negotiation support', text: 'Prepare for cross-border partnership talks, with support on communication, negotiation points and meetings.', points: ['Partner background review', 'Negotiation preparation', 'Trilingual communication'] },
+          { title: 'Partnership & negotiation support', text: 'Prepare for cross-border partnership talks, with support on communication, negotiation points and meetings.', points: ['Partner background review', 'Negotiation preparation', 'Multilingual communication'] },
           { title: 'Operations consulting', text: 'Practical recommendations on organisation, processes and management in cross-border businesses.', points: ['Managing overseas teams', 'Processes and policies', 'Localised operations'] },
         ],
       },
@@ -231,7 +231,7 @@ export const enPages: PageSet = {
           { title: 'Organisation & roles', text: 'Design a lean, effective structure and role definitions for your stage of growth.', points: ['Organisation chart', 'Job descriptions', 'Expatriate vs. local roles'] },
           { title: 'Processes & policies', text: 'Map core processes — purchasing, sales, finance, HR — and adapt policies to local conditions.', points: ['Core process maps', 'Policy framework', 'Internal control essentials'] },
           { title: 'Localisation', text: 'Understand local business practices, employment rules and management culture to operate more effectively.', points: ['Local business practices', 'Workforce management essentials', 'Managing local vendors'] },
-          { title: 'Cross-cultural collaboration', text: 'Improve how Chinese, Vietnamese and international teams communicate, reducing misunderstandings.', points: ['Communication routines', 'Cross-cultural guidance', 'Cross-border team support'] },
+          { title: 'Cross-cultural collaboration', text: 'Improve how Vietnamese and international teams communicate, reducing misunderstandings.', points: ['Communication routines', 'Cross-cultural guidance', 'Cross-border team support'] },
           { title: 'Operational review', text: 'Diagnose existing overseas operations, find root causes and set out an improvement plan.', points: ['Interviews and assessment', 'Prioritised issue list', 'Improvement roadmap'] },
         ],
       },
@@ -256,26 +256,26 @@ export const enPages: PageSet = {
         ],
       },
     ],
-    related: ['consulting', 'china-to-vietnam', 'about'],
+    related: ['consulting', 'vietnam-investment', 'about'],
     cta: { title: 'Help your overseas team run more smoothly', text: 'Tell us about the operational challenges you face abroad, and we will work out practical improvements together.' },
   },
 
   /* ------------------------------------------------------------------ */
   'cross-border': {
     title: 'Cross-border Services',
-    metaTitle: 'Cross-border Enterprise Services | China–Vietnam — YATAI',
+    metaTitle: 'Cross-border Enterprise Services | Vietnam & International — YATAI',
     description:
-      'YATAI cross-border enterprise services: Chinese investment and company setup in Vietnam, Vietnamese market entry into China, and cross-border trade and supply chain support — one partner for both directions.',
-    summary: 'Overview of two-way China–Vietnam investment, market entry and supply chain services.',
+      'YATAI cross-border enterprise services: investment and company setup in Vietnam, international market research and expansion, and cross-border trade and supply chain support.',
+    summary: 'Overview of Vietnam investment, market expansion and supply chain services.',
     hero: {
       kicker: 'Cross-border enterprise services',
-      title: 'Two-way China–Vietnam services that help you land well',
-      lead: 'China and Vietnam share a border, close trade ties and highly complementary industries. Our cross-border services cover both directions — Chinese companies entering Vietnam and Vietnamese companies connecting with China — from early assessment to on-the-ground execution.',
+      title: 'Cross-border services that help you land well',
+      lead: 'Our cross-border services help companies invest and set up in Vietnam, trade and source across borders, and expand into international markets — from early assessment to on-the-ground execution.',
       points: [
-        'Chinese investment and company setup in Vietnam',
-        'Vietnamese companies entering China',
+        'Investment and company setup in Vietnam',
+        'International market research and expansion',
         'Cross-border trade and supply chain',
-        'Business visits and introductions in both countries',
+        'Business visits and introductions',
       ],
     },
     blocks: [
@@ -287,25 +287,25 @@ export const enPages: PageSet = {
         columns: 3,
         items: [
           { title: 'Investing & setting up in Vietnam', text: 'Investment research, site visits, company setup support and post-launch compliance and operations.', points: ['Investment feasibility', 'Company setup process', 'Location and industrial park visits'] },
-          { title: 'Entering the Chinese market', text: 'China market research, channel and partner introductions, product access essentials, trade fairs and business trips.', points: ['China market and channel research', 'Access and certification essentials', 'Trade fairs and business visits'] },
-          { title: 'Cross-border trade & supply chain', text: 'China–Vietnam and international trade processes, supplier sourcing and evaluation, logistics and supply chain optimisation.', points: ['Supplier sourcing and audits', 'Trade process and documents', 'Cross-border logistics'] },
+          { title: 'International market expansion', text: 'Target market research, entry strategy, channel and partner development, trade fairs and business visits.', points: ['Market and channel research', 'Entry strategy', 'Trade fairs and business visits'] },
+          { title: 'Cross-border trade & supply chain', text: 'International trade processes, supplier sourcing and evaluation, logistics and supply chain optimisation.', points: ['Supplier sourcing and audits', 'Trade process and documents', 'Cross-border logistics'] },
         ],
       },
       {
         type: 'prose',
-        kicker: 'Why China–Vietnam',
-        title: 'Opportunities in China–Vietnam business',
+        kicker: 'Why Vietnam',
+        title: 'Opportunities in Vietnam and beyond',
         paragraphs: [
-          'China has long been one of Vietnam’s most important trading partners. The two countries are linked by road, sea and rail routes and numerous border gates, while the Regional Comprehensive Economic Partnership (RCEP) and the China–ASEAN Free Trade Area provide a framework for bilateral trade.',
-          'For Chinese companies, Vietnam offers a young workforce, an open investment environment and a gateway to ASEAN. For Vietnamese companies, China offers an enormous consumer market and a complete industrial supply chain. Opportunities run in both directions — the key is choosing the right way in.',
+          'Vietnam is a member of the Regional Comprehensive Economic Partnership (RCEP) and has signed numerous free trade agreements, making it both a production base and a growing consumer market.',
+          'For international companies, Vietnam offers a young workforce, an open investment environment and a gateway to ASEAN. For Vietnamese companies, international markets offer new customers and partners. In every case, the key is choosing the right way in.',
         ],
         highlight: {
-          title: 'What sets our China–Vietnam service apart',
+          title: 'What sets our cross-border service apart',
           items: [
-            'Familiar with business conditions and etiquette on both sides',
-            'Direct communication in Chinese, Vietnamese and English',
+            'Familiar with business conditions and etiquette in Vietnam',
+            'Direct communication in Vietnamese and English',
             'Understanding of both outbound and inbound perspectives',
-            'Able to coordinate resources in both countries in parallel',
+            'Able to coordinate resources across countries in parallel',
           ],
         },
       },
@@ -315,7 +315,7 @@ export const enPages: PageSet = {
         title: 'What companies often ask us',
         groups: [
           { title: 'Investment & setup', items: ['What steps are needed to set up a company in Vietnam?', 'Which region suits our factory best?', 'Which licences does a foreign-invested company need?', 'What ongoing compliance applies after setup?'] },
-          { title: 'Market & sales', items: ['Is there demand for our product in China or Vietnam?', 'How do we find reliable distributors or buyers?', 'Which certifications or registrations are required?', 'Which trade fairs are worth attending?'] },
+          { title: 'Market & sales', items: ['Is there demand for our product in Vietnam or other target markets?', 'How do we find reliable distributors or buyers?', 'Which certifications or registrations are required?', 'Which trade fairs are worth attending?'] },
           { title: 'Trade & supply chain', items: ['How do we find and verify suppliers?', 'Sea, road or rail — which is best?', 'How can trade agreements reduce tariffs?', 'How do we control quality and delivery risk?'] },
         ],
       },
@@ -326,27 +326,27 @@ export const enPages: PageSet = {
         items: [
           { title: 'Understand needs', text: 'Direction of business, target market and timeline.' },
           { title: 'Assess & plan', text: 'Research the market and route; build a workable plan.' },
-          { title: 'Connect resources', text: 'Coordinate service providers and partners in both countries.' },
+          { title: 'Connect resources', text: 'Coordinate service providers and partners in each market.' },
           { title: 'Execute', text: 'Setup, visits, trade and other concrete tasks.' },
           { title: 'Ongoing support', text: 'Compliance, operations and expansion after launch.' },
         ],
       },
     ],
-    related: ['china-to-vietnam', 'vietnam-to-china', 'trade-supply-chain'],
-    cta: { title: 'Start your China–Vietnam business', text: 'Tell us your direction and goals, and we will map out the most suitable cross-border route.' },
+    related: ['vietnam-investment', 'market-expansion', 'trade-supply-chain'],
+    cta: { title: 'Start your cross-border business', text: 'Tell us your direction and goals, and we will map out the most suitable cross-border route.' },
   },
 
   /* ------------------------------------------------------------------ */
-  'china-to-vietnam': {
+  'vietnam-investment': {
     title: 'Investing in Vietnam',
-    metaTitle: 'Setting Up a Company in Vietnam | For Chinese Firms — YATAI',
+    metaTitle: 'Investing & Setting Up a Company in Vietnam — YATAI',
     description:
-      'YATAI helps Chinese companies invest and set up in Vietnam: investment research, location and industrial park visits, company setup support, licensing guidance, bank accounts and post-launch compliance.',
+      'YATAI helps international companies invest and set up in Vietnam: investment research, location and industrial park visits, company setup support, licensing guidance, bank accounts and post-launch compliance.',
     summary: 'Investment assessment, company setup and launch support in Vietnam.',
     hero: {
-      kicker: 'Chinese investment & company setup in Vietnam',
+      kicker: 'Investment & company setup in Vietnam',
       title: 'Enter Vietnam with confidence, starting from a clear investment plan',
-      lead: 'Vietnam is one of the key destinations for Chinese companies expanding into Southeast Asia and diversifying their supply chains. We support every stage — investment assessment, site selection, company setup and the start of operations — so your project lands smoothly.',
+      lead: 'Vietnam is a key destination for companies expanding into Southeast Asia and diversifying their supply chains. We support every stage — investment assessment, site selection, company setup and the start of operations — so your project lands smoothly.',
       points: [
         'Investment environment and feasibility research',
         'On-site location and industrial park visits',
@@ -358,10 +358,10 @@ export const enPages: PageSet = {
       {
         type: 'prose',
         kicker: 'Why Vietnam',
-        title: 'Why Chinese companies look to Vietnam',
+        title: 'Why companies look to Vietnam',
         paragraphs: [
-          'Vietnam has a large population and a young workforce, has maintained solid economic growth, has signed numerous free trade agreements and is closely linked to China both geographically and industrially. For manufacturers, traders, consumer brands and service businesses alike, Vietnam is both a production base and a growing consumer market.',
-          'At the same time, Vietnam’s legal system, approval procedures, employment rules and business customs differ from China’s. Understanding these differences before investing — and planning time and resources accordingly — is essential to keeping a project on track.',
+          'Vietnam has a large population and a young workforce, has maintained solid economic growth, and has signed numerous free trade agreements. For manufacturers, traders, consumer brands and service businesses alike, Vietnam is both a production base and a growing consumer market.',
+          'At the same time, Vietnam’s legal system, approval procedures, employment rules and business customs may differ significantly from those in your home market. Understanding these differences before investing — and planning time and resources accordingly — is essential to keeping a project on track.',
         ],
         highlight: {
           title: 'Common investment structures',
@@ -408,7 +408,7 @@ export const enPages: PageSet = {
         items: [
           { q: 'How long does it take to set up a foreign-invested company in Vietnam?', a: 'It depends on whether your sector is a conditional business line, how quickly documents are prepared and the authority’s processing time. Simple projects and those requiring sector licences differ significantly; we give a more specific estimate during the assessment.' },
           { q: 'Do we need a Vietnamese shareholder?', a: 'Most sectors allow 100% foreign ownership, but some restrict foreign ownership or impose conditions. The rules must be checked for your specific sector.' },
-          { q: 'Should we choose northern or southern Vietnam?', a: 'The north is close to China, with convenient road logistics and supply chain links; the south has a dynamic economy, strong ports and a large consumer market. The choice depends on your products, customers, supply chain and labour needs, ideally confirmed through site visits.' },
+          { q: 'Should we choose northern or southern Vietnam?', a: 'The north and the south differ in logistics, supply chain links and labour markets; the south has a dynamic economy, strong ports and a large consumer market. The choice depends on your products, customers, supply chain and labour needs, ideally confirmed through site visits.' },
           { q: 'Can you handle all the licences for us?', a: 'We coordinate the overall process and support each step. Legal documents and government filings are handled together with licensed local law and accounting firms to ensure compliance.' },
         ],
       },
@@ -418,98 +418,18 @@ export const enPages: PageSet = {
   },
 
   /* ------------------------------------------------------------------ */
-  'vietnam-to-china': {
-    title: 'Entering China',
-    metaTitle: 'Entering the Chinese Market | For Vietnamese Firms — YATAI',
-    description:
-      'YATAI helps Vietnamese companies enter China: market and consumer research, product access and registration essentials, distributor and partner introductions, cross-border e-commerce, trade fairs and negotiation support.',
-    summary: 'China market research, access essentials and partner introductions.',
-    hero: {
-      kicker: 'Vietnamese companies entering China',
-      title: 'Bring Vietnam’s products and services to the vast Chinese market',
-      lead: 'China combines a huge consumer market with a complete industrial base, and is a major export destination for Vietnam. We help Vietnamese companies understand how the Chinese market works, find the right channels and partners, and grow their business there on solid ground.',
-      points: [
-        'China market and consumer research',
-        'Product access and registration essentials',
-        'Introductions to distributors, buyers and partners',
-        'Trade fairs, business visits and negotiation support',
-      ],
-    },
-    blocks: [
-      {
-        type: 'prose',
-        kicker: 'The opportunity',
-        title: 'Opportunities for Vietnamese companies in China',
-        paragraphs: [
-          'Vietnamese agricultural and seafood products, food and beverages, coffee, wood products, textiles and garments already enjoy a degree of recognition in China. At the same time, Vietnamese companies can source equipment, materials and technology from China to strengthen their own competitiveness.',
-          'However, the Chinese market is highly competitive and varies widely by region. Distribution structures and consumer habits differ from Vietnam, and some products must meet specific access, registration and labelling requirements. Research and preparation before entry are the keys to lowering risk and improving the chance of success.',
-        ],
-        highlight: {
-          title: 'Common ways to enter',
-          items: [
-            'Exporting through Chinese importers or distributors',
-            'Testing the market via cross-border e-commerce',
-            'Meeting buyers at specialised Chinese trade fairs',
-            'Joint ventures or long-term partnerships with Chinese companies',
-            'Setting up a representative office or company in China',
-          ],
-        },
-      },
-      {
-        type: 'cards',
-        kicker: 'Services',
-        title: 'How we can help',
-        columns: 3,
-        items: [
-          { title: 'China market research', text: 'Market size, key competitors, price ranges and regional differences for your category, and how your product should be positioned.', points: ['Category and competitor analysis', 'Target regions and cities', 'Pricing and positioning'] },
-          { title: 'Access & compliance essentials', text: 'Inspection and quarantine, registration, certification and labelling requirements for China, with a preparation plan.', points: ['Import access requirements', 'Overseas manufacturer registration guidance', 'Chinese labelling and packaging'] },
-          { title: 'Channel & partner introductions', text: 'Identify and screen Chinese importers, distributors, buyers and e-commerce partners, and arrange meetings.', points: ['Shortlisting potential partners', 'Initial background checks', 'Meeting arrangements and communication'] },
-          { title: 'Trade fairs & business visits', text: 'Recommend the right Chinese trade fairs and support preparation, itineraries and on-site communication.', points: ['Choosing trade fairs', 'Business visit planning', 'Interpreting and on-site coordination'] },
-          { title: 'Brand & marketing advice', text: 'Adapt brand messaging, product materials and promotion for Chinese consumers and business buyers.', points: ['Chinese-language brand materials', 'Promotion channel advice', 'E-commerce platform onboarding guidance'] },
-          { title: 'Setting up in China', text: 'If you need a representative office or company in China, understand the options, process and preparation involved.', points: ['Comparing entity types', 'Setup process guidance', 'Coordination with professional firms'] },
-        ],
-      },
-      {
-        type: 'steps',
-        kicker: 'Roadmap',
-        title: 'A practical route into China',
-        items: [
-          { title: 'Assess the market', text: 'Opportunity and positioning in China.' },
-          { title: 'Prepare for access', text: 'Registrations, certifications and labels.' },
-          { title: 'Connect with channels', text: 'Screen and negotiate with partners.' },
-          { title: 'Pilot sales', text: 'Test with small volumes or one channel.' },
-          { title: 'Scale up', text: 'Refine the strategy and expand step by step.' },
-        ],
-      },
-      disclaimer,
-      {
-        type: 'faq',
-        title: 'Entering China: FAQs',
-        items: [
-          { q: 'What do Vietnamese food exporters need to prepare for China?', a: 'Typically you need to confirm whether the product category is approved for export to China, whether the overseas manufacturer must register with China Customs, and the applicable inspection, quarantine and Chinese labelling rules. Requirements differ by category and must be checked one by one.' },
-          { q: 'We have no Chinese customers yet. Where do we start?', a: 'Start with market research to define the right customer types, then reach potential partners through trade fairs, industry channels, e-commerce platforms and targeted introductions. We can help build the outreach plan.' },
-          { q: 'Can we use free trade agreements to lower tariffs?', a: 'Goods that meet the rules of origin may qualify for preferential rates under the China–ASEAN FTA or RCEP, with the appropriate proof of origin. Eligibility must be confirmed for each product.' },
-          { q: 'Can you provide Chinese–Vietnamese communication support?', a: 'Yes. We work in Chinese, Vietnamese and English, supporting document translation, negotiations and day-to-day communication.' },
-        ],
-      },
-    ],
-    related: ['trade-supply-chain', 'market-expansion', 'resources'],
-    cta: { title: 'Take your products into China', text: 'Tell us about your products and goals, and we will assess the opportunity and plan your route into China.' },
-  },
-
-  /* ------------------------------------------------------------------ */
   'trade-supply-chain': {
     title: 'Trade & Supply Chain',
     metaTitle: 'Cross-border Trade & Supply Chain Services — YATAI',
     description:
-      'Cross-border trade and supply chain services: China–Vietnam and international trade advisory, supplier sourcing and evaluation, factory audits and quality follow-up, logistics planning, and rules of origin.',
+      'Cross-border trade and supply chain services: international trade advisory, supplier sourcing and evaluation, factory audits and quality follow-up, logistics planning, and rules of origin.',
     summary: 'Trade processes, supplier sourcing and cross-border logistics.',
     hero: {
       kicker: 'Cross-border trade & supply chain',
       title: 'Build a stable, reliable and cost-effective cross-border supply chain',
-      lead: 'Whether you source from China, manufacture in Vietnam or sell worldwide, a stable supply chain and sound trade processes directly affect your costs and delivery. We help you find the right suppliers and design sensible trade and logistics arrangements.',
+      lead: 'Whether you source internationally, manufacture in Vietnam or sell worldwide, a stable supply chain and sound trade processes directly affect your costs and delivery. We help you find the right suppliers and design sensible trade and logistics arrangements.',
       points: [
-        'China–Vietnam and international trade advisory',
+        'International trade advisory',
         'Supplier sourcing, evaluation and factory audits',
         'Cross-border logistics and transport options',
         'Rules of origin and preferential tariffs',
@@ -521,15 +441,15 @@ export const enPages: PageSet = {
         kicker: 'Background',
         title: 'Supply chain diversification brings new needs',
         paragraphs: [
-          'More companies now run multi-country supply chains such as “China + Vietnam” to spread risk, get closer to markets or reduce costs. That brings new management challenges: finding reliable suppliers in a new country, controlling quality and lead times, and designing cross-border transport and customs clearance.',
-          'With China–Vietnam trade as our focus — and support for sourcing and selling in global markets — we help you balance efficiency, cost and risk.',
+          'More companies now run multi-country supply chains to spread risk, get closer to markets or reduce costs. That brings new management challenges: finding reliable suppliers in a new country, controlling quality and lead times, and designing cross-border transport and customs clearance.',
+          'With Vietnam as our base — and support for sourcing and selling in global markets — we help you balance efficiency, cost and risk.',
         ],
         highlight: {
           title: 'Main transport options',
           items: [
             'Sea freight — for bulk and long-distance shipments',
-            'Road — via China–Vietnam border gates, with flexible lead times',
-            'Rail — China–Vietnam cross-border trains and multimodal routes',
+            'Road — cross-border trucking with flexible lead times',
+            'Rail — cross-border rail and multimodal routes',
             'Air freight — for high-value or urgent goods',
           ],
         },
@@ -541,10 +461,10 @@ export const enPages: PageSet = {
         columns: 3,
         items: [
           { title: 'Trade process advisory', text: 'Review import and export procedures, contract terms, Incoterms, payment methods and documents to reduce transaction risk.', points: ['Contracts and Incoterms', 'Payment methods and risk', 'Import and export document checklist'] },
-          { title: 'Supplier sourcing & evaluation', text: 'Find and shortlist suppliers in China, Vietnam and beyond against your specifications, capacity and quality needs.', points: ['Supplier shortlists', 'Initial background verification', 'Quotation and sample comparison'] },
+          { title: 'Supplier sourcing & evaluation', text: 'Find and shortlist suppliers in Vietnam and beyond against your specifications, capacity and quality needs.', points: ['Supplier shortlists', 'Initial background verification', 'Quotation and sample comparison'] },
           { title: 'Audits & quality follow-up', text: 'Coordinate factory audits, production follow-up and pre-shipment inspections to protect quality and delivery.', points: ['On-site factory audits', 'Production tracking', 'Pre-shipment inspection'] },
           { title: 'Cross-border logistics', text: 'Compare sea, road, rail and air options on time and cost, and coordinate logistics providers.', points: ['Transport mode comparison', 'Logistics provider introductions', 'Customs clearance coordination'] },
-          { title: 'Origin & tariffs', text: 'Understand rules of origin and free trade agreement preferences to plan sourcing and product classification.', points: ['RCEP and China–ASEAN FTA', 'Proof of origin guidance', 'Tariff cost estimates'] },
+          { title: 'Origin & tariffs', text: 'Understand rules of origin and free trade agreement preferences to plan sourcing and product classification.', points: ['RCEP and other free trade agreements', 'Proof of origin guidance', 'Tariff cost estimates'] },
           { title: 'Supply chain optimisation', text: 'Review your current supply chain, identify cost and risk hotspots and propose diversification and improvements.', points: ['Current-state mapping', 'Risk identification', 'Multi-country footprint advice'] },
         ],
       },
@@ -566,11 +486,11 @@ export const enPages: PageSet = {
         items: [
           { q: 'Are you a trading company? Do you take a margin on goods?', a: 'No. YATAI acts as an advisor and service provider and charges agreed service fees. We help you build direct relationships with suppliers and logistics providers.' },
           { q: 'How can we tell whether a supplier is reliable?', a: 'Look at business licences, production capacity, quality systems, export track record, sample quality and on-site visits together. We can arrange verification and factory audits.' },
-          { q: 'Between China and Vietnam, is road or sea freight better?', a: 'It depends on the goods, volume, origin and destination, and time requirements. Road is flexible on lead time, sea suits large volumes, and rail balances cost and time on certain routes — each case needs a comparison.' },
+          { q: 'For cross-border shipments, is road or sea freight better?', a: 'It depends on the goods, volume, origin and destination, and time requirements. Road is flexible on lead time, sea suits large volumes, and rail balances cost and time on certain routes — each case needs a comparison.' },
         ],
       },
     ],
-    related: ['china-to-vietnam', 'vietnam-to-china', 'consulting'],
+    related: ['vietnam-investment', 'market-expansion', 'consulting'],
     cta: { title: 'Strengthen your cross-border trade and supply chain', text: 'Tell us about your products and sourcing or sales needs, and we will design a suitable supply chain solution.' },
   },
 
@@ -579,12 +499,12 @@ export const enPages: PageSet = {
     title: 'Market Expansion',
     metaTitle: 'International Market Research & Expansion — YATAI',
     description:
-      'International market research and expansion: target market studies, competitor analysis, customer and channel research, entry strategy, distributor development and business introductions across Vietnam, China, ASEAN and beyond.',
+      'International market research and expansion: target market studies, competitor analysis, customer and channel research, entry strategy, distributor development and business introductions across Vietnam, ASEAN and beyond.',
     summary: 'Market research, entry strategy, channel development and introductions.',
     hero: {
       kicker: 'International market research & expansion',
       title: 'Solid market research behind every international move',
-      lead: 'The risk in entering a new market usually comes from misjudging it. Through structured research we help you understand demand, competition and channels, then build a realistic plan for entry and growth — with a focus on Vietnam, China and ASEAN, and support for research worldwide.',
+      lead: 'The risk in entering a new market usually comes from misjudging it. Through structured research we help you understand demand, competition and channels, then build a realistic plan for entry and growth — with a focus on Vietnam and ASEAN, and support for research worldwide.',
       points: ['Target market and industry research', 'Competitor and pricing analysis', 'Customer and channel research', 'Entry strategy and channel development'],
     },
     blocks: [
@@ -621,7 +541,6 @@ export const enPages: PageSet = {
         title: 'Markets we focus on',
         groups: [
           { title: 'Vietnam', items: ['Manufacturing and industrial supply', 'Consumer goods and retail', 'Agriculture and food', 'Building materials and infrastructure-related industries'] },
-          { title: 'China', items: ['Imported food and agricultural products', 'Consumer goods and cross-border e-commerce', 'Industrial materials and equipment sourcing', 'Regional and channel differences'] },
           { title: 'ASEAN & global', items: ['Expanding across ASEAN from Vietnam', 'Assessing entry into Asian markets', 'Export planning for Europe, North America and beyond', 'Comparing and prioritising multiple markets'] },
         ],
       },
@@ -646,7 +565,7 @@ export const enPages: PageSet = {
         ],
       },
     ],
-    related: ['consulting', 'vietnam-to-china', 'china-to-vietnam'],
+    related: ['consulting', 'vietnam-investment', 'trade-supply-chain'],
     cta: { title: 'Ready to open a new market?', text: 'Tell us about your product and target market, and we will design the right research and expansion plan.' },
   },
 
@@ -655,13 +574,13 @@ export const enPages: PageSet = {
     title: 'Business Resources',
     metaTitle: 'Business Resources & Partners | Cross-border Network — YATAI',
     description:
-      'YATAI business resources and partnerships: introductions to cross-border service providers, our partner programme, official China and Vietnam information sources, and a practical cross-border readiness checklist.',
+      'YATAI business resources and partnerships: introductions to cross-border service providers, our partner programme, official Vietnam information sources, and a practical cross-border readiness checklist.',
     summary: 'Service introductions, partner programme and practical information.',
     hero: {
       kicker: 'Business resources & partners',
       title: 'Connect with reliable resources and get more done across borders',
       lead: 'Cross-border projects depend on legal, tax, logistics, industrial property, HR and other professional services. We help companies find suitable providers — and we welcome professional firms that would like to partner with us.',
-      points: ['Introductions to professional services', 'Partner programme', 'Official China and Vietnam sources', 'Cross-border readiness checklist'],
+      points: ['Introductions to professional services', 'Partner programme', 'Official Vietnam sources', 'Cross-border readiness checklist'],
     },
     blocks: [
       {
@@ -677,7 +596,7 @@ export const enPages: PageSet = {
           { title: 'Industrial parks & premises', text: 'Industrial parks, ready-built factories, warehouses and offices.' },
           { title: 'Human resources', text: 'Recruitment, staffing, payroll and HR outsourcing.' },
           { title: 'Inspection & certification', text: 'Factory audits, product inspection, testing and certification bodies.' },
-          { title: 'Translation & localisation', text: 'Chinese–Vietnamese–English business translation and interpreting.' },
+          { title: 'Translation & localisation', text: 'Vietnamese–English business translation and interpreting.' },
           { title: 'Marketing & exhibitions', text: 'Trade fair services, brand design and digital marketing.' },
         ],
       },
@@ -686,7 +605,7 @@ export const enPages: PageSet = {
         kicker: 'Partner programme',
         title: 'Professional firms are welcome to partner with us',
         paragraphs: [
-          'YATAI welcomes professional service firms in China, Vietnam and other markets to work with us — including law firms, accounting firms, logistics companies, industrial parks, HR agencies, inspection and certification bodies, translation providers and marketing agencies.',
+          'YATAI welcomes professional service firms in Vietnam and other markets to work with us — including law firms, accounting firms, logistics companies, industrial parks, HR agencies, inspection and certification bodies, translation providers and marketing agencies.',
           'We value professional capability, service quality and integrity. Through partnership we aim to give clients a more complete and dependable cross-border service, while bringing new business opportunities to our partners.',
         ],
         highlight: {
@@ -698,10 +617,8 @@ export const enPages: PageSet = {
         type: 'links',
         kicker: 'Official sources',
         title: 'Useful official websites',
-        intro: 'Commonly used official websites in China and Vietnam for checking policies and procedures (external links; content is the responsibility of each website).',
+        intro: 'Commonly used official websites in Vietnam for checking policies and procedures (external links; content is the responsibility of each website).',
         items: [
-          { title: 'Ministry of Commerce of China', text: 'Policies and information on foreign trade and overseas investment.', href: 'https://www.mofcom.gov.cn/', label: 'mofcom.gov.cn' },
-          { title: 'General Administration of Customs of China', text: 'Import and export supervision, customs clearance, inspection and quarantine.', href: 'http://www.customs.gov.cn/', label: 'customs.gov.cn' },
           { title: 'Vietnam National Business Registration Portal', text: 'Business registration lookups and online filings in Vietnam.', href: 'https://dangkykinhdoanh.gov.vn/', label: 'dangkykinhdoanh.gov.vn' },
           { title: 'Vietnam Customs', text: 'Import, export and customs procedures in Vietnam.', href: 'https://www.customs.gov.vn/', label: 'customs.gov.vn' },
         ],
@@ -727,12 +644,12 @@ export const enPages: PageSet = {
     title: 'News & Insights',
     metaTitle: 'News & Insights | Cross-border Business — YATAI',
     description:
-      'YATAI news and insights: practical know-how on China–Vietnam investment, trade and market expansion, plus company updates to keep you informed about cross-border business.',
+      'YATAI news and insights: practical know-how on investment in Vietnam, trade and market expansion, plus company updates to keep you informed about cross-border business.',
     summary: 'Practical cross-border insights and company updates.',
     hero: {
       kicker: 'News & insights',
       title: 'Cross-border business insights and YATAI updates',
-      lead: 'We share practical knowledge on common questions in China–Vietnam and international business to help you understand markets and plan ahead. Company news will also be published here.',
+      lead: 'We share practical knowledge on common questions in international business to help you understand markets and plan ahead. Company news will also be published here.',
     },
     blocks: [
       {
@@ -743,45 +660,14 @@ export const enPages: PageSet = {
         items: [
           {
             category: 'Investing in Vietnam',
-            title: 'Five questions Chinese companies should answer before setting up in Vietnam',
+            title: 'Five questions foreign companies should answer before setting up in Vietnam',
             summary: 'Investment structure, sector access, location, funding and staffing are the five issues that most often decide whether a project goes smoothly.',
             body: [
               'First, which investment structure? A wholly foreign-owned company, a joint venture, an acquisition or a representative office each suits different situations. Full ownership gives control; a joint venture brings local partner resources; a representative office suits early research but cannot carry out direct business activities.',
               'Second, does your sector have access restrictions? Some sectors are conditional business lines with requirements on foreign ownership, capital or qualifications, which must be checked before investing.',
-              'Third, where should you locate? The north is close to China with convenient road logistics; the south has a dynamic economy, strong ports and a large consumer market. Decide based on your supply chain, customers and labour needs — and visit in person.',
+              'Third, where should you locate? The north and the south differ in logistics, industrial clusters and labour markets; the south has a dynamic economy, strong ports and a large consumer market. Decide based on your supply chain, customers and labour needs — and visit in person.',
               'Fourth, how will you fund it? Plan charter capital, contribution timing, foreign currency accounts and fund flows, and keep working capital for the period before and after opening.',
               'Fifth, who will run it? How you combine expatriate managers and local staff — and how they communicate — directly shapes how efficiently the business runs after opening.',
-            ],
-          },
-          {
-            category: 'Chinese market',
-            title: 'Taking Vietnamese products to China: from market access to channels',
-            summary: 'Market access, Chinese labelling, channel choice and pricing all need to be prepared before entering China.',
-            body: [
-              'On access: for food and agricultural products, confirm whether the category is approved for export to China, whether the overseas manufacturer must register with China Customs, and the inspection, quarantine and Chinese labelling requirements.',
-              'On channels: general trade through importers and distributors reaches offline markets; cross-border e-commerce is a good way to test demand; and specialised trade fairs are an effective way to meet buyers.',
-              'On pricing: include tariffs, logistics, channel margins and promotion costs so your product is still competitive on the shelf.',
-              'Start with one focus region or channel as a pilot, validate the product and price, then scale up step by step.',
-            ],
-          },
-          {
-            category: 'Trade & supply chain',
-            title: 'Using RCEP and the China–ASEAN FTA to reduce trade costs',
-            summary: 'Goods that meet the rules of origin can benefit from preferential tariffs — but sourcing and documents need planning in advance.',
-            body: [
-              'China and Vietnam are both members of the China–ASEAN Free Trade Area and the Regional Comprehensive Economic Partnership (RCEP). Goods meeting the relevant rules of origin can claim preferential tariff rates under these agreements.',
-              'Eligibility depends on the origin determination — for example, whether goods are wholly obtained, or meet regional value content or change-in-tariff-classification rules.',
-              'Companies need to classify goods correctly, keep records of where materials come from, and obtain proof of origin as required. Rules and rates can differ between agreements, so it is worth comparing them to choose the more favourable option.',
-            ],
-          },
-          {
-            category: 'Cross-border communication',
-            title: 'Why communication style matters so much in China–Vietnam partnerships',
-            summary: 'Beyond language, differences in business etiquette, decision-making and pace often affect how well partners work together.',
-            body: [
-              'Many misunderstandings in cross-border partnerships come not from translation errors but from different readings of business habits — what “confirmed” or “agreed in principle” really means, how long decisions take, and how much weight is given to written versus verbal agreements.',
-              'Set up a communication routine early on: confirm key points in writing, use bilingual contracts, appoint fixed points of contact and review progress regularly.',
-              'Support from someone who knows both languages and cultures can greatly reduce misunderstandings and make collaboration more efficient.',
             ],
           },
         ],
@@ -798,7 +684,7 @@ export const enPages: PageSet = {
         ],
       },
     ],
-    related: ['resources', 'china-to-vietnam', 'vietnam-to-china'],
+    related: ['resources', 'vietnam-investment', 'market-expansion'],
     cta: { title: 'Have a specific question?', text: 'Articles can only offer general information. Tell us about your situation and we will give you tailored advice.' },
   },
 
@@ -812,7 +698,7 @@ export const enPages: PageSet = {
     hero: {
       kicker: 'Business inquiries & contact',
       title: 'Tell us what you need and start working across borders',
-      lead: 'Whether you are a Chinese company planning to invest in Vietnam, a Vietnamese company aiming for China, or an international business seeking support in Asia, please complete the form below. We will reply by email or WhatsApp.',
+      lead: 'Whether you are planning to invest in Vietnam, expanding into international markets or seeking business support in Asia, please complete the form below. We will reply by email or WhatsApp.',
     },
     blocks: [
       { type: 'contact' },

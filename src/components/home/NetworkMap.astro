@@ -14,7 +14,7 @@ const points = networkMap.points.map((p) => ({ ...p, xy: project(p.lon, p.lat) }
 const arcs = points.map((p) => arcPath(base.xy, p.xy));
 const groups = [
   { kind: 'base', title: 'Registered office', items: [`${base.name}, ${base.country}`] },
-  { kind: 'focus', title: 'Core markets', items: ['Vietnam', ...points.filter((p) => p.kind === 'focus').map((p) => p.name)] },
+  { kind: 'focus', title: 'Core market', items: ['Vietnam', ...points.filter((p) => p.kind === 'focus').map((p) => p.name)] },
   { kind: 'experience', title: 'Founder project experience', items: points.filter((p) => p.kind === 'experience').map((p) => p.name) },
 ];
 ---
@@ -25,16 +25,16 @@ const groups = [
       <p class="kicker">Global business network</p>
       <h2 id="network-title" class="section-title">Based in Vietnam, working across borders</h2>
       <p class="section-intro">
-        From our office in Ho Chi Minh City we focus on the China–Vietnam corridor and support companies connecting it with
-        markets worldwide, drawing on our founder's hands-on project experience across Asia, the Americas and Africa.
+        From our office in Ho Chi Minh City we focus on Vietnam and support companies connecting it with markets
+        worldwide, drawing on our founder's hands-on project experience across Asia, the Americas and Africa.
       </p>
     </div>
 
     <div class="network__map reveal reveal--zoom" data-network>
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-labelledby="map-title map-desc">
-        <title id="map-title">World map of YATAI CONSULTING's office, core markets and founder project experience</title>
+        <title id="map-title">World map of YATAI CONSULTING's office, core market and founder project experience</title>
         <desc id="map-desc">
-          {`Office: ${base.name}. Core markets: China and Vietnam. Founder project experience: ${points
+          {`Office: ${base.name}. Core market: Vietnam. Founder project experience: ${points
             .filter((p) => p.kind === 'experience')
             .map((p) => p.name)
             .join(', ')}.`}

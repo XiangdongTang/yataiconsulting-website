@@ -63,7 +63,7 @@ collections:
       - { name: country, label: Country or region, widget: string }
       - { name: summary, label: Summary (max 400 characters), widget: text }
       - { name: impact, label: What it means for business, widget: text, required: false }
-      - { name: issuingAuthority, label: Issuing authority (required for policy updates), widget: string, required: false, hint: 'e.g. Government of Viet Nam; Ministry of Commerce of the PRC' }
+      - { name: issuingAuthority, label: Issuing authority (required for policy updates), widget: string, required: false, hint: 'e.g. Government of Viet Nam; European Commission' }
       - { name: documentNumber, label: Document number, widget: string, required: false, hint: 'e.g. Decree No. 96/2026/ND-CP' }
       - { name: effectiveDate, label: Effective date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD, required: false }
       - { name: scope, label: Scope of application (required for policy updates), widget: text, required: false, hint: 'Who and what the rule applies to.' }

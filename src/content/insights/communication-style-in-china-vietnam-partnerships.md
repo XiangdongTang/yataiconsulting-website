@@ -6,6 +6,8 @@ region: "China, Vietnam"
 summary: "Beyond language, differences in business etiquette, decision-making and pace often affect how well partners work together."
 tags: ["Cross-border teams", "Partnerships"]
 verification: Analysis, YATAI view
+status: withdrawn
+withdrawnReason: "V2.1 content policy (2026-12): withdrawn from the public site; kept for the record pending owner decision."
 ---
 
 Many misunderstandings in cross-border partnerships come not from translation errors but from different readings of business habits — what “confirmed” or “agreed in principle” really means, how long decisions take, and how much weight is given to written versus verbal agreements.

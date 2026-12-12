@@ -22,6 +22,8 @@ scope: "Exporters of controlled tunnel boring machines (new controls), dredger-r
 verifiedOn: 2026-12-06
 verifiedBy: "AI-assisted source check, to be confirmed by the editor"
 verification: Reported by credible secondary sources
+status: withdrawn
+withdrawnReason: "V2.1 content policy (2026-12): withdrawn from the public site; kept for the record pending owner decision."
 ---
 
 ## Dual-use export controls on construction machinery and drones

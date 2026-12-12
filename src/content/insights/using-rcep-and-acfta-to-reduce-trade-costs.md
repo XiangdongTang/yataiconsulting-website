@@ -6,6 +6,8 @@ region: "China, Vietnam"
 summary: "Goods that meet the rules of origin can benefit from preferential tariffs — but sourcing and documents need planning in advance."
 tags: ["RCEP", "ACFTA", "Rules of origin"]
 verification: Analysis, YATAI view
+status: withdrawn
+withdrawnReason: "V2.1 content policy (2026-12): withdrawn from the public site; kept for the record pending owner decision."
 ---
 
 China and Vietnam are both members of the China–ASEAN Free Trade Area and the Regional Comprehensive Economic Partnership (RCEP). Goods meeting the relevant rules of origin can claim preferential tariff rates under these agreements.

@@ -286,8 +286,7 @@ export const sectionPages: Record<string, SectionPage> = {
     },
     related: [
       { label: 'Market Expansion', href: '/services/market-expansion/' },
-      { label: 'Investing in Vietnam', href: '/services/china-to-vietnam/' },
-      { label: 'Entering China', href: '/services/vietnam-to-china/' },
+      { label: 'Investing in Vietnam', href: '/services/vietnam-investment/' },
     ],
     cta: { label: 'Talk to an Advisor', href: '/contact/' },
   },

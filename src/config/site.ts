@@ -75,7 +75,7 @@ export const site = {
       photo: '',
     },
     {
-      label: 'China · Vietnam · Global',
+      label: 'Vietnam · Global Markets',
       title: 'Practical advisory for companies investing, sourcing and selling across borders.',
       photo: '',
     },
@@ -93,7 +93,7 @@ export const site = {
     { value: 15, suffix: '+', label: 'Years in manufacturing and quality management', note: 'Founder' },
     { value: 12, suffix: '', label: 'Years of technology entrepreneurship', note: 'Founder' },
     { value: 6, suffix: '', label: 'Research and advisory divisions', note: 'YATAI CONSULTING' },
-    { value: 8, suffix: '', label: 'Advisory service lines', note: 'YATAI CONSULTING' },
+    { value: 7, suffix: '', label: 'Advisory service lines', note: 'YATAI CONSULTING' },
   ],
 
   /**
@@ -127,7 +127,6 @@ export const hasContactDetails = Object.values(site.contact).some((v) => v.trim(
 export const networkMap = {
   base: { name: 'Ho Chi Minh City', country: 'Vietnam', lon: 106.7, lat: 10.8, role: 'Registered office' },
   points: [
-    { name: 'China', lon: 113.3, lat: 23.1, kind: 'focus', note: 'Core market' },
     { name: 'South Korea', lon: 127.0, lat: 37.5, kind: 'experience', note: 'Founder project experience' },
     { name: 'United States', lon: -95.4, lat: 37.0, kind: 'experience', note: 'Founder project experience' },
     { name: 'Mexico', lon: -100.3, lat: 23.6, kind: 'experience', note: 'Founder project experience' },
