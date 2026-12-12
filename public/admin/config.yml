@@ -47,6 +47,9 @@ collections:
       Policy & Risk Monitor and Market Intelligence. A policy update appears on the website only
       when its verification is "Verified against official source" or "Reported by credible
       secondary sources", and it must state the issuing authority, scope and verification date.
+      Content policy (V2.1): an item whose subject falls under the YATAI public-content policy is
+      held back from the website in full, even after it is published here. The build log lists every
+      held-back item; ask the site owner if an item does not appear.
     folder: src/content/updates
     create: true
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
@@ -96,6 +99,10 @@ collections:
   - name: insights
     label: Insights & Research
     label_singular: Article
+    description: >-
+      Content policy (V2.1): an item whose subject falls under the YATAI public-content policy is
+      held back from the website in full, even after it is published here. The build log lists every
+      held-back item; ask the site owner if an item does not appear.
     folder: src/content/insights
     create: true
     slug: '{{slug}}'
@@ -127,6 +134,10 @@ collections:
   - name: events
     label: Events & Networking
     label_singular: Event
+    description: >-
+      Content policy (V2.1): an item whose subject falls under the YATAI public-content policy is
+      held back from the website in full, even after it is published here. The build log lists every
+      held-back item; ask the site owner if an item does not appear.
     folder: src/content/events
     create: true
     slug: '{{year}}-{{month}}-{{day}}-{{slug}}'

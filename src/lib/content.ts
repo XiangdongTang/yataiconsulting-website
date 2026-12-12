@@ -3,7 +3,7 @@
  * with the address of its full page. Used by the homepage, section pages, search and sitemap.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { isRestricted } from '../config/contentPolicy';
+import { restrictedMatch } from '../config/contentPolicy';
 
 export type FeedItem = {
   kind: 'article' | 'policy' | 'market' | 'event';
@@ -35,7 +35,16 @@ export const isLive = (d: Publishable) =>
   !d.draft && d.status === 'published' && (!d.publishAt || d.publishAt.getTime() <= BUILD_TIME);
 
 /** V2.1 content policy: the whole entry (front matter + body) is checked; see src/config/contentPolicy.ts. */
-const isAllowed = (e: { data: Record<string, unknown>; body?: string }) => !isRestricted([Object.values(e.data), e.body ?? '']);
+const reported = new Set<string>();
+const isAllowed = (e: { id: string; collection?: string; data: Record<string, unknown>; body?: string }) => {
+  // Only published items are reported, so drafts and withdrawn items stay quiet in the build log.
+  const hit = restrictedMatch([Object.values(e.data), e.body ?? '']);
+  if (hit && !reported.has(e.id)) {
+    reported.add(e.id);
+    console.warn(`[content-policy] held back from the website: ${e.collection ?? 'item'}/${e.id} (matched "${hit}")`);
+  }
+  return hit === null;
+};
 
 const fromArticle = (e: CollectionEntry<'insights'>): FeedItem => ({
   kind: 'article',

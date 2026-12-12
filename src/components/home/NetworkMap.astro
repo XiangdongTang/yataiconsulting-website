@@ -14,7 +14,8 @@ const points = networkMap.points.map((p) => ({ ...p, xy: project(p.lon, p.lat) }
 const arcs = points.map((p) => arcPath(base.xy, p.xy));
 const groups = [
   { kind: 'base', title: 'Registered office', items: [`${base.name}, ${base.country}`] },
-  { kind: 'focus', title: 'Core market', items: ['Vietnam', ...points.filter((p) => p.kind === 'focus').map((p) => p.name)] },
+  // Extra focus markets can be added in networkMap (src/config/site.ts) with kind: 'focus'.
+  { kind: 'focus', title: 'Core market', items: ['Vietnam', ...(points as { kind: string; name: string }[]).filter((p) => p.kind === 'focus').map((p) => p.name)] },
   { kind: 'experience', title: 'Founder project experience', items: points.filter((p) => p.kind === 'experience').map((p) => p.name) },
 ];
 ---
