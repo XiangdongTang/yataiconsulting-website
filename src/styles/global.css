@@ -156,6 +156,9 @@ ul {
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  /* V2.1: keep text clear of the notch on phones held sideways */
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .visually-hidden {
@@ -443,5 +446,60 @@ ul {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+}
+
+/* ---------- V2.1: phones and tablets ----------
+   Touch targets of at least 44 x 44 CSS px where the pointer is a finger, readable body text,
+   media that never forces sideways scrolling, and fixed elements clear of the iPhone home bar. */
+
+video,
+iframe {
+  max-width: 100%;
+}
+pre,
+code {
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .footer-col a,
+  .site-footer dd a,
+  .footer-logo,
+  .crumbs a,
+  .share a,
+  a.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .section-header > a {
+    display: inline-block;
+    padding-block: 0.65rem;
+  }
+  .footer-col li + li {
+    margin-top: 0;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 22px;
+    height: 22px;
+  }
+  /* no hover-lift on touch: it sticks after a tap */
+  .card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
   }
 }

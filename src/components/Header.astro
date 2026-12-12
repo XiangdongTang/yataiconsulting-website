@@ -123,7 +123,25 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
       document.documentElement.classList.toggle('menu-locked', open);
     };
 
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    });
+    // V2.1: tapping outside the header closes the drawer; rotating the device or resizing to desktop also closes it.
+    document.addEventListener('pointerdown', (e) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !header.contains(e.target as Node)) setOpen(false);
+    });
+    window.addEventListener('orientationchange', () => setOpen(false));
+    // Keep keyboard focus inside the open drawer (toggle + menu links).
+    header.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      const items = [toggle, ...menu.querySelectorAll<HTMLElement>('a')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     menu.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) setOpen(false);
     });
@@ -201,7 +219,7 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
   }
 
   .topbar-cta {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0.5rem 1.1rem;
     font-size: 0.82rem;
   }
@@ -352,6 +370,8 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
     right: 0;
     height: calc(100vh - var(--topbar-h));
     height: calc(100dvh - var(--topbar-h));
+    max-height: calc(100dvh - 56px);
+    padding-bottom: env(safe-area-inset-bottom);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--white);
@@ -390,6 +410,7 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
   }
   .mobile-nav > li > a {
     display: block;
+    min-height: 48px;
     padding-block: 0.95rem;
     border-bottom: 1px solid var(--line);
     font-size: 1.05rem;
@@ -401,6 +422,7 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
   }
   .mobile-subnav a {
     display: block;
+    min-height: 44px;
     padding: 0.7rem 0 0.7rem 1rem;
     border-bottom: 1px solid var(--line);
     font-size: 0.98rem;
